@@ -1,172 +1,203 @@
-const { PDFDocument } = PDFLib;
 
-const dropZone = document.getElementById("dropZone");
 const fileInput = document.getElementById("fileInput");
 const chooseFile = document.getElementById("chooseFile");
-
-const fileName = document.getElementById("fileName");
-const fileSize = document.getElementById("fileSize");
-
-const progress = document.getElementById("progress");
-const status = document.getElementById("status");
-
-const compressBtn = document.getElementById("compressBtn");
+const dropZone = document.getElementById("dropZone");
+const fileCount = document.getElementById("fileCount");
+const imageList = document.getElementById("imageList");
+const makePdfBtn = document.getElementById("makePdfBtn");
 const downloadBtn = document.getElementById("downloadBtn");
+const pageSize = document.getElementById("pageSize");
+const orientation = document.getElementById("orientation");
+const progress = document.getElementById("progress");
+const statusText = document.getElementById("status");
 
-let selectedFile = null;
+let selectedImages = [];
+let pdfUrl = null;
 
-chooseFile.onclick = (e) => {
-    e.stopPropagation();
+chooseFile.addEventListener("click", () => {
     fileInput.click();
-};
+});
 
-dropZone.onclick = () => fileInput.click();
+fileInput.addEventListener("change", (event) => {
+    addImages(event.target.files);
+    fileInput.value = "";
+});
 
-fileInput.onchange = () => {
-    if (fileInput.files.length) {
-        loadFile(fileInput.files[0]);
+function addImages(files) {
+    const validFiles = Array.from(files).filter(file =>
+        ["image/jpeg", "image/png"].includes(file.type)
+    );
+
+    if (validFiles.length !== files.length) {
+        statusText.textContent = "Only JPG and PNG images are supported.";
     }
-};
 
-dropZone.addEventListener("dragover", (e) => {
-    e.preventDefault();
-    dropZone.classList.add("active");
+    validFiles.forEach(file => {
+        selectedImages.push(file);
+    });
+
+    renderImages();
+}
+
+dropZone.addEventListener("dragover", event => {
+    event.preventDefault();
+    dropZone.style.background = "#e8efff";
 });
 
 dropZone.addEventListener("dragleave", () => {
-    dropZone.classList.remove("active");
+    dropZone.style.background = "#f8faff";
 });
 
-dropZone.addEventListener("drop", (e) => {
-
-    e.preventDefault();
-
-    dropZone.classList.remove("active");
-
-    if (e.dataTransfer.files.length) {
-
-        loadFile(e.dataTransfer.files[0]);
-
-    }
-
+dropZone.addEventListener("drop", event => {
+    event.preventDefault();
+    dropZone.style.background = "#f8faff";
+    addImages(event.dataTransfer.files);
 });
 
-function loadFile(file){
+function renderImages() {
+    imageList.innerHTML = "";
+    fileCount.textContent = selectedImages.length;
 
-    if(file.type !== "application/pdf"){
+    selectedImages.forEach((file, index) => {
+        const item = document.createElement("div");
+        item.className = "image-item";
 
-        alert("Please choose a PDF.");
+        const img = document.createElement("img");
+        const previewUrl = URL.createObjectURL(file);
+        img.src = previewUrl;
+        img.onload = () => URL.revokeObjectURL(previewUrl);
+        img.alt = file.name;
 
-        return;
+        const name = document.createElement("p");
+        name.textContent = file.name;
 
-    }
+        const upButton = document.createElement("button");
+        upButton.type = "button";
+        upButton.textContent = "↑";
+        upButton.disabled = index === 0;
+        upButton.onclick = () => moveImage(index, -1);
 
-    selectedFile = file;
+        const downButton = document.createElement("button");
+        downButton.type = "button";
+        downButton.textContent = "↓";
+        downButton.disabled = index === selectedImages.length - 1;
+        downButton.onclick = () => moveImage(index, 1);
 
-    fileName.textContent = file.name;
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.textContent = "Remove";
+        removeButton.onclick = () => {
+            selectedImages.splice(index, 1);
+            renderImages();
+        };
 
-    fileSize.textContent = formatSize(file.size);
-
-    progress.style.width = "0%";
-
-    status.textContent = "Ready.";
-
-    downloadBtn.style.display = "none";
-
+        item.append(img, name, upButton, downButton, removeButton);
+        imageList.appendChild(item);
+    });
 }
 
-compressBtn.onclick = async ()=>{
+function moveImage(index, direction) {
+    const newIndex = index + direction;
 
-    if(!selectedFile){
+    if (newIndex < 0 || newIndex >= selectedImages.length) return;
 
-        alert("Select a PDF first.");
+    [selectedImages[index], selectedImages[newIndex]] =
+        [selectedImages[newIndex], selectedImages[index]];
 
+    renderImages();
+}
+
+function getPageDimensions() {
+    const size = pageSize.value;
+    const isLandscape = orientation.value === "landscape";
+
+    if (size === "original") return null;
+
+    let width = size === "a4" ? 595.28 : 612;
+    let height = size === "a4" ? 841.89 : 792;
+
+    return isLandscape
+        ? [height, width]
+        : [width, height];
+}
+
+makePdfBtn.addEventListener("click", async () => {
+    if (selectedImages.length === 0) {
+        statusText.textContent = "Please select at least one image.";
         return;
-
     }
 
-    try{
+    if (!window.PDFLib) {
+        statusText.textContent = "PDF library failed to load. Refresh and try again.";
+        return;
+    }
 
-        progress.style.width="15%";
-        status.textContent="Reading PDF...";
+    makePdfBtn.disabled = true;
+    downloadBtn.style.display = "none";
+    progress.style.width = "0%";
+    statusText.textContent = "Creating your PDF...";
 
-        const bytes=await selectedFile.arrayBuffer();
+    try {
+        const { PDFDocument } = PDFLib;
+        const pdfDoc = await PDFDocument.create();
 
-        progress.style.width="40%";
+        for (let i = 0; i < selectedImages.length; i++) {
+            const file = selectedImages[i];
+            const bytes = await file.arrayBuffer();
 
-        const pdf=await PDFDocument.load(bytes);
+            const image = file.type === "image/png"
+                ? await pdfDoc.embedPng(bytes)
+                : await pdfDoc.embedJpg(bytes);
 
-        progress.style.width="70%";
-        status.textContent="Optimizing PDF...";
+            let dimensions = getPageDimensions();
 
-        const newBytes=await pdf.save({
+            if (!dimensions) {
+                dimensions = [image.width, image.height];
+            }
 
-            useObjectStreams:true,
+            const page = pdfDoc.addPage(dimensions);
+            const [pageWidth, pageHeight] = dimensions;
 
-            addDefaultPage:false,
+            const scale = Math.min(
+                pageWidth / image.width,
+                pageHeight / image.height
+            );
 
-            updateFieldAppearances:false
+            const width = image.width * scale;
+            const height = image.height * scale;
 
-        });
+            page.drawImage(image, {
+                x: (pageWidth - width) / 2,
+                y: (pageHeight - height) / 2,
+                width,
+                height
+            });
 
-        progress.style.width="90%";
-
-        const blob=new Blob([newBytes],{
-
-            type:"application/pdf"
-
-        });
-
-        if(downloadBtn.dataset.url){
-
-            URL.revokeObjectURL(downloadBtn.dataset.url);
-
+            progress.style.width =
+                `${Math.round(((i + 1) / selectedImages.length) * 100)}%`;
         }
 
-        const url=URL.createObjectURL(blob);
+        const pdfBytes = await pdfDoc.save();
+        const blob = new Blob([pdfBytes], {
+            type: "application/pdf"
+        });
 
-        downloadBtn.dataset.url=url;
+        if (pdfUrl) URL.revokeObjectURL(pdfUrl);
 
-        downloadBtn.href=url;
+        pdfUrl = URL.createObjectURL(blob);
+        downloadBtn.href = pdfUrl;
+        downloadBtn.style.display = "inline-block";
 
-        downloadBtn.download=
+        statusText.textContent = "PDF created successfully! Download it below.";
 
-            selectedFile.name.replace(".pdf","") +
-
-            "-compressed.pdf";
-
-        downloadBtn.style.display="inline-block";
-
-        progress.style.width="100%";
-
-        status.textContent=
-
-            `Finished. Original: ${formatSize(selectedFile.size)} | Output: ${formatSize(blob.size)}`;
-
+    } catch (error) {
+        console.error(error);
+        statusText.textContent = "Something went wrong. Please try another image.";
+    } finally {
+        makePdfBtn.disabled = false;
     }
+});
 
-    catch(err){
-
-        console.error(err);
-
-        progress.style.width="0%";
-
-        status.textContent="Unable to process PDF.";
-
-    }
-
-};
-
-function formatSize(bytes){
-
-    if(bytes<1024)
-
-        return bytes+" Bytes";
-
-    if(bytes<1024*1024)
-
-        return (bytes/1024).toFixed(2)+" KB";
-
-    return (bytes/1024/1024).toFixed(2)+" MB";
-
-}
+window.addEventListener("beforeunload", () => {
+    if (pdfUrl) URL.revokeObjectURL(pdfUrl);
+});
