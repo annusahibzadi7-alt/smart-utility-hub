@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Compressor - ToolHub</title>
+  <link rel="stylesheet" href="image-compressor.css">
+</head>
+<body>
+
+<header class="header">
+  <a href="../index.html" class="logo">ToolHub</a>
+  <a href="../index.html" class="back-link">← Back to Home</a>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <h1>Image Compressor</h1>
+    <p>Compress your images online without uploading them to a server.</p>
+  </section>
+
+  <section class="tool-box">
+    <label for="imageInput" class="upload-area">
+      <span class="upload-icon">↑</span>
+      <h2>Choose an Image</h2>
+      <p>Click to upload JPG, PNG or WebP</p>
+      <input type="file" id="imageInput"
+        accept="image/jpeg,image/png,image/webp">
+    </label>
+
+    <div id="previewSection" class="preview-section" hidden>
+      <img id="previewImage" alt="Selected image preview">
+
+      <div class="file-info">
+        <p id="originalSize"></p>
+        <label for="quality">Compression Quality</label>
+        <input type="range" id="quality" min="10" max="100" value="70">
+        <span id="qualityValue">70%</span>
+      </div>
+
+      <button id="compressBtn">Compress Image</button>
+    </div>
+
+    <div id="resultSection" class="result-section" hidden>
+      <h2>Compression Result</h2>
+      <p id="compressedSize"></p>
+      <p id="savedSize"></p>
+      <img id="resultImage" alt="Compressed image preview">
+      <a id="downloadBtn" download="compressed-image.jpg">
+        Download Compressed Image
+      </a>
+    </div>
+
+    <p id="message" role="status"></p>
+  </section>
+
+  <section class="features">
+    <h2>Why Use Our Image Compressor?</h2>
+    <div class="feature-grid">
+      <article>
+        <h3>Free to Use</h3>
+        <p>Compress images without paying.</p>
+      </article>
+      <article>
+        <h3>Privacy Friendly</h3>
+        <p>Images are processed directly in your browser.</p>
+      </article>
+      <article>
+        <h3>Easy Download</h3>
+        <p>Download your compressed image instantly.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script src="image-compressor.js"></script>
+</body>
+</html>
