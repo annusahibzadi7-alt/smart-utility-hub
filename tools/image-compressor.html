@@ -4,99 +4,202 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Photo Stitcher & Merger - ToolHub</title>
+  <title>Photo Studio - ToolHub</title>
   <link rel="stylesheet" href="image-compressor.css">
 </head>
 <body>
 
-<header class="header">
+<header class="topbar">
   <a href="../index.html" class="logo">ToolHub</a>
-  <a href="../index.html" class="back-link">← Back to Home</a>
+  <div class="top-actions">
+    <span class="studio-label">Creative Photo Studio</span>
+    <a href="../index.html" class="back-link">← Back to Home</a>
+  </div>
 </header>
 
-<main class="container">
+<main class="studio">
 
-  <section class="intro">
-    <h1>Photo Stitcher & Merger</h1>
-    <p>Merge, stitch and decorate your photos with beautiful layouts and frames.</p>
-  </section>
-
-  <section class="tool-box">
-
-    <div class="upload-area">
-      <h2>Upload Your Photos</h2>
-      <p>Select multiple JPG, PNG or WebP images.</p>
-      <input type="file" id="imageInput" accept="image/*" multiple>
-    </div>
-
-    <div id="photoList" class="photo-list"></div>
-
-    <div class="editor-controls">
-
-      <label for="layout">Choose Layout</label>
-      <select id="layout">
-        <option value="horizontal">Horizontal Stitch</option>
-        <option value="vertical">Vertical Stitch</option>
-        <option value="grid">Grid Layout</option>
-      </select>
-
-      <label for="frame">Choose Frame</label>
-      <select id="frame">
-        <option value="none">No Frame</option>
-        <option value="simple">Simple Frame</option>
-        <option value="rounded">Rounded Frame</option>
-        <option value="shadow">Shadow Frame</option>
-      </select>
-
-      <label for="background">Background Color</label>
-      <input type="color" id="background" value="#ffffff">
-
-      <label for="spacing">Photo Spacing</label>
-      <input type="range" id="spacing" min="0" max="40" value="10">
-
-      <label for="borderColor">Border Color</label>
-      <input type="color" id="borderColor" value="#2563eb">
-
-      <label for="borderSize">Border Thickness</label>
-      <input type="range" id="borderSize" min="0" max="20" value="3">
-
-      <label for="format">Download Format</label>
-      <select id="format">
-        <option value="image/png">PNG</option>
-        <option value="image/jpeg">JPG</option>
-      </select>
-
-      <button id="mergeBtn">Create Photo Collage</button>
-
-    </div>
-
-    <div id="resultSection" hidden>
-      <h2>Your Final Photo</h2>
-      <canvas id="resultCanvas"></canvas>
-      <button id="downloadBtn">Download Photo</button>
-    </div>
-
-    <p id="message" role="status"></p>
-
-  </section>
-
-  <section class="features">
-    <h2>Creative Photo Editing</h2>
-    <div class="feature-grid">
-      <article>
-        <h3>Multiple Photos</h3>
-        <p>Combine multiple photos into one design.</p>
-      </article>
-      <article>
-        <h3>Beautiful Frames</h3>
-        <p>Choose frames, borders and backgrounds.</p>
-      </article>
-      <article>
-        <h3>Easy Download</h3>
-        <p>Save your final collage as PNG or JPG.</p>
-      </article>
+  <section class="studio-heading">
+    <div>
+      <h1>Photo Stitcher & Merger</h1>
+      <p>Create beautiful photo collages with frames, backgrounds and decorations.</p>
     </div>
   </section>
+
+  <div class="editor-layout">
+
+    <!-- LEFT TOOL SIDEBAR -->
+    <aside class="tool-sidebar">
+      <h2>Creative Tools</h2>
+
+      <button class="tool-tab active" data-panel="photos">
+        <span>📷</span> Photos
+      </button>
+
+      <button class="tool-tab" data-panel="frames">
+        <span>🖼️</span> Frames
+      </button>
+
+      <button class="tool-tab" data-panel="backgrounds">
+        <span>🎨</span> Backgrounds
+      </button>
+
+      <button class="tool-tab" data-panel="stickers">
+        <span>✨</span> Stickers
+      </button>
+
+      <button class="tool-tab" data-panel="text">
+        <span>🔤</span> Text
+      </button>
+    </aside>
+
+    <!-- CENTER WORKSPACE -->
+    <section class="workspace">
+
+      <div class="workspace-toolbar">
+        <div>
+          <h2>Your Canvas</h2>
+          <p>Design your photo collage</p>
+        </div>
+
+        <label for="imageInput" class="upload-button">
+          + Upload Photos
+        </label>
+        <input type="file" id="imageInput" accept="image/*" multiple hidden>
+      </div>
+
+      <div class="canvas-area">
+        <div id="emptyState" class="empty-state">
+          <div class="empty-icon">📸</div>
+          <h3>Start Your Creative Design</h3>
+          <p>Upload multiple photos to create your collage.</p>
+          <label for="imageInput" class="empty-upload">
+            Choose Photos
+          </label>
+        </div>
+
+        <div id="photoList" class="photo-list"></div>
+
+        <canvas id="resultCanvas" hidden></canvas>
+      </div>
+
+      <p id="message" role="status"></p>
+
+      <div id="resultSection" hidden>
+        <h3>Your Final Design</h3>
+        <canvas id="finalCanvas"></canvas>
+        <button id="downloadBtn">Download Design</button>
+      </div>
+
+    </section>
+
+    <!-- RIGHT SETTINGS PANEL -->
+    <aside class="settings-panel">
+      <h2>Design Settings</h2>
+
+      <div class="settings-group" id="photosPanel">
+        <h3>Photo Layout</h3>
+
+        <label for="layout">Choose Layout</label>
+        <select id="layout">
+          <option value="horizontal">Horizontal Stitch</option>
+          <option value="vertical">Vertical Stitch</option>
+          <option value="grid">Grid Layout</option>
+        </select>
+
+        <p class="helper-text">Upload photos and arrange their order in the canvas.</p>
+      </div>
+
+      <div class="settings-group" id="framesPanel" hidden>
+        <h3>Frame Style</h3>
+
+        <label for="frame">Choose Frame</label>
+        <select id="frame">
+          <option value="none">No Frame</option>
+          <option value="simple">Simple Frame</option>
+          <option value="rounded">Rounded Frame</option>
+          <option value="shadow">Shadow Frame</option>
+          <option value="polaroid">Polaroid</option>
+        </select>
+
+        <label for="borderColor">Border Color</label>
+        <input type="color" id="borderColor" value="#2563eb">
+
+        <label for="borderSize">Border Thickness</label>
+        <input type="range" id="borderSize" min="0" max="20" value="3">
+      </div>
+
+      <div class="settings-group" id="backgroundsPanel" hidden>
+        <h3>Background</h3>
+
+        <label for="background">Custom Background</label>
+        <input type="color" id="background" value="#ffffff">
+
+        <label for="backgroundPreset">Background Preset</label>
+        <select id="backgroundPreset">
+          <option value="plain">Plain</option>
+          <option value="pink">Soft Pink</option>
+          <option value="lavender">Lavender</option>
+          <option value="cream">Cream</option>
+          <option value="sky">Sky Blue</option>
+        </select>
+      </div>
+
+      <div class="settings-group" id="stickersPanel" hidden>
+        <h3>Decorations</h3>
+
+        <label for="sticker">Choose Sticker</label>
+        <select id="sticker">
+          <option value="none">No Sticker</option>
+          <option value="heart">❤️ Heart</option>
+          <option value="star">⭐ Star</option>
+          <option value="flower">🌸 Flower</option>
+          <option value="sparkle">✨ Sparkle</option>
+        </select>
+
+        <button id="addStickerBtn">Add Sticker</button>
+      </div>
+
+      <div class="settings-group" id="textPanel" hidden>
+        <h3>Add Text</h3>
+
+        <label for="customText">Your Text</label>
+        <input type="text" id="customText" placeholder="Write something...">
+
+        <label for="textColor">Text Color</label>
+        <input type="color" id="textColor" value="#222222">
+
+        <label for="fontStyle">Font Style</label>
+        <select id="fontStyle">
+          <option value="Arial">Classic</option>
+          <option value="Georgia">Elegant</option>
+          <option value="cursive">Handwriting</option>
+        </select>
+
+        <button id="addTextBtn">Add Text</button>
+      </div>
+
+      <div class="settings-group">
+        <h3>Spacing</h3>
+        <label for="spacing">Photo Spacing</label>
+        <input type="range" id="spacing" min="0" max="40" value="10">
+      </div>
+
+      <div class="settings-group">
+        <h3>Export Design</h3>
+
+        <label for="format">Download Format</label>
+        <select id="format">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPG</option>
+        </select>
+
+        <button id="mergeBtn">Create Photo Collage</button>
+      </div>
+
+    </aside>
+
+  </div>
 
 </main>
 
