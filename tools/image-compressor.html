@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Image Compressor - ToolHub</title>
+  <title>Photo Stitcher & Merger - ToolHub</title>
   <link rel="stylesheet" href="image-compressor.css">
 </head>
 <body>
@@ -15,63 +15,89 @@
 </header>
 
 <main class="container">
+
   <section class="intro">
-    <h1>Image Compressor</h1>
-    <p>Compress your images online without uploading them to a server.</p>
+    <h1>Photo Stitcher & Merger</h1>
+    <p>Merge, stitch and decorate your photos with beautiful layouts and frames.</p>
   </section>
 
   <section class="tool-box">
-    <label for="imageInput" class="upload-area">
-      <span class="upload-icon">↑</span>
-      <h2>Choose an Image</h2>
-      <p>Click to upload JPG, PNG or WebP</p>
-      <input type="file" id="imageInput"
-        accept="image/jpeg,image/png,image/webp">
-    </label>
 
-    <div id="previewSection" class="preview-section" hidden>
-      <img id="previewImage" alt="Selected image preview">
-
-      <div class="file-info">
-        <p id="originalSize"></p>
-        <label for="quality">Compression Quality</label>
-        <input type="range" id="quality" min="10" max="100" value="70">
-        <span id="qualityValue">70%</span>
-      </div>
-
-      <button id="compressBtn">Compress Image</button>
+    <div class="upload-area">
+      <h2>Upload Your Photos</h2>
+      <p>Select multiple JPG, PNG or WebP images.</p>
+      <input type="file" id="imageInput" accept="image/*" multiple>
     </div>
 
-    <div id="resultSection" class="result-section" hidden>
-      <h2>Compression Result</h2>
-      <p id="compressedSize"></p>
-      <p id="savedSize"></p>
-      <img id="resultImage" alt="Compressed image preview">
-      <a id="downloadBtn" download="compressed-image.jpg">
-        Download Compressed Image
-      </a>
+    <div id="photoList" class="photo-list"></div>
+
+    <div class="editor-controls">
+
+      <label for="layout">Choose Layout</label>
+      <select id="layout">
+        <option value="horizontal">Horizontal Stitch</option>
+        <option value="vertical">Vertical Stitch</option>
+        <option value="grid">Grid Layout</option>
+      </select>
+
+      <label for="frame">Choose Frame</label>
+      <select id="frame">
+        <option value="none">No Frame</option>
+        <option value="simple">Simple Frame</option>
+        <option value="rounded">Rounded Frame</option>
+        <option value="shadow">Shadow Frame</option>
+      </select>
+
+      <label for="background">Background Color</label>
+      <input type="color" id="background" value="#ffffff">
+
+      <label for="spacing">Photo Spacing</label>
+      <input type="range" id="spacing" min="0" max="40" value="10">
+
+      <label for="borderColor">Border Color</label>
+      <input type="color" id="borderColor" value="#2563eb">
+
+      <label for="borderSize">Border Thickness</label>
+      <input type="range" id="borderSize" min="0" max="20" value="3">
+
+      <label for="format">Download Format</label>
+      <select id="format">
+        <option value="image/png">PNG</option>
+        <option value="image/jpeg">JPG</option>
+      </select>
+
+      <button id="mergeBtn">Create Photo Collage</button>
+
+    </div>
+
+    <div id="resultSection" hidden>
+      <h2>Your Final Photo</h2>
+      <canvas id="resultCanvas"></canvas>
+      <button id="downloadBtn">Download Photo</button>
     </div>
 
     <p id="message" role="status"></p>
+
   </section>
 
   <section class="features">
-    <h2>Why Use Our Image Compressor?</h2>
+    <h2>Creative Photo Editing</h2>
     <div class="feature-grid">
       <article>
-        <h3>Free to Use</h3>
-        <p>Compress images without paying.</p>
+        <h3>Multiple Photos</h3>
+        <p>Combine multiple photos into one design.</p>
       </article>
       <article>
-        <h3>Privacy Friendly</h3>
-        <p>Images are processed directly in your browser.</p>
+        <h3>Beautiful Frames</h3>
+        <p>Choose frames, borders and backgrounds.</p>
       </article>
       <article>
         <h3>Easy Download</h3>
-        <p>Download your compressed image instantly.</p>
+        <p>Save your final collage as PNG or JPG.</p>
       </article>
     </div>
   </section>
+
 </main>
 
 <script src="image-compressor.js"></script>
