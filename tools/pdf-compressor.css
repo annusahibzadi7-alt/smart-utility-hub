@@ -1,391 +1,269 @@
-/* ===========================
-   ToolHub PDF Compressor V4
-=========================== */
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-
-    font-family:'Poppins',sans-serif;
-
-    background:linear-gradient(135deg,#0f172a,#1e293b);
-
-    min-height:100vh;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    padding:40px 20px;
-
-    color:#fff;
-
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f3f6ff;
+    color: #172554;
+    min-height: 100vh;
+    padding: 40px 16px;
 }
 
-.container{
-
-    width:100%;
-
-    max-width:720px;
-
-    background:#1f2937;
-
-    border-radius:22px;
-
-    padding:40px;
-
-    box-shadow:0 20px 60px rgba(0,0,0,.35);
-
-    border:1px solid rgba(255,255,255,.08);
-
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(30, 64, 175, 0.08);
 }
 
-.tool-header{
-
-    text-align:center;
-
-    margin-bottom:35px;
-
+.tool-header {
+    text-align: center;
+    margin-bottom: 35px;
 }
 
-.icon{
-
-    width:85px;
-
-    height:85px;
-
-    background:#2563eb;
-
-    border-radius:50%;
-
-    display:flex;
-
-    justify-content:center;
-
-    align-items:center;
-
-    margin:auto;
-
-    font-size:34px;
-
-    margin-bottom:20px;
-
+.icon {
+    width: 75px;
+    height: 75px;
+    background: #e8efff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    font-size: 32px;
+    margin: 0 auto 18px;
 }
 
-.tool-header h1{
-
-    font-size:34px;
-
-    margin-bottom:12px;
-
+.tool-header h1 {
+    font-size: 30px;
+    color: #172554;
+    margin-bottom: 10px;
 }
 
-.tool-header p{
-
-    color:#cbd5e1;
-
-    line-height:1.7;
-
+.tool-header p {
+    color: #64748b;
+    font-size: 14px;
 }
 
-.upload-box{
-
-    border:3px dashed #3b82f6;
-
-    border-radius:18px;
-
-    padding:45px 20px;
-
-    text-align:center;
-
-    transition:.3s;
-
-    cursor:pointer;
-
-    margin-bottom:30px;
-
+.upload-box {
+    border: 2px dashed #93b4ff;
+    background: #f8faff;
+    border-radius: 16px;
+    padding: 45px 20px;
+    text-align: center;
+    margin-bottom: 25px;
 }
 
-.upload-box:hover{
-
-    background:rgba(59,130,246,.08);
-
+.upload-icon {
+    font-size: 45px;
+    color: #2563eb;
+    margin-bottom: 15px;
 }
 
-.upload-icon{
-
-    font-size:55px;
-
-    color:#60a5fa;
-
-    margin-bottom:18px;
-
+.upload-box h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
 }
 
-.upload-box h2{
-
-    margin-bottom:10px;
-
+.upload-box p {
+    color: #64748b;
+    font-size: 14px;
+    margin-bottom: 15px;
 }
 
-.upload-box p{
-
-    color:#cbd5e1;
-
-    margin-bottom:22px;
-
+.small-text {
+    margin-top: 15px;
+    font-size: 12px !important;
 }
 
-#chooseFile{
-
-    background:#2563eb;
-
-    color:#fff;
-
-    border:none;
-
-    padding:14px 30px;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    font-size:16px;
-
-    font-weight:600;
-
-    transition:.3s;
-
+button {
+    border: none;
+    background: #2563eb;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-#chooseFile:hover{
-
-    background:#1d4ed8;
-
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
 }
 
-.file-info{
-
-    background:#111827;
-
-    border-radius:15px;
-
-    padding:22px;
-
-    margin-bottom:25px;
-
+.file-info,
+.compression-box,
+.image-preview {
+    background: #f8faff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
 }
 
-.info-row{
-
-    display:flex;
-
-    justify-content:space-between;
-
-    margin-bottom:14px;
-
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
 }
 
-.info-row:last-child{
-
-    margin-bottom:0;
-
+.info-row span {
+    color: #64748b;
 }
 
-.info-row span{
-
-    color:#cbd5e1;
-
+.compression-box label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    margin-top: 12px;
 }
 
-.compression-box{
-
-    margin-bottom:30px;
-
+.compression-box select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    outline: none;
+    margin-bottom: 8px;
 }
 
-.compression-box label{
-
-    display:block;
-
-    margin-bottom:10px;
-
-    font-weight:600;
-
+.image-preview h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
 }
 
-.compression-box select{
-
-    width:100%;
-
-    padding:14px;
-
-    border:none;
-
-    border-radius:10px;
-
-    background:#111827;
-
-    color:#fff;
-
-    font-size:15px;
-
+.image-preview p {
+    color: #64748b;
+    font-size: 13px;
 }
 
-.progress-section{
-
-    margin-bottom:30px;
-
+#imageList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
 }
 
-.progress-bar{
-
-    width:100%;
-
-    height:12px;
-
-    background:#334155;
-
-    border-radius:30px;
-
-    overflow:hidden;
-
+.image-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 10px;
+    text-align: center;
 }
 
-.progress{
-
-    width:0%;
-
-    height:100%;
-
-    background:#22c55e;
-
-    transition:.4s;
-
+.image-item img {
+    width: 100%;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 7px;
 }
 
-#status{
-
-    margin-top:12px;
-
-    color:#cbd5e1;
-
+.image-item p {
+    font-size: 11px;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
 }
 
-.buttons{
-
-    display:flex;
-
-    gap:15px;
-
-    flex-wrap:wrap;
-
+.image-item button {
+    padding: 6px 10px;
+    font-size: 11px;
+    margin: 3px;
 }
 
-#compressBtn{
-
-    flex:1;
-
-    background:#16a34a;
-
-    color:#fff;
-
-    border:none;
-
-    padding:15px;
-
-    border-radius:10px;
-
-    cursor:pointer;
-
-    font-size:16px;
-
-    font-weight:600;
-
+.progress-section {
+    margin: 25px 0;
 }
 
-#compressBtn:hover{
-
-    background:#15803d;
-
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
 }
 
-#downloadBtn{
-
-    flex:1;
-
-    background:#2563eb;
-
-    color:#fff;
-
-    text-decoration:none;
-
-    text-align:center;
-
-    padding:15px;
-
-    border-radius:10px;
-
-    display:none;
-
-    font-weight:600;
-
+.progress {
+    width: 0%;
+    height: 100%;
+    background: #2563eb;
+    transition: width 0.3s;
 }
 
-#downloadBtn:hover{
-
-    background:#1d4ed8;
-
+#status {
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 10px;
 }
 
-.back-home{
-
-    margin-top:35px;
-
-    text-align:center;
-
+.buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
 }
 
-.back-home a{
-
-    color:#93c5fd;
-
-    text-decoration:none;
-
-    font-weight:600;
-
+.buttons a {
+    display: none;
+    text-decoration: none;
+    background: #16a34a;
+    color: white;
+    padding: 13px 25px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.back-home a:hover{
-
-    color:#fff;
-
+.buttons a:hover {
+    background: #15803d;
 }
 
-@media(max-width:700px){
-
-.container{
-
-padding:25px;
-
+.back-home {
+    text-align: center;
+    margin-top: 30px;
 }
 
-.tool-header h1{
-
-font-size:28px;
-
+.back-home a {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
 }
 
-.buttons{
+@media (max-width: 600px) {
+    .container {
+        padding: 22px 16px;
+    }
 
-flex-direction:column;
+    .tool-header h1 {
+        font-size: 25px;
+    }
 
-}
+    .upload-box {
+        padding: 35px 12px;
+    }
 
+    .buttons {
+        flex-direction: column;
+    }
+
+    .buttons button,
+    .buttons a {
+        text-align: center;
+        width: 100%;
+    }
 }
