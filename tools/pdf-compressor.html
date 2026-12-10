@@ -1,185 +1,133 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>PDF Compressor | ToolHub</title>
+    <title>PDF Maker | ToolHub</title>
 
     <meta name="description"
-        content="Compress PDF files online for free. Fast, secure and easy PDF compression with ToolHub.">
+        content="Create PDF files online for free. Convert images into PDF documents easily with ToolHub.">
 
     <link rel="stylesheet" href="pdf-compressor.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
 
     <script src="https://kit.fontawesome.com/6f9f7f7b39.js" crossorigin="anonymous"></script>
-
 </head>
 
 <body>
 
     <div class="container">
 
-        <!-- Header -->
-
         <div class="tool-header">
-
             <div class="icon">
-
                 <i class="fa-solid fa-file-pdf"></i>
-
             </div>
 
-            <h1>PDF Compressor</h1>
+            <h1>PDF Maker</h1>
 
-            <p>
-                Reduce PDF file size quickly while keeping your documents organized.
-            </p>
-
+            <p>Create PDF documents from your images quickly and easily.</p>
         </div>
-
-        <!-- Upload Area -->
 
         <div class="upload-box" id="dropZone">
 
             <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
 
-            <h2>Drag & Drop PDF Here</h2>
+            <h2>Upload Your Images</h2>
 
-            <p>or click below to choose a file</p>
+            <p>Drag & drop images here or choose files</p>
 
             <input
                 type="file"
                 id="fileInput"
-                accept=".pdf"
+                accept="image/png,image/jpeg"
+                multiple
                 hidden
             >
 
-            <button id="chooseFile">
-
+            <button id="chooseFile" type="button">
                 <i class="fa-solid fa-folder-open"></i>
-
-                Choose PDF
-
+                Choose Images
             </button>
 
-        </div>
+            <p class="small-text">Supported formats: JPG and PNG</p>
 
-        <!-- File Info -->
+        </div>
 
         <div class="file-info" id="fileInfo">
 
             <div class="info-row">
-
-                <span>File Name</span>
-
-                <strong id="fileName">No file selected</strong>
-
-            </div>
-
-            <div class="info-row">
-
-                <span>File Size</span>
-
-                <strong id="fileSize">0 KB</strong>
-
+                <span>Selected Images</span>
+                <strong id="fileCount">0</strong>
             </div>
 
         </div>
 
-        <!-- Compression Options -->
-
         <div class="compression-box">
 
-            <label for="quality">
+            <label for="pageSize">PDF Page Size</label>
 
-                Compression Level
+            <select id="pageSize">
+                <option value="a4">A4</option>
+                <option value="letter">Letter</option>
+                <option value="original">Original Image Size</option>
+            </select>
 
-            </label>
+            <label for="orientation">Page Orientation</label>
 
-            <select id="quality">
-
-                <option value="low">
-                    Low Compression
-                </option>
-
-                <option value="medium" selected>
-                    Medium Compression
-                </option>
-
-                <option value="high">
-                    High Compression
-                </option>
-
+            <select id="orientation">
+                <option value="portrait">Portrait</option>
+                <option value="landscape">Landscape</option>
             </select>
 
         </div>
 
-        <!-- Progress -->
+        <div class="image-preview">
+
+            <h2>Your Images</h2>
+
+            <p>Review your selected images before creating PDF.</p>
+
+            <div id="imageList"></div>
+
+        </div>
 
         <div class="progress-section">
 
             <div class="progress-bar">
-
-                <div
-                    class="progress"
-                    id="progress"
-                ></div>
-
+                <div class="progress" id="progress"></div>
             </div>
 
-            <p id="status">
-
-                Waiting for file...
-
-            </p>
+            <p id="status">Waiting for images...</p>
 
         </div>
 
-        <!-- Buttons -->
-
         <div class="buttons">
 
-            <button id="compressBtn">
-
-                <i class="fa-solid fa-compress"></i>
-
-                Compress PDF
-
+            <button id="makePdfBtn" type="button">
+                <i class="fa-solid fa-file-pdf"></i>
+                Create PDF
             </button>
 
-            <a
-                id="downloadBtn"
-                href="#"
-                download="compressed.pdf"
-            >
-
+            <a id="downloadBtn" href="#" download="ToolHub-PDF.pdf">
                 <i class="fa-solid fa-download"></i>
-
                 Download PDF
-
             </a>
 
         </div>
 
-        <!-- Back -->
-
         <div class="back-home">
 
             <a href="../index.html">
-
                 <i class="fa-solid fa-house"></i>
-
                 Back to Home
-
             </a>
 
         </div>
@@ -187,9 +135,7 @@
     </div>
 
     <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
-
     <script src="pdf-compressor.js"></script>
 
 </body>
-
 </html>
