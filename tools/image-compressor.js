@@ -1,55 +1,89 @@
 
 const imageInput = document.getElementById("imageInput");
 const photoList = document.getElementById("photoList");
+const emptyState = document.getElementById("emptyState");
 const layoutSelect = document.getElementById("layout");
 const frameSelect = document.getElementById("frame");
 const backgroundInput = document.getElementById("background");
+const backgroundPreset = document.getElementById("backgroundPreset");
 const spacingInput = document.getElementById("spacing");
 const borderColorInput = document.getElementById("borderColor");
 const borderSizeInput = document.getElementById("borderSize");
 const formatSelect = document.getElementById("format");
 const mergeBtn = document.getElementById("mergeBtn");
-const resultSection = document.getElementById("resultSection");
-const resultCanvas = document.getElementById("resultCanvas");
 const downloadBtn = document.getElementById("downloadBtn");
+const resultSection = document.getElementById("resultSection");
+const finalCanvas = document.getElementById("finalCanvas");
 const message = document.getElementById("message");
 
-let photos = [];
+const tabs = document.querySelectorAll(".tool-tab");
 
-imageInput.addEventListener("change", function () {
-  const files = Array.from(this.files);
+let photos = [];
+let addedStickers = [];
+let addedTexts = [];
+let currentBackground = "#ffffff";
+let hasCreatedDesign = false;
+
+const presetColors = {
+  plain: "#ffffff",
+  pink: "#ffe4ec",
+  lavender: "#eee8ff",
+  cream: "#fff1d6",
+  sky: "#e2f3ff"
+};
+
+/* TOOL TABS */
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(item => item.classList.remove("active"));
+    tab.classList.add("active");
+
+    const selectedPanel = tab.dataset.panel;
+
+    document.querySelectorAll(".settings-group[id$='Panel']").forEach(panel => {
+      panel.hidden = panel.id !== selectedPanel + "Panel";
+    });
+  });
+});
+
+/* UPLOAD PHOTOS */
+
+imageInput.addEventListener("change", event => {
+  const files = Array.from(event.target.files);
 
   files.forEach(file => {
     if (!file.type.startsWith("image/")) return;
 
+    const image = new Image();
     const url = URL.createObjectURL(file);
-    const img = new Image();
 
-    img.onload = function () {
+    image.onload = () => {
       photos.push({
-        file,
+        image,
         url,
-        img
+        name: file.name
       });
 
       renderPhotoList();
-      message.textContent = "";
-      resultSection.hidden = true;
+      updateMessage("Photo added successfully!");
     };
 
-    img.onerror = function () {
+    image.onerror = () => {
       URL.revokeObjectURL(url);
-      message.textContent = "One image could not be loaded.";
+      updateMessage("One photo could not be loaded.");
     };
 
-    img.src = url;
+    image.src = url;
   });
 
-  this.value = "";
+  imageInput.value = "";
 });
 
 function renderPhotoList() {
   photoList.innerHTML = "";
+
+  emptyState.hidden = photos.length > 0;
 
   photos.forEach((photo, index) => {
     const item = document.createElement("div");
@@ -57,87 +91,281 @@ function renderPhotoList() {
 
     const img = document.createElement("img");
     img.src = photo.url;
-    img.alt = "Uploaded photo " + (index + 1);
+    img.alt = photo.name;
 
-    const title = document.createElement("p");
-    title.textContent = "Photo " + (index + 1);
+    const name = document.createElement("p");
+    name.textContent = photo.name;
+    name.style.fontSize = "11px";
+    name.style.marginTop = "6px";
+    name.style.overflowWrap = "anywhere";
 
-    const upBtn = document.createElement("button");
-    upBtn.textContent = "↑";
-    upBtn.title = "Move photo up";
-    upBtn.disabled = index === 0;
+    const upButton = document.createElement("button");
+    upButton.textContent = "↑";
+    upButton.title = "Move photo up";
+    upButton.disabled = index === 0;
 
-    upBtn.addEventListener("click", () => movePhoto(index, -1));
+    upButton.addEventListener("click", () => {
+      if (index === 0) return;
 
-    const downBtn = document.createElement("button");
-    downBtn.textContent = "↓";
-    downBtn.title = "Move photo down";
-    downBtn.disabled = index === photos.length - 1;
+      [photos[index - 1], photos[index]] =
+        [photos[index], photos[index - 1]];
 
-    downBtn.addEventListener("click", () => movePhoto(index, 1));
+      renderPhotoList();
+      refreshDesign();
+    });
 
-    const removeBtn = document.createElement("button");
-    removeBtn.textContent = "Remove";
-    removeBtn.addEventListener("click", () => removePhoto(index));
+    const downButton = document.createElement("button");
+    downButton.textContent = "↓";
+    downButton.title = "Move photo down";
+    downButton.disabled = index === photos.length - 1;
 
-    item.append(img, title, upBtn, downBtn, removeBtn);
+    downButton.addEventListener("click", () => {
+      if (index === photos.length - 1) return;
+
+      [photos[index + 1], photos[index]] =
+        [photos[index], photos[index + 1]];
+
+      renderPhotoList();
+      refreshDesign();
+    });
+
+    const removeButton = document.createElement("button");
+    removeButton.textContent = "Remove";
+    removeButton.title = "Remove photo";
+
+    removeButton.addEventListener("click", () => {
+      URL.revokeObjectURL(photo.url);
+      photos.splice(index, 1);
+      renderPhotoList();
+      refreshDesign();
+    });
+
+    item.append(img, name, upButton, downButton, removeButton);
     photoList.appendChild(item);
   });
 }
 
-function movePhoto(index, direction) {
-  const newIndex = index + direction;
+/* BACKGROUND */
 
-  if (newIndex < 0 || newIndex >= photos.length) return;
+backgroundInput.addEventListener("input", () => {
+  currentBackground = backgroundInput.value;
+  backgroundPreset.value = "plain";
+  refreshDesign();
+});
 
-  [photos[index], photos[newIndex]] =
-    [photos[newIndex], photos[index]];
+backgroundPreset.addEventListener("change", () => {
+  currentBackground = presetColors[backgroundPreset.value];
+  backgroundInput.value = currentBackground;
+  refreshDesign();
+});
 
-  renderPhotoList();
-  resultSection.hidden = true;
-}
+/* ADD STICKER */
 
-function removePhoto(index) {
-  URL.revokeObjectURL(photos[index].url);
-  photos.splice(index, 1);
+document.getElementById("addStickerBtn").addEventListener("click", () => {
+  const sticker = document.getElementById("sticker").value;
 
-  renderPhotoList();
-  resultSection.hidden = true;
-  message.textContent = "";
-}
+  if (sticker === "none") {
+    updateMessage("Please choose a sticker first.");
+    return;
+  }
 
-function roundedRect(ctx, x, y, width, height, radius) {
-  const r = Math.min(radius, width / 2, height / 2);
+  const stickerSymbols = {
+    heart: "❤️",
+    star: "⭐",
+    flower: "🌸",
+    sparkle: "✨"
+  };
 
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.lineTo(x + width - r, y);
-  ctx.quadraticCurveTo(x + width, y, x + width, y + r);
-  ctx.lineTo(x + width, y + height - r);
-  ctx.quadraticCurveTo(
-    x + width, y + height, x + width - r, y + height
+  addedStickers.push(stickerSymbols[sticker]);
+  updateMessage("Sticker added to your design!");
+  refreshDesign();
+});
+
+/* ADD TEXT */
+
+document.getElementById("addTextBtn").addEventListener("click", () => {
+  const textInput = document.getElementById("customText");
+  const text = textInput.value.trim();
+
+  if (!text) {
+    updateMessage("Please write some text first.");
+    return;
+  }
+
+  addedTexts.push({
+    text,
+    color: document.getElementById("textColor").value,
+    font: document.getElementById("fontStyle").value
+  });
+
+  textInput.value = "";
+  updateMessage("Text added to your design!");
+  refreshDesign();
+});
+
+/* CREATE COLLAGE */
+
+mergeBtn.addEventListener("click", () => {
+  if (photos.length === 0) {
+    updateMessage("Please upload at least one photo first.");
+    return;
+  }
+
+  createCollage();
+});
+
+function createCollage() {
+  const canvas = finalCanvas;
+  const ctx = canvas.getContext("2d");
+
+  const layout = layoutSelect.value;
+  const gap = Number(spacingInput.value);
+  const frame = frameSelect.value;
+  const borderSize = Number(borderSizeInput.value);
+  const borderColor = borderColorInput.value;
+
+  const maxWidth = 1600;
+  const maxHeight = 1600;
+
+  let columns = 1;
+  let rows = photos.length;
+
+  if (layout === "horizontal") {
+    columns = photos.length;
+    rows = 1;
+  } else if (layout === "grid") {
+    columns = Math.ceil(Math.sqrt(photos.length));
+    rows = Math.ceil(photos.length / columns);
+  }
+
+  const cellWidth = 500;
+  const cellHeight = 400;
+
+  const outerPadding = 35;
+
+  canvas.width =
+    columns * cellWidth +
+    (columns + 1) * gap +
+    outerPadding * 2;
+
+  canvas.height =
+    rows * cellHeight +
+    (rows + 1) * gap +
+    outerPadding * 2;
+
+  const scale = Math.min(
+    1,
+    maxWidth / canvas.width,
+    maxHeight / canvas.height
   );
-  ctx.lineTo(x + r, y + height);
-  ctx.quadraticCurveTo(x, y + height, x, y + height - r);
-  ctx.lineTo(x, y + r);
-  ctx.quadraticCurveTo(x, y, x + r, y);
-  ctx.closePath();
+
+  if (scale < 1) {
+    canvas.width = Math.round(canvas.width * scale);
+    canvas.height = Math.round(canvas.height * scale);
+  }
+
+  ctx.fillStyle = currentBackground;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  const actualCellWidth = cellWidth * scale;
+  const actualCellHeight = cellHeight * scale;
+  const actualGap = gap * scale;
+  const actualPadding = outerPadding * scale;
+
+  photos.forEach((photo, index) => {
+    const col = layout === "vertical"
+      ? 0
+      : layout === "horizontal"
+        ? index
+        : index % columns;
+
+    const row = layout === "vertical"
+      ? index
+      : layout === "horizontal"
+        ? 0
+        : Math.floor(index / columns);
+
+    const x = actualPadding + col * (actualCellWidth + actualGap);
+    const y = actualPadding + row * (actualCellHeight + actualGap);
+
+    drawPhoto(
+      ctx,
+      photo.image,
+      x,
+      y,
+      actualCellWidth,
+      actualCellHeight,
+      frame,
+      borderSize * scale,
+      borderColor
+    );
+  });
+
+  drawDecorations(ctx, canvas.width, canvas.height);
+
+  resultSection.hidden = false;
+  hasCreatedDesign = true;
+  updateMessage("Your photo collage is ready!");
 }
 
-function drawCover(ctx, img, x, y, width, height) {
-  const scale = Math.max(
-    width / img.naturalWidth,
-    height / img.naturalHeight
-  );
+/* DRAW INDIVIDUAL PHOTOS */
 
-  const sourceWidth = width / scale;
-  const sourceHeight = height / scale;
+function drawPhoto(ctx, image, x, y, width, height, frame, borderSize, borderColor) {
+  ctx.save();
 
-  const sourceX = (img.naturalWidth - sourceWidth) / 2;
-  const sourceY = (img.naturalHeight - sourceHeight) / 2;
+  if (frame === "shadow") {
+    ctx.shadowColor = "rgba(0,0,0,0.25)";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetX = 4;
+    ctx.shadowOffsetY = 7;
+  }
+
+  if (frame === "polaroid") {
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(x - 8, y - 8, width + 16, height + 35);
+
+    ctx.shadowColor = "transparent";
+    drawImageCover(ctx, image, x, y, width, height);
+  } else {
+    ctx.fillStyle = borderColor;
+    ctx.fillRect(
+      x - borderSize,
+      y - borderSize,
+      width + borderSize * 2,
+      height + borderSize * 2
+    );
+
+    if (frame === "rounded") {
+      roundedImage(ctx, image, x, y, width, height, 18);
+    } else {
+      drawImageCover(ctx, image, x, y, width, height);
+    }
+  }
+
+  ctx.restore();
+}
+
+/* IMAGE COVER */
+
+function drawImageCover(ctx, image, x, y, width, height) {
+  const imageRatio = image.width / image.height;
+  const boxRatio = width / height;
+
+  let sourceX = 0;
+  let sourceY = 0;
+  let sourceWidth = image.width;
+  let sourceHeight = image.height;
+
+  if (imageRatio > boxRatio) {
+    sourceWidth = image.height * boxRatio;
+    sourceX = (image.width - sourceWidth) / 2;
+  } else {
+    sourceHeight = image.width / boxRatio;
+    sourceY = (image.height - sourceHeight) / 2;
+  }
 
   ctx.drawImage(
-    img,
+    image,
     sourceX,
     sourceY,
     sourceWidth,
@@ -149,174 +377,99 @@ function drawCover(ctx, img, x, y, width, height) {
   );
 }
 
-function drawPhoto(ctx, photo, x, y, width, height) {
-  const frame = frameSelect.value;
-  const border = Number(borderSizeInput.value);
-  const color = borderColorInput.value;
+/* ROUNDED PHOTO */
 
-  const padding = frame === "none" ? 0 : 12;
-
-  const photoX = x + padding;
-  const photoY = y + padding;
-  const photoWidth = width - padding * 2;
-  const photoHeight = height - padding * 2;
-
-  if (frame === "shadow") {
-    ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.3)";
-    ctx.shadowBlur = 15;
-    ctx.shadowOffsetX = 4;
-    ctx.shadowOffsetY = 5;
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(x, y, width, height);
-    ctx.restore();
-  }
-
-  if (frame !== "none") {
-    ctx.fillStyle = frame === "simple" ? color : "#ffffff";
-    ctx.fillRect(x, y, width, height);
-  }
-
+function roundedImage(ctx, image, x, y, width, height, radius) {
   ctx.save();
 
-  if (frame === "rounded") {
-    roundedRect(
-      ctx,
-      photoX,
-      photoY,
-      photoWidth,
-      photoHeight,
-      22
-    );
-    ctx.clip();
-  }
+  ctx.beginPath();
+  ctx.roundRect(x, y, width, height, radius);
+  ctx.clip();
 
-  drawCover(
-    ctx,
-    photo.img,
-    photoX,
-    photoY,
-    photoWidth,
-    photoHeight
-  );
+  drawImageCover(ctx, image, x, y, width, height);
 
   ctx.restore();
-
-  if (border > 0) {
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = border;
-
-    if (frame === "rounded") {
-      roundedRect(
-        ctx,
-        photoX + border / 2,
-        photoY + border / 2,
-        photoWidth - border,
-        photoHeight - border,
-        22
-      );
-    } else {
-      ctx.strokeRect(
-        photoX + border / 2,
-        photoY + border / 2,
-        photoWidth - border,
-        photoHeight - border
-      );
-    }
-
-    ctx.stroke();
-    ctx.restore();
-  }
 }
 
-mergeBtn.addEventListener("click", function () {
-  if (photos.length < 2) {
-    message.textContent = "Please upload at least 2 photos.";
-    return;
-  }
+/* DRAW TEXT AND STICKERS */
 
-  const layout = layoutSelect.value;
-  const gap = Number(spacingInput.value);
-  const frame = frameSelect.value;
-  const padding = frame === "none" ? 0 : 12;
+function drawDecorations(ctx, width, height) {
+  const centerX = width / 2;
 
-  const tileWidth = 500;
-  const tileHeight = 400;
-  let columns = 1;
-  let rows = 1;
-
-  if (layout === "horizontal") {
-    columns = photos.length;
-    rows = 1;
-  } else if (layout === "vertical") {
-    columns = 1;
-    rows = photos.length;
-  } else {
-    columns = Math.ceil(Math.sqrt(photos.length));
-    rows = Math.ceil(photos.length / columns);
-  }
-
-  const canvasWidth =
-    columns * tileWidth + (columns + 1) * gap;
-
-  const canvasHeight =
-    rows * tileHeight + (rows + 1) * gap;
-
-  if (canvasWidth > 8000 || canvasHeight > 8000) {
-    message.textContent = "Too many photos for one collage.";
-    return;
-  }
-
-  resultCanvas.width = canvasWidth;
-  resultCanvas.height = canvasHeight;
-
-  const ctx = resultCanvas.getContext("2d");
-
-  ctx.fillStyle = backgroundInput.value;
-  ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-
-  photos.forEach((photo, index) => {
-    const row = Math.floor(index / columns);
-    const column = index % columns;
-
-    const x = gap + column * (tileWidth + gap);
-    const y = gap + row * (tileHeight + gap);
-
-    drawPhoto(ctx, photo, x, y, tileWidth, tileHeight);
+  addedStickers.forEach((sticker, index) => {
+    ctx.font = "45px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText(
+      sticker,
+      centerX,
+      65 + index * 55
+    );
   });
 
-  resultSection.hidden = false;
-  message.textContent = "Your photo collage is ready!";
-  resultSection.scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-});
+  addedTexts.forEach((item, index) => {
+    ctx.save();
 
-downloadBtn.addEventListener("click", function () {
-  if (!resultCanvas.width || !resultCanvas.height) return;
+    ctx.fillStyle = item.color;
+    ctx.font = `bold 38px "${item.font}"`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    ctx.shadowColor = "rgba(255,255,255,0.7)";
+    ctx.shadowBlur = 4;
+
+    ctx.fillText(
+      item.text,
+      centerX,
+      height - 55 - index * 48,
+      width - 50
+    );
+
+    ctx.restore();
+  });
+}
+
+/* DOWNLOAD */
+
+downloadBtn.addEventListener("click", () => {
+  if (!hasCreatedDesign) return;
 
   const format = formatSelect.value;
   const extension = format === "image/jpeg" ? "jpg" : "png";
 
   const link = document.createElement("a");
-  link.download = "toolhub-photo-collage." + extension;
-  link.href = resultCanvas.toDataURL(format, 0.92);
+  link.download = `toolhub-photo-collage.${extension}`;
+  link.href = finalCanvas.toDataURL(format, 0.95);
   link.click();
+
+  updateMessage("Your design has been downloaded!");
 });
 
-// Changing settings means the next collage will use the new settings.
+/* REFRESH AFTER SETTINGS CHANGE */
+
+function refreshDesign() {
+  if (hasCreatedDesign && photos.length > 0) {
+    createCollage();
+  }
+
+  if (photos.length === 0) {
+    resultSection.hidden = true;
+    hasCreatedDesign = false;
+  }
+}
+
 [
   layoutSelect,
   frameSelect,
-  backgroundInput,
   spacingInput,
   borderColorInput,
-  borderSizeInput,
-  formatSelect
+  borderSizeInput
 ].forEach(control => {
-  control.addEventListener("change", () => {
-    resultSection.hidden = true;
-  });
+  control.addEventListener("input", refreshDesign);
+  control.addEventListener("change", refreshDesign);
 });
+
+/* MESSAGE */
+
+function updateMessage(text) {
+  message.textContent = text;
+}
