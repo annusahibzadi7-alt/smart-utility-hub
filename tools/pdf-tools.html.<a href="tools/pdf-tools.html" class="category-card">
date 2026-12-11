@@ -4,8 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Explore free online PDF tools including PDF Maker, PDF Merger, PDF Splitter and PDF Compressor.">
+
     <title>PDF Tools - ToolHub</title>
-    <link rel="stylesheet" href="../../style.css">
+
+    <!-- Main Website CSS -->
+    <link rel="stylesheet" href="../style.css">
 
     <style>
         .pdf-page {
@@ -22,6 +27,7 @@
         .pdf-heading h1 {
             font-size: 40px;
             margin-bottom: 12px;
+            color: #1e293b;
         }
 
         .pdf-heading p {
@@ -58,6 +64,7 @@
         .pdf-card h2 {
             font-size: 22px;
             margin-bottom: 10px;
+            color: #1e293b;
         }
 
         .pdf-card p {
@@ -72,6 +79,11 @@
             background: #2563eb;
             color: white;
             text-decoration: none;
+            transition: .3s;
+        }
+
+        .pdf-btn:hover {
+            background: #1d4ed8;
         }
 
         .coming-soon {
@@ -88,9 +100,14 @@
             color: #2563eb;
             margin-bottom: 30px;
             font-weight: 600;
+            text-decoration: none;
         }
 
-        @media(max-width:600px) {
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media(max-width: 600px) {
             .pdf-page {
                 padding: 35px 5%;
             }
@@ -114,18 +131,21 @@
 <body>
 
     <header>
-        <a href="../../index.html" class="logo">ToolHub</a>
+        <a href="../index.html" class="logo">ToolHub</a>
+
         <nav>
             <ul>
-                <li><a href="../../index.html">Home</a></li>
-                <li><a href="../../index.html#featured-tools">Tools</a></li>
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#featured-tools">Tools</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="pdf-page">
 
-        <a href="../../index.html" class="back-link">← Back to Home</a>
+        <a href="../index.html" class="back-link">
+            ← Back to Home
+        </a>
 
         <div class="pdf-heading">
             <h1>PDF Tools</h1>
@@ -134,33 +154,41 @@
 
         <div class="pdf-grid">
 
+            <!-- PDF Maker -->
             <div class="pdf-card">
                 <div class="pdf-icon">📄</div>
                 <h2>PDF Maker</h2>
                 <p>Convert your images into PDF documents easily.</p>
+
                 <a href="pdf-compressor.html" class="pdf-btn">
                     Open Tool
                 </a>
             </div>
 
+            <!-- PDF Merger -->
             <div class="pdf-card">
                 <div class="pdf-icon">📚</div>
                 <h2>PDF Merger</h2>
                 <p>Combine multiple PDF files into one document.</p>
+
                 <span class="coming-soon">Coming Soon</span>
             </div>
 
+            <!-- PDF Splitter -->
             <div class="pdf-card">
                 <div class="pdf-icon">✂️</div>
                 <h2>PDF Splitter</h2>
                 <p>Separate PDF pages into individual files.</p>
+
                 <span class="coming-soon">Coming Soon</span>
             </div>
 
+            <!-- PDF Compressor -->
             <div class="pdf-card">
                 <div class="pdf-icon">🗜️</div>
                 <h2>PDF Compressor</h2>
                 <p>Reduce the file size of PDF documents.</p>
+
                 <span class="coming-soon">Coming Soon</span>
             </div>
 
