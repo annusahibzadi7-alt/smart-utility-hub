@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF Tools - ToolHub</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .pdf-page {
+            min-height: 100vh;
+            background: #f7f9fc;
+            padding: 60px 6%;
+        }
+
+        .pdf-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .pdf-heading h1 {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .pdf-heading p {
+            color: #64748b;
+        }
+
+        .pdf-grid {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .pdf-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,.07);
+            transition: .3s;
+        }
+
+        .pdf-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(37,99,235,.15);
+        }
+
+        .pdf-icon {
+            font-size: 45px;
+            margin-bottom: 15px;
+        }
+
+        .pdf-card h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .pdf-card p {
+            color: #64748b;
+            margin-bottom: 22px;
+        }
+
+        .pdf-btn {
+            display: inline-block;
+            padding: 11px 25px;
+            border-radius: 30px;
+            background: #2563eb;
+            color: white;
+        }
+
+        .coming-soon {
+            background: #e2e8f0;
+            color: #475569;
+            padding: 8px 18px;
+            border-radius: 25px;
+            display: inline-block;
+            font-size: 13px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: #2563eb;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        @media(max-width:600px) {
+            .pdf-page {
+                padding: 35px 5%;
+            }
+
+            .pdf-heading h1 {
+                font-size: 30px;
+            }
+
+            .pdf-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+
+            .pdf-card {
+                padding: 27px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="index.html" class="logo">ToolHub</a>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#featured-tools">Tools</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="pdf-page">
+
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <div class="pdf-heading">
+            <h1>PDF Tools</h1>
+            <p>All your PDF utilities in one place.</p>
+        </div>
+
+        <div class="pdf-grid">
+
+            <div class="pdf-card">
+                <div class="pdf-icon">📄</div>
+                <h2>PDF Maker</h2>
+                <p>Convert your images into PDF documents easily.</p>
+                <a href="tools/pdf-compressor.html" class="pdf-btn">
+                    Open Tool
+                </a>
+            </div>
+
+            <div class="pdf-card">
+                <div class="pdf-icon">📚</div>
+                <h2>PDF Merger</h2>
+                <p>Combine multiple PDF files into one document.</p>
+                <span class="coming-soon">Coming Soon</span>
+            </div>
+
+            <div class="pdf-card">
+                <div class="pdf-icon">✂️</div>
+                <h2>PDF Splitter</h2>
+                <p>Separate PDF pages into individual files.</p>
+                <span class="coming-soon">Coming Soon</span>
+            </div>
+
+            <div class="pdf-card">
+                <div class="pdf-icon">🗜️</div>
+                <h2>PDF Compressor</h2>
+                <p>Reduce the file size of PDF documents.</p>
+                <span class="coming-soon">Coming Soon</span>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
