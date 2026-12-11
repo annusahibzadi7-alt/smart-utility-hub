@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>PDF Tools - ToolHub</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../../style.css">
 
     <style>
         .pdf-page {
@@ -71,6 +71,7 @@
             border-radius: 30px;
             background: #2563eb;
             color: white;
+            text-decoration: none;
         }
 
         .coming-soon {
@@ -113,18 +114,18 @@
 <body>
 
     <header>
-        <a href="index.html" class="logo">ToolHub</a>
+        <a href="../../index.html" class="logo">ToolHub</a>
         <nav>
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="index.html#featured-tools">Tools</a></li>
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../index.html#featured-tools">Tools</a></li>
             </ul>
         </nav>
     </header>
 
     <main class="pdf-page">
 
-        <a href="index.html" class="back-link">← Back to Home</a>
+        <a href="../../index.html" class="back-link">← Back to Home</a>
 
         <div class="pdf-heading">
             <h1>PDF Tools</h1>
@@ -137,7 +138,7 @@
                 <div class="pdf-icon">📄</div>
                 <h2>PDF Maker</h2>
                 <p>Convert your images into PDF documents easily.</p>
-                <a href="tools/pdf-compressor.html" class="pdf-btn">
+                <a href="pdf-compressor.html" class="pdf-btn">
                     Open Tool
                 </a>
             </div>
