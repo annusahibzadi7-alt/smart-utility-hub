@@ -1,17 +1,280 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Word Counter - ToolHub</title>
-    <link rel="stylesheet" href="../style.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free online Word Counter. Count words, characters, sentences and paragraphs instantly.">
+    <title>Word Counter | ToolHub</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f7ff;
+            color: #172554;
+            font-family: 'Poppins', Arial, sans-serif;
+        }
+
+        .word-page {
+            min-height: 85vh;
+            padding: 55px 20px 70px;
+        }
+
+        .word-container {
+            max-width: 1050px;
+            margin: auto;
+        }
+
+        .page-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .heading-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            background: #e5edff;
+            color: #2563eb;
+            font-size: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 34px;
+            margin: 0 0 10px;
+            color: #172554;
+        }
+
+        .page-heading p {
+            color: #64748b;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .editor-card {
+            background: white;
+            padding: 28px;
+            border-radius: 22px;
+            border: 1px solid #e5eaf5;
+            box-shadow: 0 12px 35px rgba(30, 64, 175, 0.07);
+        }
+
+        .editor-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .editor-top h2 {
+            font-size: 17px;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        .live-status {
+            color: #16a34a;
+            font-size: 12px;
+            font-weight: 600;
+            background: #f0fdf4;
+            padding: 7px 12px;
+            border-radius: 20px;
+        }
+
+        #textInput {
+            width: 100%;
+            min-height: 260px;
+            resize: vertical;
+            padding: 20px;
+            border: 1.5px solid #dbe4f0;
+            border-radius: 15px;
+            outline: none;
+            background: #f9fbff;
+            color: #1e293b;
+            font-family: inherit;
+            font-size: 15px;
+            line-height: 1.8;
+            transition: 0.2s;
+        }
+
+        #textInput:focus {
+            border-color: #3b82f6;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.09);
+        }
+
+        #textInput::placeholder {
+            color: #94a3b8;
+        }
+
+        .editor-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 17px;
+        }
+
+        .editor-hint {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-buttons button {
+            padding: 10px 17px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .copy-btn {
+            background: #2563eb;
+            color: white;
+            border: 1px solid #2563eb;
+        }
+
+        .copy-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .clear-btn {
+            background: white;
+            color: #475569;
+            border: 1px solid #dbe4f0;
+        }
+
+        .clear-btn:hover {
+            background: #f1f5f9;
+        }
+
+        .stats-heading {
+            font-size: 19px;
+            margin: 32px 0 16px;
+            color: #172554;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid #e5eaf5;
+            border-radius: 16px;
+            box-shadow: 0 5px 18px rgba(30, 64, 175, 0.04);
+            transition: 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(30, 64, 175, 0.08);
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat-number {
+            font-size: 29px;
+            font-weight: 700;
+            color: #2563eb;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .stat-description {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 6px;
+        }
+
+        .notice {
+            margin-top: 22px;
+            padding: 15px 18px;
+            border-radius: 12px;
+            background: #eff6ff;
+            color: #475569;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        @media(max-width: 700px) {
+            .word-page {
+                padding: 35px 14px 50px;
+            }
+
+            .page-heading h1 {
+                font-size: 27px;
+            }
+
+            .editor-card {
+                padding: 18px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 11px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-number {
+                font-size: 24px;
+            }
+
+            #textInput {
+                min-height: 220px;
+                padding: 14px;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .editor-actions {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .action-buttons button {
+                flex: 1;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- HEADER (same design feel for consistency) -->
 <header>
-
     <div class="logo">
         <i class="fa-solid fa-toolbox"></i>
         <span>ToolHub</span>
@@ -20,59 +283,187 @@
     <nav>
         <ul>
             <li><a href="../index.html">Home</a></li>
-            <li><a href="#">PDF Tools</a></li>
-            <li><a href="#">Image Tools</a></li>
-            <li><a href="#">Text Tools</a></li>
-            <li><a href="#">Calculators</a></li>
+            <li><a href="pdf-tools.html">PDF Tools</a></li>
+            <li><a href="image-tools.html">Image Tools</a></li>
+            <li><a href="text-tools.html">Text Tools</a></li>
+            <li><a href="calculators.html">Calculators</a></li>
         </ul>
     </nav>
-
 </header>
 
+<main class="word-page">
 
-<!-- TOOL SECTION -->
-<section class="tool-page">
+    <div class="word-container">
 
-    <h1>Word Counter Tool</h1>
-
-    <p>Type or paste your text below to count words and characters instantly.</p>
-
-    <textarea id="textInput" placeholder="Start typing here..."></textarea>
-
-    <div class="result-box">
-
-        <div class="box">
-            <h2 id="wordCount">0</h2>
-            <p>Words</p>
+        <div class="page-heading">
+            <div class="heading-icon">📝</div>
+            <h1>Word Counter</h1>
+            <p>Count words, characters and more with our free online tool.</p>
         </div>
 
-        <div class="box">
-            <h2 id="charCount">0</h2>
-            <p>Characters</p>
+        <section class="editor-card">
+
+            <div class="editor-top">
+                <h2>Your Text</h2>
+                <span class="live-status">● Live Counting</span>
+            </div>
+
+            <textarea
+                id="textInput"
+                placeholder="Start typing or paste your text here..."
+                spellcheck="true"
+            ></textarea>
+
+            <div class="editor-actions">
+                <span class="editor-hint">Your text is processed in your browser.</span>
+
+                <div class="action-buttons">
+                    <button class="copy-btn" id="copyBtn" type="button">
+                        📋 Copy Text
+                    </button>
+
+                    <button class="clear-btn" id="clearBtn" type="button">
+                        ✕ Clear
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <h2 class="stats-heading">Text Statistics</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-label">📝 Words</div>
+                <p class="stat-number" id="wordCount">0</p>
+                <div class="stat-description">Total words</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">🔤 Characters</div>
+                <p class="stat-number" id="charCount">0</p>
+                <div class="stat-description">Including spaces</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">🔡 No Spaces</div>
+                <p class="stat-number" id="noSpaceCount">0</p>
+                <div class="stat-description">Characters without spaces</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">📄 Sentences</div>
+                <p class="stat-number" id="sentenceCount">0</p>
+                <div class="stat-description">Total sentences</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">📑 Paragraphs</div>
+                <p class="stat-number" id="paragraphCount">0</p>
+                <div class="stat-description">Non-empty paragraphs</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">⏱️ Reading Time</div>
+                <p class="stat-number" id="readingTime">0 min</p>
+                <div class="stat-description">Estimated at 200 words/min</div>
+            </div>
+
+        </section>
+
+        <div class="notice">
+            <strong>Tip:</strong> Paste or type your content in the text box.
+            All statistics update automatically as you write.
         </div>
 
     </div>
 
-</section>
+</main>
 
-
-<!-- SCRIPT -->
 <script>
 const textInput = document.getElementById("textInput");
+
 const wordCount = document.getElementById("wordCount");
 const charCount = document.getElementById("charCount");
+const noSpaceCount = document.getElementById("noSpaceCount");
+const sentenceCount = document.getElementById("sentenceCount");
+const paragraphCount = document.getElementById("paragraphCount");
+const readingTime = document.getElementById("readingTime");
 
-textInput.addEventListener("input", function () {
+function updateCounts() {
 
-    let text = this.value;
+    const text = textInput.value;
 
+    // Character counts
     charCount.textContent = text.length;
+    noSpaceCount.textContent = text.replace(/\s/g, "").length;
 
-    let words = text.trim().split(/\s+/).filter(w => w !== "");
+    // Word count
+    const words = text.trim()
+        ? text.trim().split(/\s+/)
+        : [];
 
-    wordCount.textContent = text.trim() === "" ? 0 : words.length;
+    wordCount.textContent = words.length;
 
+    // Sentence count
+    const sentences = text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+    sentenceCount.textContent = text.trim()
+        ? sentences.filter(s => s.trim()).length
+        : 0;
+
+    // Paragraph count
+    const paragraphs = text.split(/\n+/)
+        .filter(p => p.trim() !== "");
+
+    paragraphCount.textContent = paragraphs.length;
+
+    // Reading time
+    const minutes = words.length / 200;
+
+    readingTime.textContent = words.length === 0
+        ? "0 min"
+        : minutes < 1
+            ? "Less than 1 min"
+            : Math.ceil(minutes) + " min";
+}
+
+// Live updates
+textInput.addEventListener("input", updateCounts);
+
+// Clear button
+document.getElementById("clearBtn").addEventListener("click", function() {
+    textInput.value = "";
+    updateCounts();
+    textInput.focus();
 });
+
+// Copy button
+document.getElementById("copyBtn").addEventListener("click", async function() {
+
+    const text = textInput.value;
+
+    if (!text.trim()) {
+        this.textContent = "Nothing to Copy";
+        setTimeout(() => this.textContent = "📋 Copy Text", 1500);
+        return;
+    }
+
+    try {
+        await navigator.clipboard.writeText(text);
+        this.textContent = "✓ Copied!";
+    } catch (error) {
+        textInput.select();
+        const copied = document.execCommand("copy");
+        this.textContent = copied ? "✓ Copied!" : "Copy Failed";
+    }
+
+    setTimeout(() => {
+        this.textContent = "📋 Copy Text";
+    }, 1800);
+});
+
+updateCounts();
 </script>
 
 </body>
