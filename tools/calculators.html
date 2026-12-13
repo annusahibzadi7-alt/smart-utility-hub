@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calculators - ToolHub</title>
+
+    <meta name="description" content="Explore free online calculators including Simple Calculator and BMI Calculator.">
+
+    <link rel="stylesheet" href="../style.css">
+
+    <script src="https://kit.fontawesome.com/6f9f7f7b39.js" crossorigin="anonymous"></script>
+
+    <style>
+        .calculator-page {
+            padding: 70px 8%;
+            min-height: 70vh;
+            text-align: center;
+        }
+
+        .calculator-page h1 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .calculator-page .intro {
+            color: #777;
+            margin-bottom: 45px;
+        }
+
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .calculator-card {
+            background: white;
+            padding: 35px 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+            text-decoration: none;
+            color: #222;
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .calculator-card i {
+            font-size: 42px;
+            color: #2563eb;
+            margin-bottom: 20px;
+        }
+
+        .calculator-card h2 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+
+        .calculator-card p {
+            color: #777;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .calculator-card span {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 11px 25px;
+            border-radius: 7px;
+            font-weight: 500;
+        }
+
+        @media(max-width: 600px) {
+            .calculator-page {
+                padding: 45px 5%;
+            }
+
+            .calculator-page h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <i class="fa-solid fa-toolbox"></i>
+        <span>ToolHub</span>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="pdf-tools.html">PDF Tools</a></li>
+            <li><a href="word-counter.html">Word Counter</a></li>
+            <li><a href="calculators.html">Calculators</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="calculator-page">
+
+    <h1>Online Calculators</h1>
+
+    <p class="intro">
+        Explore our free calculators for quick and easy calculations.
+    </p>
+
+    <div class="calculator-grid">
+
+        <a href="calculator.html" class="calculator-card">
+
+            <i class="fa-solid fa-calculator"></i>
+
+            <h2>Simple Calculator</h2>
+
+            <p>
+                Perform basic mathematical calculations
+                including addition, subtraction,
+                multiplication and division.
+            </p>
+
+            <span>Open Calculator</span>
+
+        </a>
+
+        <a href="bmi-calculator.html" class="calculator-card">
+
+            <i class="fa-solid fa-heart-pulse"></i>
+
+            <h2>BMI Calculator</h2>
+
+            <p>
+                Calculate Body Mass Index using
+                your height and weight.
+            </p>
+
+            <span>Open Calculator</span>
+
+        </a>
+
+    </div>
+
+</section>
+
+<footer>
+    <div class="footer-bottom">
+        <p>© 2026 ToolHub. All Rights Reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>
