@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Summarize long text into shorter summaries with ToolHub Text Summarizer.">
+<title>Text Summarizer | ToolHub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f8ff;
+    color: #172554;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.navbar {
+    background: white;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 20px rgba(20,40,100,.06);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 800;
+    color: #2563eb;
+}
+
+.logo span {
+    color: #172554;
+}
+
+.back-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.back-link:hover {
+    color: #2563eb;
+}
+
+.hero {
+    width: 86%;
+    margin: 35px auto;
+    padding: 42px 20px;
+    text-align: center;
+    color: white;
+    border-radius: 24px;
+    background: linear-gradient(120deg,#2563eb,#6366f1,#9333ea);
+    box-shadow: 0 15px 35px rgba(79,70,229,.18);
+}
+
+.hero-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 15px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    background: rgba(255,255,255,.18);
+}
+
+.hero h1 {
+    font-size: clamp(27px,4vw,38px);
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 13px;
+    color: #e0e7ff;
+    line-height: 1.8;
+}
+
+.container {
+    width: 86%;
+    max-width: 1150px;
+    margin: 40px auto 75px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.section-heading h2 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.section-heading p {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.panel {
+    background: white;
+    border: 1px solid #e5eaf5;
+    border-radius: 19px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(30,64,175,.05);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 17px;
+    gap: 10px;
+}
+
+.panel-header h3 {
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.panel-header i {
+    color: #6366f1;
+    margin-right: 7px;
+}
+
+.small-label {
+    font-size: 11px;
+    color: #64748b;
+}
+
+textarea {
+    width: 100%;
+    min-height: 290px;
+    resize: vertical;
+    padding: 17px;
+    border: 1px solid #dbe3f0;
+    border-radius: 13px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #334155;
+    background: #fbfdff;
+    transition: .2s;
+}
+
+textarea:focus {
+    border-color: #818cf8;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.09);
+}
+
+textarea::placeholder {
+    color: #94a3b8;
+}
+
+.input-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 12px;
+    align-items: center;
+}
+
+.stats {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.clear-btn {
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    color: #dc2626;
+}
+
+.options {
+    margin-top: 21px;
+}
+
+.options label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dbe3f0;
+    border-radius: 11px;
+    outline: none;
+    background: #fbfdff;
+    color: #334155;
+    font-family: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.generate-btn {
+    width: 100%;
+    margin-top: 19px;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(110deg,#2563eb,#6366f1);
+    color: white;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.generate-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79,70,229,.22);
+}
+
+.generate-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.output-box {
+    min-height: 290px;
+    padding: 17px;
+    border: 1px solid #dbe3f0;
+    border-radius: 13px;
+    background: #fbfdff;
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.placeholder {
+    color: #94a3b8;
+    text-align: center;
+    padding-top: 75px;
+}
+
+.placeholder i {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 14px;
+    color: #a5b4fc;
+}
+
+.output-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.copy-btn {
+    padding: 9px 15px;
+    background: #eef2ff;
+    color: #4338ca;
+    border: none;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.copy-btn:hover {
+    background: #e0e7ff;
+}
+
+.copy-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.message {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.notice {
+    margin-top: 25px;
+    padding: 17px;
+    background: #eef2ff;
+    border: 1px solid #dbeafe;
+    border-radius: 13px;
+    color: #475569;
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+.notice i {
+    color: #4f46e5;
+    margin-right: 6px;
+}
+
+footer {
+    background: #172554;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+}
+
+footer span {
+    color: white;
+    font-weight: 700;
+}
+
+@media(max-width:800px) {
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .hero, .container {
+        width: 92%;
+    }
+}
+
+@media(max-width:500px) {
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .hero {
+        margin-top: 22px;
+        padding: 35px 17px;
+    }
+
+    .container {
+        margin-top: 30px;
+    }
+
+    .panel {
+        padding: 17px;
+    }
+
+    textarea, .output-box {
+        min-height: 230px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <a href="../index.html" class="logo">Tool<span>Hub.</span></a>
+    <a href="ai-tools.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Back to AI Tools
+    </a>
+</nav>
+
+<section class="hero">
+    <div class="hero-icon">
+        <i class="fa-solid fa-file-lines"></i>
+    </div>
+    <h1>Text Summarizer</h1>
+    <p>Make long text shorter, clearer and easier to understand.</p>
+</section>
+
+<main class="container">
+
+    <div class="section-heading">
+        <h2>Summarize Your Text</h2>
+        <p>Paste your content and choose your preferred summary length.</p>
+    </div>
+
+    <div class="workspace">
+
+        <section class="panel">
+            <div class="panel-header">
+                <h3><i class="fa-solid fa-pen-to-square"></i> Your Text</h3>
+                <span class="small-label">Input</span>
+            </div>
+
+            <textarea id="inputText" placeholder="Paste or type your text here..."></textarea>
+
+            <div class="input-footer">
+                <span class="stats" id="inputStats">0 words · 0 characters</span>
+                <button class="clear-btn" id="clearBtn">
+                    <i class="fa-solid fa-trash"></i> Clear text
+                </button>
+            </div>
+
+            <div class="options">
+                <label for="summaryLength">Summary Length</label>
+                <select id="summaryLength">
+                    <option value="25">Short — 25%</option>
+                    <option value="40" selected>Medium — 40%</option>
+                    <option value="60">Long — 60%</option>
+                </select>
+            </div>
+
+            <button class="generate-btn" id="generateBtn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                Generate Summary
+            </button>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h3><i class="fa-solid fa-file-circle-check"></i> Summary Result</h3>
+                <span class="small-label">Output</span>
+            </div>
+
+            <div class="output-box" id="output">
+                <div class="placeholder">
+                    <i class="fa-solid fa-file-lines"></i>
+                    Your summary will appear here.
+                </div>
+            </div>
+
+            <div class="output-footer">
+                <span class="stats" id="outputStats">Waiting for summary...</span>
+                <button class="copy-btn" id="copyBtn" disabled>
+                    <i class="fa-regular fa-copy"></i> Copy Summary
+                </button>
+            </div>
+        </section>
+
+    </div>
+
+    <div class="notice">
+        <i class="fa-solid fa-circle-info"></i>
+        This free tool uses a basic sentence-scoring algorithm to select important sentences.
+        It does not use an AI model, and summaries may need manual review.
+    </div>
+
+</main>
+
+<footer>
+    © 2026 <span>ToolHub</span>. All Rights Reserved.
+</footer>
+
+<script>
+const inputText = document.getElementById("inputText");
+const inputStats = document.getElementById("inputStats");
+const output = document.getElementById("output");
+const outputStats = document.getElementById("outputStats");
+const generateBtn = document.getElementById("generateBtn");
+const copyBtn = document.getElementById("copyBtn");
+const clearBtn = document.getElementById("clearBtn");
+const summaryLength = document.getElementById("summaryLength");
+
+let currentSummary = "";
+
+const stopWords = new Set([
+    "the","a","an","and","or","but","if","is","are","was","were",
+    "be","been","being","to","of","in","on","at","by","for",
+    "with","from","as","it","its","this","that","these","those",
+    "he","she","they","them","we","you","i","his","her","their",
+    "our","your","my","me","do","does","did","has","have","had",
+    "will","would","can","could","should","may","might","must",
+    "not","no","so","than","then","there","here","also","very",
+    "into","about","after","before","when","while","which","who",
+    "what","where","how","all","any","some","such","more","most",
+    "many","much","other","only","own","same","just","because",
+    "through","during","each","both","up","down","out","over",
+    "under","again","further","once","am","were","being"
+]);
+
+function countWords(text) {
+    const words = text.trim().match(/\b[\p{L}\p{N}']+\b/gu);
+    return words ? words.length : 0;
+}
+
+function updateInputStats() {
+    const text = inputText.value;
+    inputStats.textContent =
+        countWords(text) + " words · " + text.length + " characters";
+}
+
+inputText.addEventListener("input", updateInputStats);
+
+function splitSentences(text) {
+    return text.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+}
+
+function summarize(text, percentage) {
+    const sentences = splitSentences(text)
+        .map((sentence, index) => ({
+            text: sentence.trim(),
+            index
+        }))
+        .filter(sentence => sentence.text.length > 0);
+
+    if (sentences.length === 0) {
+        return "";
+    }
+
+    if (sentences.length === 1) {
+        return sentences[0].text;
+    }
+
+    const frequency = {};
+
+    sentences.forEach(sentence => {
+        const words = sentence.text.toLowerCase()
+            .match(/[\p{L}\p{N}']+/gu) || [];
+
+        words.forEach(word => {
+            if (!stopWords.has(word) && word.length > 2) {
+                frequency[word] = (frequency[word] || 0) + 1;
+            }
+        });
+    });
+
+    const scored = sentences.map(sentence => {
+        const words = sentence.text.toLowerCase()
+            .match(/[\p{L}\p{N}']+/gu) || [];
+
+        let score = 0;
+        let usefulWords = 0;
+
+        words.forEach(word => {
+            if (!stopWords.has(word) && word.length > 2) {
+                score += frequency[word] || 0;
+                usefulWords++;
+            }
+        });
+
+        score = usefulWords ? score / usefulWords : 0;
+
+        // Give a small preference to sentences near the beginning.
+        if (sentence.index === 0) score *= 1.15;
+
+        // Very short sentences are less likely to carry useful context.
+        if (words.length < 4) score *= 0.5;
+
+        return {
+            ...sentence,
+            score
+        };
+    });
+
+    const wanted = Math.max(
+        1,
+        Math.ceil(sentences.length * percentage / 100)
+    );
+
+    const selected = scored
+        .sort((a, b) => b.score - a.score)
+        .slice(0, wanted)
+        .sort((a, b) => a.index - b.index);
+
+    return selected.map(sentence => sentence.text).join(" ");
+}
+
+generateBtn.addEventListener("click", () => {
+    const text = inputText.value.trim();
+
+    if (!text) {
+        alert("Please enter some text first.");
+        inputText.focus();
+        return;
+    }
+
+    if (countWords(text) < 10) {
+        alert("Please enter at least 10 words for a useful summary.");
+        inputText.focus();
+        return;
+    }
+
+    const percentage = Number(summaryLength.value);
+
+    currentSummary = summarize(text, percentage);
+
+    output.textContent = currentSummary;
+    outputStats.textContent =
+        countWords(currentSummary) + " words · " +
+        currentSummary.length + " characters";
+
+    copyBtn.disabled = !currentSummary;
+});
+
+clearBtn.addEventListener("click", () => {
+    inputText.value = "";
+    currentSummary = "";
+
+    updateInputStats();
+
+    output.innerHTML = `
+        <div class="placeholder">
+            <i class="fa-solid fa-file-lines"></i>
+            Your summary will appear here.
+        </div>
+    `;
+
+    outputStats.textContent = "Waiting for summary...";
+    copyBtn.disabled = true;
+});
+
+copyBtn.addEventListener("click", async () => {
+    if (!currentSummary) return;
+
+    try {
+        await navigator.clipboard.writeText(currentSummary);
+        copyBtn.innerHTML =
+            '<i class="fa-solid fa-check"></i> Copied!';
+
+        setTimeout(() => {
+            copyBtn.innerHTML =
+                '<i class="fa-regular fa-copy"></i> Copy Summary';
+        }, 1800);
+    } catch (error) {
+        alert("Copy failed. Please select and copy the summary manually.");
+    }
+});
+</script>
+
+</body>
+</html>
