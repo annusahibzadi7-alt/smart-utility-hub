@@ -470,6 +470,8 @@ footer span {
 </footer>
 
 <script>
+]
+<script>
 const inputText = document.getElementById("inputText");
 const inputStats = document.getElementById("inputStats");
 const output = document.getElementById("output");
@@ -493,11 +495,11 @@ const stopWords = new Set([
     "what","where","how","all","any","some","such","more","most",
     "many","much","other","only","own","same","just","because",
     "through","during","each","both","up","down","out","over",
-    "under","again","further","once","am","were","being"
+    "under","again","further","once","am"
 ]);
 
 function countWords(text) {
-    const words = text.trim().match(/\b[\p{L}\p{N}']+\b/gu);
+    const words = text.trim().match(/[\p{L}\p{N}']+/gu);
     return words ? words.length : 0;
 }
 
@@ -517,18 +519,23 @@ function summarize(text, percentage) {
     const sentences = splitSentences(text)
         .map((sentence, index) => ({
             text: sentence.trim(),
-            index
+            index: index
         }))
         .filter(sentence => sentence.text.length > 0);
 
-    if (sentences.length === 0) {
-        return "";
-    }
+    if (sentences.length === 0) return "";
 
     if (sentences.length === 1) {
         return sentences[0].text;
     }
 
+    // Select the exact number of sentences based on percentage.
+    const wanted = Math.min(
+        sentences.length,
+        Math.max(1, Math.ceil(sentences.length * percentage / 100))
+    );
+
+    // Count important word frequency.
     const frequency = {};
 
     sentences.forEach(sentence => {
@@ -542,6 +549,7 @@ function summarize(text, percentage) {
         });
     });
 
+    // Score every original sentence.
     const scored = sentences.map(sentence => {
         const words = sentence.text.toLowerCase()
             .match(/[\p{L}\p{N}']+/gu) || [];
@@ -558,25 +566,21 @@ function summarize(text, percentage) {
 
         score = usefulWords ? score / usefulWords : 0;
 
-        // Give a small preference to sentences near the beginning.
+        // Give the opening sentence a small preference.
         if (sentence.index === 0) score *= 1.15;
 
-        // Very short sentences are less likely to carry useful context.
+        // Avoid selecting very short sentences unnecessarily.
         if (words.length < 4) score *= 0.5;
 
         return {
             ...sentence,
-            score
+            score: score
         };
     });
 
-    const wanted = Math.max(
-        1,
-        Math.ceil(sentences.length * percentage / 100)
-    );
-
+    // Rank sentences by score, then keep only the exact requested count.
     const selected = scored
-        .sort((a, b) => b.score - a.score)
+        .sort((a, b) => b.score - a.score || a.index - b.index)
         .slice(0, wanted)
         .sort((a, b) => a.index - b.index);
 
@@ -603,6 +607,7 @@ generateBtn.addEventListener("click", () => {
     currentSummary = summarize(text, percentage);
 
     output.textContent = currentSummary;
+
     outputStats.textContent =
         countWords(currentSummary) + " words · " +
         currentSummary.length + " characters";
@@ -632,6 +637,7 @@ copyBtn.addEventListener("click", async () => {
 
     try {
         await navigator.clipboard.writeText(currentSummary);
+
         copyBtn.innerHTML =
             '<i class="fa-solid fa-check"></i> Copied!';
 
@@ -639,10 +645,13 @@ copyBtn.addEventListener("click", async () => {
             copyBtn.innerHTML =
                 '<i class="fa-regular fa-copy"></i> Copy Summary';
         }, 1800);
+
     } catch (error) {
-        alert("Copy failed. Please select and copy the summary manually.");
+        alert("Copy failed. Please copy the text manually.");
     }
 });
+</script>
+
 </script>
 
 </body>
