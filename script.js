@@ -161,39 +161,103 @@ window.addEventListener("scroll", () => {
 });
 
 
+
 // ==========================
-// Search Filter (Categories)
+// ToolHub Smart Search
+// Categories + Individual Tools
 // ==========================
 
 const searchInput = document.querySelector(".search-box input");
+const searchButton = document.querySelector(".search-box button");
 
-const categoryCards = document.querySelectorAll(".category-card");
+const allSearchCards = document.querySelectorAll(
+    ".category-card, .tool-card"
+);
 
-if (searchInput) {
+const searchSection = document.querySelector(".search-section");
 
-    searchInput.addEventListener("keyup", function () {
+let noResults = document.createElement("p");
 
-        const value = this.value.toLowerCase();
+noResults.id = "noSearchResults";
+noResults.textContent = "No tools found. Try another search.";
+noResults.style.cssText =
+    "display:none;color:#dc2626;margin-top:20px;font-weight:500;";
 
-        categoryCards.forEach(card => {
+if (searchSection) {
+    searchSection.appendChild(noResults);
+}
 
-            const text = card.innerText.toLowerCase();
+function searchTools() {
 
-            if (text.includes(value)) {
+    if (!searchInput) return;
 
-                card.style.display = "block";
+    const value = searchInput.value.trim().toLowerCase();
 
-            } else {
+    let matchCount = 0;
+    let firstMatch = null;
 
-                card.style.display = "none";
+    allSearchCards.forEach(card => {
 
+        const text = card.textContent.toLowerCase();
+
+        const matched = value === "" || text.includes(value);
+
+        card.style.display = matched ? "" : "none";
+
+        if (matched && value !== "") {
+            matchCount++;
+
+            if (!firstMatch) {
+                firstMatch = card;
             }
-
-        });
+        }
 
     });
 
+    if (noResults) {
+        noResults.style.display =
+            value !== "" && matchCount === 0 ? "block" : "none";
+    }
+
+    return firstMatch;
 }
+
+// Live search while typing
+if (searchInput) {
+    searchInput.addEventListener("input", searchTools);
+
+    // Search when Enter is pressed
+    searchInput.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            const firstMatch = searchTools();
+
+            if (firstMatch) {
+                firstMatch.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+            }
+        }
+    });
+}
+
+// Search button
+if (searchButton) {
+    searchButton.addEventListener("click", function() {
+
+        const firstMatch = searchTools();
+
+        if (firstMatch) {
+            firstMatch.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+        }
+
+    });
+}
+
 
 
 // ==========================
