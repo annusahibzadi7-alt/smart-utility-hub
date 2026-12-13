@@ -2,229 +2,480 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Simple Calculator | ToolHub</title>
-
-    <link rel="stylesheet" href="../style.css">
-    <script src="https://kit.fontawesome.com/6f9f7f7b39.js" crossorigin="anonymous"></script>
-
-    <style>
-        body {
-            background: #f4f7fc;
-        }
-
-        .calc-section {
-            min-height: 75vh;
-            padding: 65px 20px;
-            text-align: center;
-        }
-
-        .calc-section h1 {
-            font-size: 34px;
-            color: #172554;
-            margin-bottom: 10px;
-        }
-
-        .calc-section .subtitle {
-            color: #64748b;
-            margin-bottom: 35px;
-        }
-
-        .calc-container {
-            width: 100%;
-            max-width: 360px;
-            margin: auto;
-            padding: 25px;
-            background: #ffffff;
-            border-radius: 22px;
-            box-shadow: 0 12px 40px rgba(30, 64, 175, 0.12);
-            border: 1px solid #e5eaf5;
-        }
-
-        #display {
-            width: 100%;
-            height: 85px;
-            box-sizing: border-box;
-            border: none;
-            outline: none;
-            background: #f1f5fb;
-            border-radius: 14px;
-            padding: 15px;
-            margin-bottom: 20px;
-            text-align: right;
-            font-size: 32px;
-            font-weight: 600;
-            color: #172554;
-        }
-
-        .calc-buttons {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-        }
-
-        .calc-buttons button {
-            height: 58px;
-            border: none;
-            border-radius: 13px;
-            background: #eef2ff;
-            color: #1e3a8a;
-            font-size: 20px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .calc-buttons button:hover {
-            background: #dbeafe;
-            transform: translateY(-2px);
-        }
-
-        .calc-buttons .operator {
-            background: #dbeafe;
-            color: #2563eb;
-        }
-
-        .calc-buttons .clear {
-            background: #fee2e2;
-            color: #dc2626;
-        }
-
-        .calc-buttons .equal {
-            background: #2563eb;
-            color: white;
-        }
-
-        .calc-buttons .equal:hover {
-            background: #1d4ed8;
-        }
-
-        .calc-buttons .zero {
-            grid-column: span 2;
-        }
-
-        @media(max-width: 480px) {
-            .calc-section {
-                padding: 40px 15px;
-            }
-
-            .calc-section h1 {
-                font-size: 28px;
-            }
-
-            .calc-container {
-                padding: 18px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Scientific Calculator | ToolHub</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/14.0.1/math.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080f20;color:#eaf0ff;font-family:Arial,sans-serif}
+.calc-header{padding:18px 6%;display:flex;justify-content:space-between;align-items:center;background:#101b32;border-bottom:1px solid #263957}
+.calc-logo{font-size:22px;font-weight:800;color:#65a9ff}
+.calc-header a{color:#c7d8f5;text-decoration:none}
+.hero{text-align:center;padding:38px 15px 20px}
+.hero h1{font-size:32px;margin:0 0 10px}
+.hero p{color:#91a6c8}
+.main{max-width:1100px;margin:25px auto;padding:0 16px 50px}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button,.mode button{background:#172743;color:#b9c9e5;border:1px solid #304568;padding:11px 17px;border-radius:9px;cursor:pointer}
+.tabs button.active,.mode button.active{background:#2563eb;color:white;border-color:#2563eb}
+.panel{background:#111e35;border:1px solid #263b5c;border-radius:18px;padding:22px;box-shadow:0 15px 40px #0004}
+.display{background:#071326;border:1px solid #304568;border-radius:13px;padding:18px;margin-bottom:17px}
+#expression{width:100%;background:transparent;border:0;outline:0;color:#8bbcff;font-size:18px;text-align:right}
+#result{width:100%;background:transparent;border:0;color:white;font-size:34px;text-align:right;margin-top:12px;outline:0}
+.display small{color:#7992b9}
+.mode{display:flex;gap:8px;margin-bottom:15px}
+.keypad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.keypad button{min-height:52px;border:1px solid #293f61;border-radius:10px;background:#1a2c49;color:#e5efff;font-size:16px;cursor:pointer}
+.keypad button:hover{background:#29446d}
+.keypad .op{background:#203b64;color:#83baff}
+.keypad .special{background:#26324d;color:#b6c8ed}
+.keypad .equal{background:#2563eb;color:white}
+.keypad .clear{background:#662b40;color:#ffc3d0}
+.section{display:none}
+.section.active{display:block}
+.tool-title{font-size:21px;margin:0 0 17px}
+.field{margin:13px 0}
+.field label{display:block;color:#a9bddc;margin-bottom:7px}
+.field input,.field textarea,.field select{width:100%;padding:12px;background:#09162a;border:1px solid #304568;border-radius:9px;color:white;font-size:15px}
+.action{padding:12px 20px;border:0;border-radius:9px;background:#2563eb;color:white;font-weight:bold;cursor:pointer;margin-top:10px}
+.output{background:#09162a;border:1px solid #304568;border-radius:10px;padding:15px;margin-top:15px;min-height:48px;overflow-wrap:anywhere;color:#8fc1ff}
+.history{margin-top:20px;border-top:1px solid #304568;padding-top:15px}
+.history h3{font-size:16px}
+.history-item{padding:9px 0;border-bottom:1px solid #263957;color:#b6c9e9;overflow-wrap:anywhere}
+.history-item strong{color:white;display:block}
+.small-btn{background:#263b5d;color:white;border:0;border-radius:6px;padding:7px 10px;cursor:pointer}
+.footer{text-align:center;color:#7187aa;padding:25px}
+@media(max-width:600px){
+.hero h1{font-size:25px}
+.panel{padding:13px}
+.keypad{gap:6px}
+.keypad button{min-height:46px;font-size:14px}
+#result{font-size:27px}
+.tabs button{padding:9px 11px;font-size:13px}
+}
+</style>
 </head>
-
 <body>
 
-<header>
-    <div class="logo">
-        <i class="fa-solid fa-toolbox"></i>
-        <span>ToolHub</span>
-    </div>
-
-    <nav>
-        <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="calculators.html">Calculators</a></li>
-            <li><a href="bmi-calculator.html">BMI Calculator</a></li>
-        </ul>
-    </nav>
+<header class="calc-header">
+<div class="calc-logo">✦ ToolHub</div>
+<a href="../index.html">← Back to Home</a>
 </header>
 
-<section class="calc-section">
+<div class="hero">
+<h1>Advanced Scientific Calculator</h1>
+<p>Mathematics, Engineering, Statistics & Scientific Computing</p>
+</div>
 
-    <h1>Simple Calculator</h1>
+<main class="main">
+<div class="tabs">
+<button class="active" onclick="showTab('scientific',this)">Scientific</button>
+<button onclick="showTab('matrix',this)">Matrices</button>
+<button onclick="showTab('complex',this)">Complex</button>
+<button onclick="showTab('calculus',this)">Calculus</button>
+<button onclick="showTab('statistics',this)">Statistics</button>
+<button onclick="showTab('units',this)">Units</button>
+</div>
 
-    <p class="subtitle">
-        Perform basic calculations quickly and easily.
-    </p>
+<section class="section active" id="scientific">
+<div class="panel">
+<div class="mode">
+<button id="deg" class="active" onclick="setMode('deg')">DEG</button>
+<button id="rad" onclick="setMode('rad')">RAD</button>
+</div>
 
-    <div class="calc-container">
+<div class="display">
+<small>EXPRESSION</small>
+<input id="expression" placeholder="Enter calculation..." onkeydown="keyboard(event)">
+<small>RESULT</small>
+<input id="result" readonly placeholder="0">
+</div>
 
-        <input type="text" id="display"
-               placeholder="0" disabled>
+<div class="keypad">
+<button class="special" onclick="memoryClear()">MC</button>
+<button class="special" onclick="memoryRecall()">MR</button>
+<button class="special" onclick="memoryAdd()">M+</button>
+<button class="special" onclick="memorySubtract()">M−</button>
+<button class="clear" onclick="clearAll()">AC</button>
+<button class="clear" onclick="backspace()">⌫</button>
 
-        <div class="calc-buttons">
+<button class="op" onclick="insert('sin(')">sin</button>
+<button class="op" onclick="insert('cos(')">cos</button>
+<button class="op" onclick="insert('tan(')">tan</button>
+<button class="op" onclick="insert('asin(')">sin⁻¹</button>
+<button class="op" onclick="insert('acos(')">cos⁻¹</button>
+<button class="op" onclick="insert('atan(')">tan⁻¹</button>
 
-            <button class="clear" onclick="clearDisplay()">C</button>
-            <button class="operator" onclick="appendValue('/')">÷</button>
-            <button class="operator" onclick="appendValue('*')">×</button>
-            <button class="operator" onclick="backspace()">⌫</button>
+<button class="op" onclick="insert('log(')">log</button>
+<button class="op" onclick="insert('ln(')">ln</button>
+<button class="op" onclick="insert('sqrt(')">√</button>
+<button class="op" onclick="insert('abs(')">|x|</button>
+<button class="op" onclick="insert('exp(')">eˣ</button>
+<button class="op" onclick="insert('!')">n!</button>
 
-            <button onclick="appendValue('7')">7</button>
-            <button onclick="appendValue('8')">8</button>
-            <button onclick="appendValue('9')">9</button>
-            <button class="operator" onclick="appendValue('-')">−</button>
+<button class="op" onclick="insert('pi')">π</button>
+<button class="op" onclick="insert('e')">e</button>
+<button class="op" onclick="insert('^')">xʸ</button>
+<button class="op" onclick="insert('^2')">x²</button>
+<button class="op" onclick="insert('mod(')">mod</button>
+<button class="op" onclick="insert('(')">(</button>
 
-            <button onclick="appendValue('4')">4</button>
-            <button onclick="appendValue('5')">5</button>
-            <button onclick="appendValue('6')">6</button>
-            <button class="operator" onclick="appendValue('+')">+</button>
+<button onclick="insert('7')">7</button>
+<button onclick="insert('8')">8</button>
+<button onclick="insert('9')">9</button>
+<button class="op" onclick="insert('/')">÷</button>
+<button class="op" onclick="insert(')')">)</button>
+<button class="op" onclick="insert('%')">%</button>
 
-            <button onclick="appendValue('1')">1</button>
-            <button onclick="appendValue('2')">2</button>
-            <button onclick="appendValue('3')">3</button>
-            <button class="equal" onclick="calculate()">=</button>
+<button onclick="insert('4')">4</button>
+<button onclick="insert('5')">5</button>
+<button onclick="insert('6')">6</button>
+<button class="op" onclick="insert('*')">×</button>
+<button class="special" onclick="insert('Ans')">Ans</button>
+<button class="special" onclick="insert('10^')">10ˣ</button>
 
-            <button class="zero" onclick="appendValue('0')">0</button>
-            <button onclick="appendValue('.')">.</button>
+<button onclick="insert('1')">1</button>
+<button onclick="insert('2')">2</button>
+<button onclick="insert('3')">3</button>
+<button class="op" onclick="insert('-')">−</button>
+<button class="special" onclick="insert('1/')">1/x</button>
+<button class="special" onclick="insert('sqrt(-1)')">i</button>
 
-        </div>
+<button onclick="insert('0')">0</button>
+<button onclick="insert('.')">.</button>
+<button class="op" onclick="insert('+')">+</button>
+<button class="equal" style="grid-column:span 3" onclick="calculate()">= CALCULATE</button>
+</div>
 
-    </div>
-
+<div class="history">
+<h3>Calculation History</h3>
+<button class="small-btn" onclick="clearHistory()">Clear History</button>
+<div id="historyList">No calculations yet.</div>
+</div>
+</div>
 </section>
 
+<section class="section" id="matrix">
+<div class="panel">
+<h2 class="tool-title">Matrix Calculator</h2>
+<p>Enter matrices as rows separated by semicolons and columns by commas.</p>
+<div class="field"><label>Matrix A</label>
+<input id="matrixA" value="1,2;3,4"></div>
+<div class="field"><label>Matrix B</label>
+<input id="matrixB" value="5,6;7,8"></div>
+<div class="field"><label>Operation</label>
+<select id="matrixOp">
+<option value="add">Addition</option>
+<option value="subtract">Subtraction</option>
+<option value="multiply">Multiplication</option>
+<option value="det">Determinant of A</option>
+<option value="inv">Inverse of A</option>
+<option value="transpose">Transpose of A</option>
+</select></div>
+<button class="action" onclick="matrixCalculate()">Calculate Matrix</button>
+<div class="output" id="matrixResult">Result will appear here.</div>
+</div>
+</section>
+
+<section class="section" id="complex">
+<div class="panel">
+<h2 class="tool-title">Complex Number Calculator</h2>
+<p>Use a+bi format, for example: 3+2i</p>
+<div class="field"><label>First number</label><input id="complexA" value="3+2i"></div>
+<div class="field"><label>Second number</label><input id="complexB" value="1+4i"></div>
+<div class="field"><label>Operation</label>
+<select id="complexOp">
+<option value="+">Addition</option>
+<option value="-">Subtraction</option>
+<option value="*">Multiplication</option>
+<option value="/">Division</option>
+</select></div>
+<button class="action" onclick="complexCalculate()">Calculate</button>
+<div class="output" id="complexResult">Result will appear here.</div>
+</div>
+</section>
+
+<section class="section" id="calculus">
+<div class="panel">
+<h2 class="tool-title">Calculus Calculator</h2>
+<p>Use x as the variable. Example: x^2 + 3*x</p>
+<div class="field"><label>Function f(x)</label><input id="calFunction" value="x^2+3*x"></div>
+<div class="field"><label>Value of x</label><input id="calX" type="number" value="2"></div>
+<button class="action" onclick="differentiate()">Find Derivative</button>
+<div class="output" id="derivativeResult">Derivative will appear here.</div>
+
+<hr style="border-color:#304568;margin:25px 0">
+
+<h3>Numerical Definite Integration</h3>
+<div class="field"><label>Lower limit</label><input id="lower" type="number" value="0"></div>
+<div class="field"><label>Upper limit</label><input id="upper" type="number" value="2"></div>
+<button class="action" onclick="integrate()">Calculate Integral</button>
+<div class="output" id="integralResult">Integral will appear here.</div>
+</div>
+</section>
+
+<section class="section" id="statistics">
+<div class="panel">
+<h2 class="tool-title">Statistics Calculator</h2>
+<p>Enter numbers separated by commas.</p>
+<div class="field"><label>Data set</label>
+<textarea id="statsData" rows="3">10,20,30,40,50</textarea></div>
+<button class="action" onclick="statistics()">Calculate Statistics</button>
+<div class="output" id="statsResult">Statistics will appear here.</div>
+</div>
+</section>
+
+<section class="section" id="units">
+<div class="panel">
+<h2 class="tool-title">Unit Converter</h2>
+<div class="field"><label>Value</label><input id="unitValue" type="number" value="100"></div>
+<div class="field"><label>Conversion</label>
+<select id="unitType">
+<option value="cm-m">Centimeters → Meters</option>
+<option value="m-cm">Meters → Centimeters</option>
+<option value="km-m">Kilometers → Meters</option>
+<option value="m-km">Meters → Kilometers</option>
+<option value="kg-g">Kilograms → Grams</option>
+<option value="g-kg">Grams → Kilograms</option>
+<option value="c-f">Celsius → Fahrenheit</option>
+<option value="f-c">Fahrenheit → Celsius</option>
+<option value="km-mi">Kilometers → Miles</option>
+<option value="mi-km">Miles → Kilometers</option>
+<option value="deg-rad">Degrees → Radians</option>
+<option value="rad-deg">Radians → Degrees</option>
+</select></div>
+<button class="action" onclick="convertUnit()">Convert</button>
+<div class="output" id="unitResult">Converted value will appear here.</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">© 2026 ToolHub. All Rights Reserved.</footer>
+
 <script>
-    const display = document.getElementById("display");
+if(typeof math === "undefined"){
+document.body.innerHTML += "<p style='text-align:center;color:red'>Calculator library failed to load. Check your internet connection and refresh.</p>";
+}
 
-    function appendValue(value) {
-        if (display.value === "Error") {
-            display.value = "";
-        }
-        display.value += value;
-    }
+let angleMode = "deg";
+let memory = 0;
+let answer = 0;
+let history = [];
 
-    function clearDisplay() {
-        display.value = "";
-    }
+function showTab(id,button){
+document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));
+document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+button.classList.add("active");
+}
 
-    function backspace() {
-        display.value = display.value.slice(0, -1);
-    }
+function setMode(mode){
+angleMode=mode;
+document.getElementById("deg").classList.toggle("active",mode==="deg");
+document.getElementById("rad").classList.toggle("active",mode==="rad");
+}
 
-    function calculate() {
-        try {
-            if (!display.value.trim()) return;
+function insert(value){
+const input=document.getElementById("expression");
+const start=input.selectionStart;
+const end=input.selectionEnd;
+input.value=input.value.slice(0,start)+value+input.value.slice(end);
+input.focus();
+input.setSelectionRange(start+value.length,start+value.length);
+}
 
-            if (!/^[0-9+\-*/.() ]+$/.test(display.value)) {
-                throw new Error("Invalid");
-            }
+function clearAll(){
+document.getElementById("expression").value="";
+document.getElementById("result").value="";
+}
 
-            const result = Function(
-                '"use strict"; return (' + display.value + ')'
-            )();
+function backspace(){
+const input=document.getElementById("expression");
+const start=input.selectionStart;
+if(start===input.selectionEnd && start>0){
+input.value=input.value.slice(0,start-1)+input.value.slice(start);
+input.setSelectionRange(start-1,start-1);
+}else{
+input.value=input.value.slice(0,start)+input.value.slice(input.selectionEnd);
+input.setSelectionRange(start,start);
+}
+input.focus();
+}
 
-            if (!Number.isFinite(result)) {
-                throw new Error("Invalid");
-            }
+function calculate(){
+try{
+let exp=document.getElementById("expression").value.trim();
+if(!exp)return;
+let scope={Ans:answer};
+let result=math.evaluate(exp,scope);
+if(angleMode==="deg"){
+// Trigonometric input is converted from degrees.
+result=math.evaluate(exp,{
+Ans:answer,
+sin:x=>Math.sin(x*Math.PI/180),
+cos:x=>Math.cos(x*Math.PI/180),
+tan:x=>Math.tan(x*Math.PI/180),
+asin:x=>Math.asin(x)*180/Math.PI,
+acos:x=>Math.acos(x)*180/Math.PI,
+atan:x=>Math.atan(x)*180/Math.PI
+});
+}
+let output=math.format(result,{precision:12});
+document.getElementById("result").value=output;
+if(typeof result==="number")answer=result;
+addHistory(exp,output);
+}catch(e){
+document.getElementById("result").value="Error";
+}
+}
 
-            display.value = String(
-                Number(result.toPrecision(12))
-            );
+function keyboard(e){
+if(e.key==="Enter"){e.preventDefault();calculate();}
+if(e.key==="Escape")clearAll();
+}
 
-        } catch (error) {
-            display.value = "Error";
-        }
-    }
+function addHistory(exp,result){
+history.unshift({exp,result});
+history=history.slice(0,30);
+renderHistory();
+}
+
+function renderHistory(){
+const box=document.getElementById("historyList");
+box.innerHTML="";
+if(!history.length){box.textContent="No calculations yet.";return;}
+history.forEach(item=>{
+let div=document.createElement("div");
+div.className="history-item";
+let strong=document.createElement("strong");
+strong.textContent=item.result;
+let small=document.createElement("span");
+small.textContent=item.exp;
+div.append(strong,small);
+div.onclick=()=>{
+document.getElementById("expression").value=item.exp;
+};
+box.appendChild(div);
+});
+}
+
+function clearHistory(){
+history=[];
+renderHistory();
+}
+
+function memoryClear(){memory=0;}
+function memoryRecall(){insert(String(memory));}
+function memoryAdd(){memory+=Number(document.getElementById("result").value)||0;}
+function memorySubtract(){memory-=Number(document.getElementById("result").value)||0;}
+
+function parseMatrix(id){
+return document.getElementById(id).value.split(";").map(row=>row.split(",").map(Number));
+}
+
+function matrixCalculate(){
+try{
+let A=parseMatrix("matrixA"),B=parseMatrix("matrixB");
+let op=document.getElementById("matrixOp").value;
+let r;
+if(op==="add")r=math.add(A,B);
+if(op==="subtract")r=math.subtract(A,B);
+if(op==="multiply")r=math.multiply(A,B);
+if(op==="det")r=math.det(A);
+if(op==="inv")r=math.inv(A);
+if(op==="transpose")r=math.transpose(A);
+document.getElementById("matrixResult").textContent=math.format(r);
+}catch(e){
+document.getElementById("matrixResult").textContent="Error: Check matrix dimensions and values.";
+}
+}
+
+function complexCalculate(){
+try{
+let a=math.evaluate(document.getElementById("complexA").value);
+let b=math.evaluate(document.getElementById("complexB").value);
+let op=document.getElementById("complexOp").value;
+let r=op==="+"?math.add(a,b):op==="-"?math.subtract(a,b):op==="*"?math.multiply(a,b):math.divide(a,b);
+document.getElementById("complexResult").textContent=math.format(r);
+}catch(e){
+document.getElementById("complexResult").textContent="Invalid complex number.";
+}
+}
+
+function differentiate(){
+try{
+let f=math.parse(document.getElementById("calFunction").value);
+let d=math.derivative(f,"x");
+let x=Number(document.getElementById("calX").value);
+let value=d.evaluate({x});
+document.getElementById("derivativeResult").textContent=
+"f'(x) = "+d.toString()+" | At x = "+x+": "+math.format(value);
+}catch(e){
+document.getElementById("derivativeResult").textContent="Could not calculate derivative.";
+}
+}
+
+function integrate(){
+try{
+let expr=document.getElementById("calFunction").value;
+let a=Number(document.getElementById("lower").value);
+let b=Number(document.getElementById("upper").value);
+if(!Number.isFinite(a)||!Number.isFinite(b))throw Error();
+let n=10000;
+if(a===b){document.getElementById("integralResult").textContent="0";return;}
+let h=(b-a)/n;
+let f=x=>math.evaluate(expr,{x});
+let sum=f(a)+f(b);
+for(let i=1;i<n;i++)sum+=(i%2===0?2:4)*f(a+i*h);
+let result=sum*h/3;
+document.getElementById("integralResult").textContent=
+"Numerical integral ≈ "+result.toPrecision(12)+" (Simpson's rule)";
+}catch(e){
+document.getElementById("integralResult").textContent="Integration failed. Check the function and limits.";
+}
+}
+
+function statistics(){
+try{
+let values=document.getElementById("statsData").value.split(",").map(Number);
+if(!values.length||values.some(x=>!Number.isFinite(x)))throw Error();
+let sorted=[...values].sort((a,b)=>a-b);
+let mean=math.mean(values);
+let median=math.median(values);
+let variance=math.variance(values);
+let sd=math.std(values);
+let output=
+"Count: "+values.length+
+"\nMean: "+mean+
+"\nMedian: "+median+
+"\nMinimum: "+sorted[0]+
+"\nMaximum: "+sorted[sorted.length-1]+
+"\nRange: "+(sorted[sorted.length-1]-sorted[0])+
+"\nSample variance: "+variance+
+"\nSample standard deviation: "+sd;
+document.getElementById("statsResult").style.whiteSpace="pre-line";
+document.getElementById("statsResult").textContent=output;
+}catch(e){
+document.getElementById("statsResult").textContent="Enter valid numbers separated by commas.";
+}
+}
+
+function convertUnit(){
+let v=Number(document.getElementById("unitValue").value);
+let type=document.getElementById("unitType").value;
+let formulas={
+"cm-m":x=>x/100,"m-cm":x=>x*100,
+"km-m":x=>x*1000,"m-km":x=>x/1000,
+"kg-g":x=>x*1000,"g-kg":x=>x/1000,
+"c-f":x=>x*9/5+32,"f-c":x=>(x-32)*5/9,
+"km-mi":x=>x*0.621371,"mi-km":x=>x/0.621371,
+"deg-rad":x=>x*Math.PI/180,"rad-deg":x=>x*180/Math.PI
+};
+if(!Number.isFinite(v)){document.getElementById("unitResult").textContent="Enter a valid value.";return;}
+document.getElementById("unitResult").textContent=formulas[type](v).toPrecision(12);
+}
 </script>
-
 </body>
 </html>
