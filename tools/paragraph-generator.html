@@ -471,22 +471,43 @@ if (selectedLength === "medium") {
         ...points.slice(0, pointCount),
         selectedTone.ending
     ];
+currentParagraph = sentences.join(" ");
 
-    currentParagraph = sentences.join(" ");
+const targetWords = {
+    short: 50,
+    medium: 100,
+    long: 150
+};
 
-    output.textContent = currentParagraph;
+const target = targetWords[selectedLength] || 100;
 
-    const words = currentParagraph.match(/[\p{L}\p{N}']+/gu) || [];
+let extraSentences = [
+    `The topic of ${topic} offers several useful ideas to consider.`,
+    `It is important to understand its value in everyday life.`,
+    `People can learn from different experiences and apply useful lessons.`,
+    `Awareness and knowledge can help create positive results.`,
+    `It remains a meaningful subject for individuals and society.`
+];
 
-    outputStats.textContent =
-        words.length + " words · " + currentParagraph.length + " characters";
-
-    status.textContent = category
-        ? "Relevant topic-based paragraph generated successfully!"
-        : "General paragraph generated successfully!";
-
-    copyBtn.disabled = false;
+while (
+    currentParagraph.match(/[\p{L}\p{N}']+/gu).length < target &&
+    extraSentences.length > 0
+) {
+    currentParagraph += " " + extraSentences.shift();
 }
+
+output.textContent = currentParagraph;
+
+const words = currentParagraph.match(/[\p{L}\p{N}']+/gu) || [];
+
+outputStats.textContent =
+    words.length + " words · " + currentParagraph.length + " characters";
+
+status.textContent = category
+    ? "Relevant topic-based paragraph generated successfully!"
+    : "General paragraph generated successfully!";
+
+copyBtn.disabled = false;
 
 generateBtn.addEventListener("click", generateParagraph);
 
