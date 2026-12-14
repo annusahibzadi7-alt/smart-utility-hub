@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free online Text Case Converter. Convert text to uppercase, lowercase, title case, sentence case and more.">
+<title>Text Case Converter | ToolHub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#f4f7ff;margin:0;color:#1e293b}
+.converter-page{max-width:950px;margin:55px auto;padding:20px}
+.converter-card{background:white;padding:35px;border-radius:18px;box-shadow:0 8px 30px rgba(30,64,175,.08)}
+.page-heading{text-align:center;margin-bottom:30px}
+.page-heading h1{font-size:32px;color:#2457d6;margin-bottom:10px}
+.page-heading p{color:#64748b}
+textarea{width:100%;min-height:220px;padding:18px;border:1px solid #dbe3f0;border-radius:12px;font:15px 'Poppins',sans-serif;resize:vertical;outline:none}
+textarea:focus{border-color:#3267e8;box-shadow:0 0 0 3px #3267e81c}
+.button-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+button{border:0;border-radius:9px;padding:13px 10px;background:#edf2ff;color:#2457d6;font:500 14px 'Poppins',sans-serif;cursor:pointer;transition:.2s}
+button:hover{background:#2457d6;color:white}
+.action-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}
+.action-buttons button{flex:1;min-width:120px;background:#2457d6;color:white}
+.action-buttons button.secondary{background:#e9eef8;color:#334155}
+.action-buttons button:hover{opacity:.85}
+.stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;color:#64748b;font-size:13px}
+#message{color:#16834a;text-align:center;min-height:24px;margin-top:12px;font-size:14px}
+.back-link{display:inline-block;margin-bottom:18px;color:#2457d6;text-decoration:none}
+@media(max-width:600px){
+.converter-page{margin:20px auto;padding:12px}
+.converter-card{padding:20px}
+.page-heading h1{font-size:25px}
+.button-grid{grid-template-columns:repeat(2,1fr)}
+textarea{min-height:180px}
+}
+</style>
+</head>
+
+<body>
+<main class="converter-page">
+
+<a href="text-tools.html" class="back-link">← Back to Text Tools</a>
+
+<div class="page-heading">
+<h1>Text Case Converter</h1>
+<p>Convert your text into different letter cases instantly.</p>
+</div>
+
+<div class="converter-card">
+
+<textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
+
+<div class="stats">
+<span id="wordCount">Words: 0</span>
+<span id="charCount">Characters: 0</span>
+</div>
+
+<h3>Choose a Text Case</h3>
+
+<div class="button-grid">
+<button onclick="convertCase('upper')">UPPERCASE</button>
+<button onclick="convertCase('lower')">lowercase</button>
+<button onclick="convertCase('title')">Title Case</button>
+<button onclick="convertCase('sentence')">Sentence case</button>
+<button onclick="convertCase('alternating')">aLtErNaTiNg</button>
+<button onclick="convertCase('inverse')">iNVERSE cASE</button>
+</div>
+
+<div class="action-buttons">
+<button onclick="copyText()">Copy Text</button>
+<button class="secondary" onclick="clearText()">Clear</button>
+<button class="secondary" onclick="downloadText()">Download .txt</button>
+</div>
+
+<p id="message" aria-live="polite"></p>
+
+</div>
+</main>
+
+<script>
+const textInput = document.getElementById("textInput");
+const message = document.getElementById("message");
+
+function updateStats(){
+    const text = textInput.value;
+    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+    document.getElementById("wordCount").textContent = "Words: " + words;
+    document.getElementById("charCount").textContent = "Characters: " + text.length;
+}
+
+textInput.addEventListener("input", updateStats);
+
+function convertCase(type){
+    let text = textInput.value;
+
+    if(!text.trim()){
+        message.textContent = "Please enter some text first.";
+        return;
+    }
+
+    if(type === "upper"){
+        text = text.toUpperCase();
+    }
+    else if(type === "lower"){
+        text = text.toLowerCase();
+    }
+    else if(type === "title"){
+        text = text.toLowerCase().replace(/\b([a-z])/g, char => char.toUpperCase());
+    }
+    else if(type === "sentence"){
+        text = text.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g,
+            (match, space, letter) => space + letter.toUpperCase());
+    }
+    else if(type === "alternating"){
+        let index = 0;
+        text = [...text].map(char => {
+            if(/[a-z]/i.test(char)){
+                const result = index % 2 === 0 ? char.toLowerCase() : char.toUpperCase();
+                index++;
+                return result;
+            }
+            return char;
+        }).join("");
+    }
+    else if(type === "inverse"){
+        text = [...text].map(char => {
+            if(char === char.toUpperCase() && char !== char.toLowerCase()) return char.toLowerCase();
+            if(char === char.toLowerCase() && char !== char.toUpperCase()) return char.toUpperCase();
+            return char;
+        }).join("");
+    }
+
+    textInput.value = text;
+    updateStats();
+    message.textContent = "Text converted successfully!";
+}
+
+async function copyText(){
+    if(!textInput.value){
+        message.textContent = "Nothing to copy!";
+        return;
+    }
+
+    try{
+        await navigator.clipboard.writeText(textInput.value);
+        message.textContent = "Text copied successfully!";
+    }catch(error){
+        textInput.select();
+        const copied = document.execCommand("copy");
+        message.textContent = copied ? "Text copied successfully!" : "Copy failed. Please copy manually.";
+    }
+}
+
+function clearText(){
+    textInput.value = "";
+    updateStats();
+    message.textContent = "Text cleared!";
+}
+
+function downloadText(){
+    if(!textInput.value){
+        message.textContent = "Nothing to download!";
+        return;
+    }
+
+    const blob = new Blob([textInput.value], {type:"text/plain"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "converted-text.txt";
+    link.click();
+    URL.revokeObjectURL(url);
+    message.textContent = "Download started!";
+}
+
+updateStats();
+</script>
+</body>
+</html>
