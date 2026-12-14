@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Write clear and professional emails online with ToolHub Email Writer. Free, simple and easy to use.">
+<meta name="theme-color" content="#594bd6">
+<title>Email Writer | ToolHub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f6ff;
+    color: #20243a;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 32px;
+    color: #5145cd;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #70758b;
+    font-size: 14px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(40, 45, 100, 0.07);
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dfe2ef;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+    color: #20243a;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #6558dc;
+    box-shadow: 0 0 0 3px rgba(101, 88, 220, 0.10);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+button {
+    border: none;
+    border-radius: 10px;
+    padding: 13px 20px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.generate-btn {
+    width: 100%;
+    background: #594bd6;
+    color: white;
+}
+
+.generate-btn:hover:not(:disabled) {
+    background: #4335b5;
+}
+
+.output-heading {
+    font-size: 17px;
+    margin-top: 25px;
+    color: #5145cd;
+}
+
+.output-box {
+    margin-top: 12px;
+    padding: 20px;
+    border: 1px solid #e1e3f0;
+    border-radius: 12px;
+    background: #fafaff;
+    min-height: 170px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #34394f;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.copy-btn {
+    background: #e9e7ff;
+    color: #5145cd;
+}
+
+.clear-btn {
+    background: #ffecec;
+    color: #d34c4c;
+}
+
+.status {
+    font-size: 13px;
+    margin-top: 12px;
+    min-height: 20px;
+}
+
+.footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: #888da0;
+    margin-top: 20px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 10px auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .header h1 {
+        font-size: 26px;
+    }
+
+    .actions button {
+        flex: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+    <header class="header">
+        <h1>✉ Email Writer</h1>
+        <p>Create clear and professional emails in seconds.</p>
+    </header>
+
+    <section class="card">
+
+        <div class="field">
+            <label for="recipient">Recipient (Optional)</label>
+            <input
+                type="text"
+                id="recipient"
+                placeholder="e.g. Dear Hiring Manager"
+                maxlength="100"
+            >
+        </div>
+
+        <div class="field">
+            <label for="subject">Email Subject / Topic</label>
+            <input
+                type="text"
+                id="subject"
+                placeholder="e.g. Request for Leave"
+                maxlength="150"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="details">Email Details</label>
+            <textarea
+                id="details"
+                placeholder="Explain what you want to say in your email..."
+                maxlength="3000"
+                required
+            ></textarea>
+        </div>
+
+        <div class="field">
+            <label for="tone">Email Tone</label>
+            <select id="tone">
+                <option value="professional">Professional</option>
+                <option value="formal">Formal</option>
+                <option value="friendly">Friendly</option>
+                <option value="polite">Polite</option>
+                <option value="simple">Simple</option>
+            </select>
+        </div>
+
+        <div class="field">
+            <label for="length">Email Length</label>
+            <select id="length">
+                <option value="short">Short</option>
+                <option value="medium" selected>Medium</option>
+                <option value="long">Long</option>
+            </select>
+        </div>
+
+        <button type="button" class="generate-btn" id="generateBtn">
+            Generate Email ✨
+        </button>
+
+        <h2 class="output-heading">Generated Email</h2>
+
+        <div
+            class="output-box"
+            id="output"
+            aria-live="polite"
+            aria-label="Generated email"
+        >Your generated email will appear here...</div>
+
+        <div class="actions">
+            <button type="button" class="copy-btn" id="copyBtn" disabled>
+                Copy Email
+            </button>
+
+            <button type="button" class="clear-btn" id="clearBtn">
+                Clear
+            </button>
+        </div>
+
+        <p class="status" id="status" role="status"></p>
+
+    </section>
+
+    <p class="footer-note">
+        ToolHub Email Writer · Free Online Tool
+    </p>
+
+</main>
+
+<script>
+"use strict";
+
+const recipient = document.getElementById("recipient");
+const subject = document.getElementById("subject");
+const details = document.getElementById("details");
+const tone = document.getElementById("tone");
+const length = document.getElementById("length");
+const output = document.getElementById("output");
+const generateBtn = document.getElementById("generateBtn");
+const copyBtn = document.getElementById("copyBtn");
+const clearBtn = document.getElementById("clearBtn");
+const status = document.getElementById("status");
+
+const greetings = {
+    professional: "I hope you are doing well.",
+    formal: "I hope this message finds you well.",
+    friendly: "I hope you are having a great day!",
+    polite: "I hope you are doing well.",
+    simple: "Hello, I hope you are well."
+};
+
+const openings = {
+    professional: "I am writing regarding",
+    formal: "I am writing to formally address",
+    friendly: "I wanted to get in touch about",
+    polite: "I would like to kindly discuss",
+    simple: "I am writing about"
+};
+
+const endings = {
+    professional: "Thank you for your time and consideration. I look forward to your response.",
+    formal: "Thank you for your attention to this matter. I would appreciate your response at your earliest convenience.",
+    friendly: "Thanks for your help! I look forward to hearing from you.",
+    polite: "Thank you very much for your understanding and support.",
+    simple: "Thank you for your time. I look forward to your reply."
+};
+
+function generateEmail() {
+    const topic = subject.value.trim();
+    const message = details.value.trim();
+    const receiver = recipient.value.trim();
+    const selectedTone = tone.value;
+    const selectedLength = length.value;
+
+    status.textContent = "";
+    status.style.color = "#23834e";
+
+    if (!topic || !message) {
+        status.style.color = "#d34c4c";
+        status.textContent = "Please enter both the subject and email details.";
+        return;
+    }
+
+    const paragraphs = [];
+
+    paragraphs.push(receiver ? receiver + "," : "Hello,");
+
+    paragraphs.push(greetings[selectedTone]);
+
+    paragraphs.push(openings[selectedTone] + " " + topic + ".");
+
+    paragraphs.push(message);
+
+    if (selectedLength === "medium" || selectedLength === "long") {
+        paragraphs.push(
+            "I would appreciate it if you could review this matter and share your thoughts."
+        );
+    }
+
+    if (selectedLength === "long") {
+        paragraphs.push(
+            "Please let me know if you require any additional information or clarification. I will be happy to provide further details and assist wherever necessary."
+        );
+
+        paragraphs.push(
+            "Your time and consideration regarding this matter are sincerely appreciated."
+        );
+    }
+
+    paragraphs.push(endings[selectedTone]);
+
+    paragraphs.push("Best regards,\nYour Name");
+
+    const email = "Subject: " + topic + "\n\n" + paragraphs.join("\n\n");
+
+    output.textContent = email;
+    copyBtn.disabled = false;
+
+    status.textContent = "Email generated successfully!";
+}
+
+async function copyEmail() {
+    const email = output.textContent;
+
+    if (copyBtn.disabled || !email || email === "Your generated email will appear here...") {
+        return;
+    }
+
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(email);
+        } else {
+            const temporary = document.createElement("textarea");
+            temporary.value = email;
+            temporary.style.position = "fixed";
+            temporary.style.opacity = "0";
+            document.body.appendChild(temporary);
+            temporary.focus();
+            temporary.select();
+
+            const copied = document.execCommand("copy");
+            temporary.remove();
+
+            if (!copied) {
+                throw new Error("Copy command failed");
+            }
+        }
+
+        status.style.color = "#23834e";
+        status.textContent = "Email copied successfully!";
+
+    } catch (error) {
+        status.style.color = "#d34c4c";
+        status.textContent = "Copy failed. Please select and copy the email manually.";
+    }
+}
+
+function clearForm() {
+    recipient.value = "";
+    subject.value = "";
+    details.value = "";
+    tone.value = "professional";
+    length.value = "medium";
+
+    output.textContent = "Your generated email will appear here...";
+    copyBtn.disabled = true;
+
+    status.textContent = "";
+}
+
+generateBtn.addEventListener("click", generateEmail);
+copyBtn.addEventListener("click", copyEmail);
+clearBtn.addEventListener("click", clearForm);
+</script>
+
+</body>
+</html>
