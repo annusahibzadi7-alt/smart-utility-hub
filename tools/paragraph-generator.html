@@ -458,12 +458,11 @@ function generateParagraph() {
 
     let pointCount = 2;
 
-    if (selectedLength === "medium") {
-        pointCount = 3;
-    } else if (selectedLength === "long") {
-        pointCount = 4;
-    }
-
+if (selectedLength === "medium") {
+    pointCount = 3;
+} else if (selectedLength === "long") {
+    pointCount = 4;
+}
     const heading = topic.charAt(0).toUpperCase() + topic.slice(1);
 
     const sentences = [
