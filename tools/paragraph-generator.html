@@ -185,6 +185,7 @@ This version uses built-in writing templates and topic-based sentence generation
 
 <script>
   
+
 const topicInput = document.getElementById("topic");
 const toneSelect = document.getElementById("tone");
 const lengthSelect = document.getElementById("length");
@@ -286,64 +287,114 @@ const topicContent = {
             "Participation can also build confidence and encourage a healthy routine.",
             "Both individual and team sports offer opportunities to learn useful life skills."
         ]
+    },
+
+    hobbies: {
+        opening: "Having a hobby is a wonderful way to spend free time and explore personal interests.",
+        points: [
+            "Hobbies allow people to enjoy activities they find interesting and meaningful.",
+            "Activities such as reading, painting, gardening and photography can develop creativity and useful skills.",
+            "A favourite hobby can provide relaxation and make free time more enjoyable.",
+            "Regular practice can help people improve their abilities and gain confidence."
+        ]
     }
 };
 
 const toneContent = {
     professional: {
-        intro: "This subject deserves attention because of its practical importance.",
+        intro: "This subject is valuable because of its practical importance and everyday applications.",
         ending: "Overall, understanding this topic can support informed decisions and positive outcomes."
     },
+
     friendly: {
-        intro: "It is something we can all learn from and use in everyday life.",
-        ending: "In the end, even small steps can make a meaningful difference."
+        intro: "There is always something interesting and useful to discover about it.",
+        ending: "With a little interest and effort, everyone can find something valuable in this topic."
     },
+
     academic: {
         intro: "Its importance can be examined through practical applications and wider social effects.",
         ending: "Therefore, continued awareness and informed action are essential for meaningful progress."
     },
+
     simple: {
-        intro: "It is useful in many ways and can help people in daily life.",
+        intro: "It can be useful and meaningful in our daily lives.",
         ending: "That is why learning more about this topic is important."
     }
 };
 
 const genericContent = {
-    opening: "This topic is an important subject in everyday life.",
+    opening: "This topic has different aspects that make it worth exploring.",
     points: [
-        "Understanding it can help people gain knowledge and make better decisions.",
-        "It offers opportunities to learn, develop useful skills and solve common problems.",
-        "Awareness and practical experience can help people understand its different aspects.",
-        "People can benefit from exploring this subject and sharing useful ideas."
+        "It can influence people's experiences, interests and everyday activities.",
+        "Learning more about it can help people develop knowledge and useful skills.",
+        "Different people may have different experiences and opinions about this subject.",
+        "Understanding its value can encourage thoughtful choices and positive actions."
     ]
 };
 
 function findTopic(topic) {
     const value = topic.toLowerCase().replace(/[^a-z0-9]/g, "");
 
-    if (value.includes("education") || value.includes("school") ||
-        value.includes("learning") || value.includes("student")) return "education";
+    if (
+        value.includes("hobby") ||
+        value.includes("reading") ||
+        value.includes("painting") ||
+        value.includes("drawing") ||
+        value.includes("gardening") ||
+        value.includes("photography") ||
+        value.includes("singing") ||
+        value.includes("dancing") ||
+        value.includes("cooking")
+    ) return "hobbies";
 
-    if (value.includes("technology") || value.includes("digital") ||
-        value.includes("artificialintelligence") || value.includes("ai")) return "technology";
+    if (
+        value.includes("education") ||
+        value.includes("school") ||
+        value.includes("learning") ||
+        value.includes("student")
+    ) return "education";
 
-    if (value.includes("health") || value.includes("fitness") ||
-        value.includes("wellbeing")) return "health";
+    if (
+        value.includes("technology") ||
+        value.includes("digital") ||
+        value.includes("artificialintelligence") ||
+        value.includes("ai")
+    ) return "technology";
 
-    if (value.includes("environment") || value.includes("pollution") ||
-        value.includes("climate") || value.includes("nature")) return "environment";
+    if (
+        value.includes("health") ||
+        value.includes("fitness") ||
+        value.includes("wellbeing")
+    ) return "health";
 
-    if (value.includes("business") || value.includes("entrepreneur") ||
-        value.includes("marketing")) return "business";
+    if (
+        value.includes("environment") ||
+        value.includes("pollution") ||
+        value.includes("climate") ||
+        value.includes("nature")
+    ) return "environment";
 
-    if (value.includes("internet") || value.includes("online")) return "internet";
+    if (
+        value.includes("business") ||
+        value.includes("entrepreneur") ||
+        value.includes("marketing")
+    ) return "business";
+
+    if (value.includes("internet") || value.includes("online")) {
+        return "internet";
+    }
 
     if (value.includes("socialmedia")) return "socialmedia";
 
-    if (value.includes("science") || value.includes("scientific")) return "science";
+    if (value.includes("science") || value.includes("scientific")) {
+        return "science";
+    }
 
-    if (value.includes("sport") || value.includes("football") ||
-        value.includes("cricket")) return "sports";
+    if (
+        value.includes("sport") ||
+        value.includes("football") ||
+        value.includes("cricket")
+    ) return "sports";
 
     return null;
 }
@@ -405,8 +456,8 @@ function generateParagraph() {
         words.length + " words · " + currentParagraph.length + " characters";
 
     status.textContent = category
-        ? "Topic-based paragraph generated successfully!"
-        : "Generic paragraph generated. Try a supported topic for more relevant content.";
+        ? "Relevant topic-based paragraph generated successfully!"
+        : "General paragraph generated successfully!";
 
     copyBtn.disabled = false;
 }
@@ -463,6 +514,7 @@ clearBtn.addEventListener("click", () => {
     copyBtn.disabled = true;
     copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
 });
+
 
 </script>
 
