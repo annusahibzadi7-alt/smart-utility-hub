@@ -184,6 +184,7 @@ This version uses built-in writing templates and topic-based sentence generation
 <footer>© 2026 <span>ToolHub</span>. All Rights Reserved.</footer>
 
 <script>
+  
 const topicInput = document.getElementById("topic");
 const toneSelect = document.getElementById("tone");
 const lengthSelect = document.getElementById("length");
@@ -196,188 +197,273 @@ const clearBtn = document.getElementById("clearBtn");
 
 let currentParagraph = "";
 
-const templates = {
-professional: [
-"plays an important role in modern society.",
-"is an important subject that deserves attention.",
-"has become increasingly relevant in today's world.",
-"offers valuable opportunities for growth and development.",
-"can make a meaningful difference in everyday life."
-],
-friendly: [
-"is something that can make a real difference in our lives.",
-"is an interesting topic that many people can relate to.",
-"can bring positive changes to our daily experiences.",
-"gives us new ways to learn, grow and improve.",
-"is worth understanding because it affects many people."
-],
-academic: [
-"represents an important area of study and discussion.",
-"has significant implications for individual and social development.",
-"can be examined through several important perspectives.",
-"contributes to a broader understanding of contemporary society.",
-"requires careful consideration of its different dimensions."
-],
-simple: [
-"is important in our daily lives.",
-"can help people learn and improve.",
-"has many useful benefits.",
-"can make everyday tasks easier.",
-"is something everyone should understand."
-]
+const topicContent = {
+    education: {
+        opening: "Education is essential for personal and social development.",
+        points: [
+            "It helps students gain knowledge, develop critical thinking and understand the world around them.",
+            "Quality education creates opportunities for higher studies and better career choices.",
+            "It also teaches important values such as responsibility, discipline and cooperation.",
+            "Educated individuals can contribute positively to their communities and society."
+        ]
+    },
+
+    technology: {
+        opening: "Technology has become an important part of modern life.",
+        points: [
+            "It makes communication faster and helps people access information easily.",
+            "Digital tools support education, business, healthcare and scientific research.",
+            "Technology also creates new opportunities for creativity and innovation.",
+            "However, responsible use is necessary to protect privacy and avoid digital risks."
+        ]
+    },
+
+    health: {
+        opening: "Health is an important part of a happy and productive life.",
+        points: [
+            "A balanced lifestyle includes nutritious food, regular physical activity and sufficient sleep.",
+            "Good health habits can improve energy and support overall well-being.",
+            "Learning about health helps people make informed everyday choices.",
+            "Regular attention to physical and mental well-being supports a better quality of life."
+        ]
+    },
+
+    environment: {
+        opening: "The environment provides the natural resources that support life on Earth.",
+        points: [
+            "Air pollution, plastic waste and deforestation create serious environmental challenges.",
+            "Planting trees and reducing unnecessary waste can help protect natural resources.",
+            "Communities and governments both have an important role in environmental protection.",
+            "Small responsible actions can contribute to a cleaner and healthier planet."
+        ]
+    },
+
+    business: {
+        opening: "Business plays an important role in economic development.",
+        points: [
+            "Businesses provide products and services that meet people's needs.",
+            "Good planning and customer understanding can support long-term growth.",
+            "Innovation helps businesses improve their products and remain competitive.",
+            "Honesty, quality and responsible management help build customer trust."
+        ]
+    },
+
+    internet: {
+        opening: "The internet has changed the way people communicate and access information.",
+        points: [
+            "It allows users to learn new skills and explore educational resources.",
+            "People can communicate, collaborate and share information across the world.",
+            "Online platforms also create opportunities for businesses and creative projects.",
+            "Users should protect personal information and verify information before trusting it."
+        ]
+    },
+
+    socialmedia: {
+        opening: "Social media has become a major part of modern communication.",
+        points: [
+            "It allows people to share ideas, communicate and stay connected.",
+            "Students can use social platforms to discover educational content.",
+            "Businesses can reach customers and introduce their products online.",
+            "Balanced use and awareness of online privacy are important."
+        ]
+    },
+
+    science: {
+        opening: "Science helps people understand the natural world through observation and research.",
+        points: [
+            "Scientific discoveries have improved medicine, communication and transportation.",
+            "Experiments and evidence help researchers develop reliable explanations.",
+            "Science encourages curiosity, logical thinking and problem-solving.",
+            "Continued research can help address important challenges facing society."
+        ]
+    },
+
+    sports: {
+        opening: "Sports are valuable for physical activity and personal development.",
+        points: [
+            "Playing sports can improve fitness, coordination and teamwork.",
+            "Sports teach discipline, patience and respect for others.",
+            "Participation can also build confidence and encourage a healthy routine.",
+            "Both individual and team sports offer opportunities to learn useful life skills."
+        ]
+    }
 };
 
-const details = {
-professional: [
-"It provides opportunities to develop knowledge, improve abilities and make informed decisions.",
-"Understanding its importance can help individuals identify useful opportunities and overcome common challenges.",
-"With proper planning and consistent effort, people can achieve meaningful progress in this area.",
-"It is also important to recognize the role of awareness, practical experience and continuous improvement."
-],
-friendly: [
-"It can help us discover new ideas and understand things from a different point of view.",
-"Small steps and regular effort can make the experience more useful and rewarding.",
-"Learning more about it can help people make better choices in their everyday lives.",
-"Everyone can benefit from exploring this topic and sharing what they learn with others."
-],
-academic: [
-"Its influence can be understood by examining its practical applications and broader social effects.",
-"Careful analysis provides a clearer understanding of the opportunities and challenges associated with it.",
-"Research, critical thinking and informed discussion are useful for evaluating its overall importance.",
-"Further consideration of this subject can support knowledge development and informed decision-making."
-],
-simple: [
-"It helps people understand things better and make good decisions.",
-"Learning about it can be useful for children, students and adults.",
-"People can improve their knowledge by practicing and asking questions.",
-"Even small improvements can create positive results over time."
-]
+const toneContent = {
+    professional: {
+        intro: "This subject deserves attention because of its practical importance.",
+        ending: "Overall, understanding this topic can support informed decisions and positive outcomes."
+    },
+    friendly: {
+        intro: "It is something we can all learn from and use in everyday life.",
+        ending: "In the end, even small steps can make a meaningful difference."
+    },
+    academic: {
+        intro: "Its importance can be examined through practical applications and wider social effects.",
+        ending: "Therefore, continued awareness and informed action are essential for meaningful progress."
+    },
+    simple: {
+        intro: "It is useful in many ways and can help people in daily life.",
+        ending: "That is why learning more about this topic is important."
+    }
 };
 
-const endings = {
-professional: [
-"Therefore, giving attention to this topic can support long-term progress and better outcomes.",
-"Overall, a thoughtful approach can help people make the most of its benefits.",
-"In conclusion, awareness and consistent effort are important for achieving positive results."
-],
-friendly: [
-"In the end, understanding it can help us make better choices and move forward with confidence.",
-"That is why it is worth learning more and finding ways to apply it in real life.",
-"Every little effort counts, and positive changes can begin with a simple step."
-],
-academic: [
-"Thus, a balanced understanding of this subject is essential for meaningful progress.",
-"Overall, its importance highlights the value of continued learning and informed action.",
-"In conclusion, further attention to this area can contribute to positive development."
-],
-simple: [
-"That is why it is good to learn more about it.",
-"Overall, it can help make life better in different ways.",
-"With knowledge and effort, people can make positive changes."
-]
+const genericContent = {
+    opening: "This topic is an important subject in everyday life.",
+    points: [
+        "Understanding it can help people gain knowledge and make better decisions.",
+        "It offers opportunities to learn, develop useful skills and solve common problems.",
+        "Awareness and practical experience can help people understand its different aspects.",
+        "People can benefit from exploring this subject and sharing useful ideas."
+    ]
 };
 
-function chooseDifferent(list, seed) {
-return list[seed % list.length];
+function findTopic(topic) {
+    const value = topic.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+    if (value.includes("education") || value.includes("school") ||
+        value.includes("learning") || value.includes("student")) return "education";
+
+    if (value.includes("technology") || value.includes("digital") ||
+        value.includes("artificialintelligence") || value.includes("ai")) return "technology";
+
+    if (value.includes("health") || value.includes("fitness") ||
+        value.includes("wellbeing")) return "health";
+
+    if (value.includes("environment") || value.includes("pollution") ||
+        value.includes("climate") || value.includes("nature")) return "environment";
+
+    if (value.includes("business") || value.includes("entrepreneur") ||
+        value.includes("marketing")) return "business";
+
+    if (value.includes("internet") || value.includes("online")) return "internet";
+
+    if (value.includes("socialmedia")) return "socialmedia";
+
+    if (value.includes("science") || value.includes("scientific")) return "science";
+
+    if (value.includes("sport") || value.includes("football") ||
+        value.includes("cricket")) return "sports";
+
+    return null;
+}
+
+function shuffle(array) {
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
 }
 
 function generateParagraph() {
-const topic = topicInput.value.trim();
+    const topic = topicInput.value.trim();
 
-if (!topic) {
-status.textContent = "Please enter a topic first.";
-topicInput.focus();
-return;
-}
+    if (!topic) {
+        status.textContent = "Please enter a topic first.";
+        topicInput.focus();
+        return;
+    }
 
-const tone = toneSelect.value;
-const length = lengthSelect.value;
+    const tone = toneSelect.value;
+    const length = lengthSelect.value;
 
-// Use a changing seed so repeated clicks can vary the wording.
-const seed = Math.floor(Math.random() * 100000);
+    const category = findTopic(topic);
+    const content = category ? topicContent[category] : genericContent;
+    const toneText = toneContent[tone] || toneContent.professional;
 
-const opening = topic + " " + chooseDifferent(templates[tone], seed);
-const middle1 = chooseDifferent(details[tone], seed + 1);
-const middle2 = chooseDifferent(details[tone], seed + 3);
-const ending = chooseDifferent(endings[tone], seed + 2);
+    const points = shuffle(content.points);
 
-let sentences = [opening, middle1];
+    let sentences = [
+        topic + ": " + content.opening,
+        toneText.intro
+    ];
 
-if (length === "medium") {
-sentences.push(middle2, ending);
-} else if (length === "long") {
-sentences.push(
-middle2,
-chooseDifferent(details[tone], seed + 4),
-chooseDifferent(details[tone], seed + 5),
-ending
-);
-} else {
-sentences.push(ending);
-}
+    if (length === "short") {
+        sentences.push(points[0], toneText.ending);
+    } else if (length === "medium") {
+        sentences.push(points[0], points[1], toneText.ending);
+    } else {
+        sentences.push(
+            points[0],
+            points[1],
+            points[2],
+            points[3],
+            toneText.ending
+        );
+    }
 
-currentParagraph = sentences.join(" ");
+    currentParagraph = sentences.join(" ");
+    output.textContent = currentParagraph;
 
-output.textContent = currentParagraph;
+    const words = currentParagraph.match(/[\p{L}\p{N}']+/gu) || [];
 
-const words = currentParagraph.match(/[\p{L}\p{N}']+/gu) || [];
+    outputStats.textContent =
+        words.length + " words · " + currentParagraph.length + " characters";
 
-outputStats.textContent =
-words.length + " words · " + currentParagraph.length + " characters";
+    status.textContent = category
+        ? "Topic-based paragraph generated successfully!"
+        : "Generic paragraph generated. Try a supported topic for more relevant content.";
 
-status.textContent = "Paragraph generated successfully!";
-copyBtn.disabled = false;
+    copyBtn.disabled = false;
 }
 
 generateBtn.addEventListener("click", generateParagraph);
 
 topicInput.addEventListener("keydown", event => {
-if (event.key === "Enter") generateParagraph();
+    if (event.key === "Enter") generateParagraph();
 });
 
 copyBtn.addEventListener("click", async () => {
-if (!currentParagraph) return;
+    if (!currentParagraph) return;
 
-try {
-if (navigator.clipboard && window.isSecureContext) {
-await navigator.clipboard.writeText(currentParagraph);
-} else {
-const temporary = document.createElement("textarea");
-temporary.value = currentParagraph;
-temporary.style.position = "fixed";
-temporary.style.opacity = "0";
-document.body.appendChild(temporary);
-temporary.select();
-const copied = document.execCommand("copy");
-temporary.remove();
-if (!copied) throw new Error("Copy failed");
-}
+    try {
+        if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(currentParagraph);
+        } else {
+            const temporary = document.createElement("textarea");
+            temporary.value = currentParagraph;
+            temporary.style.position = "fixed";
+            temporary.style.opacity = "0";
+            document.body.appendChild(temporary);
+            temporary.select();
 
-copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-setTimeout(() => {
-copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
-}, 1800);
+            const copied = document.execCommand("copy");
+            temporary.remove();
 
-} catch (error) {
-status.textContent = "Copy failed. Please select and copy manually.";
-}
+            if (!copied) throw new Error("Copy failed");
+        }
+
+        copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+
+        setTimeout(() => {
+            copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+        }, 1800);
+
+    } catch (error) {
+        status.textContent = "Copy failed. Please copy manually.";
+    }
 });
 
 clearBtn.addEventListener("click", () => {
-topicInput.value = "";
-currentParagraph = "";
+    topicInput.value = "";
+    currentParagraph = "";
 
-output.innerHTML = `
-<div class="placeholder">
-<i class="fa-solid fa-file-lines"></i>
-Your generated paragraph will appear here.
-</div>`;
+    output.innerHTML = `
+        <div class="placeholder">
+            <i class="fa-solid fa-file-lines"></i>
+            Your generated paragraph will appear here.
+        </div>`;
 
-outputStats.textContent = "0 words · 0 characters";
-status.textContent = "Ready to generate";
-copyBtn.disabled = true;
-copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+    outputStats.textContent = "0 words · 0 characters";
+    status.textContent = "Ready to generate";
+    copyBtn.disabled = true;
+    copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
 });
+
 </script>
 
 </body>
