@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Generate creative, catchy and SEO-friendly titles for blogs, articles, videos and websites with ToolHub Title Generator.">
+<title>Title Generator | ToolHub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7fc;
+    color: #1e293b;
+}
+
+header {
+    background: #ffffff;
+    padding: 18px 7%;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #2563eb;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.back {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: 500;
+}
+
+.container {
+    max-width: 850px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.hero h1 {
+    font-size: 34px;
+    color: #172554;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.tool-box {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15,23,42,0.06);
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 9px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dbe3ef;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    background: white;
+    margin-bottom: 20px;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+}
+
+button {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 9px;
+    background: #2563eb;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+.generate-btn {
+    width: 100%;
+}
+
+.results {
+    margin-top: 30px;
+    display: none;
+}
+
+.results h2 {
+    font-size: 21px;
+    margin-bottom: 15px;
+    color: #172554;
+}
+
+.title-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #f8faff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 14px;
+    margin-bottom: 11px;
+}
+
+.title-text {
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.copy-btn {
+    padding: 9px 13px;
+    font-size: 12px;
+    flex-shrink: 0;
+}
+
+.message {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+.info {
+    background: #eff6ff;
+    border-left: 4px solid #2563eb;
+    padding: 18px;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+.info h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+    color: #1e40af;
+}
+
+.info p {
+    font-size: 13px;
+    color: #475569;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 15px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 15px 5%;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .tool-box {
+        padding: 20px;
+    }
+
+    .container {
+        margin-top: 30px;
+    }
+
+    .title-item {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="../index.html" class="logo">ToolHub</a>
+    <a href="ai-tools.html" class="back">← AI Tools</a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Title Generator</h1>
+        <p>Generate creative, catchy and SEO-friendly titles for your blogs, articles, videos and more.</p>
+    </section>
+
+    <section class="tool-box">
+
+        <label for="topic">Enter Your Topic or Keyword</label>
+        <input type="text" id="topic" placeholder="Example: Benefits of Reading Books">
+
+        <label for="type">Choose Content Type</label>
+        <select id="type">
+            <option value="blog">Blog Post</option>
+            <option value="youtube">YouTube Video</option>
+            <option value="article">Article</option>
+            <option value="seo">SEO Title</option>
+            <option value="social">Social Media Post</option>
+        </select>
+
+        <label for="style">Choose Title Style</label>
+        <select id="style">
+            <option value="mixed">Mixed Ideas</option>
+            <option value="question">Question Style</option>
+            <option value="list">List Style</option>
+            <option value="howto">How-To Style</option>
+            <option value="creative">Creative Style</option>
+        </select>
+
+        <button class="generate-btn" onclick="generateTitles()">Generate Titles</button>
+
+        <div class="results" id="results">
+            <h2>Generated Titles</h2>
+            <div id="titleList"></div>
+            <button onclick="generateTitles()" class="generate-btn">Generate More Titles</button>
+            <p class="message" id="countMessage"></p>
+        </div>
+
+        <div class="info">
+            <h3>About Title Generator</h3>
+            <p>Use this free tool to create title ideas for different types of content. Enter a topic, choose your preferred style and generate multiple suggestions instantly.</p>
+        </div>
+
+    </section>
+</main>
+
+<footer>
+    © 2026 ToolHub. All Rights Reserved.
+</footer>
+
+<script>
+const templates = {
+    blog: {
+        mixed: [
+            "A Complete Guide to {topic}",
+            "Why {topic} Matters More Than Ever",
+            "Everything You Should Know About {topic}",
+            "Top Benefits of {topic}",
+            "The Ultimate Beginner's Guide to {topic}",
+            "Important Facts About {topic}",
+            "How {topic} Can Make a Difference",
+            "Common Mistakes to Avoid in {topic}",
+            "Best Tips and Ideas About {topic}",
+            "What Makes {topic} So Important?"
+        ],
+        question: [
+            "What Makes {topic} Important?",
+            "Why Should You Learn About {topic}?",
+            "How Does {topic} Affect Everyday Life?",
+            "What Are the Main Benefits of {topic}?",
+            "Is {topic} Worth Your Time?"
+        ],
+        list: [
+            "10 Important Things to Know About {topic}",
+            "7 Amazing Benefits of {topic}",
+            "5 Useful Tips for Understanding {topic}",
+            "10 Facts Everyone Should Know About {topic}",
+            "8 Common Mistakes About {topic}"
+        ],
+        howto: [
+            "How to Get Started with {topic}",
+            "How to Improve Your Knowledge of {topic}",
+            "How to Understand {topic} Easily",
+            "How to Make the Most of {topic}",
+            "How to Learn {topic}: A Beginner's Guide"
+        ],
+        creative: [
+            "The Hidden Side of {topic}",
+            "Discover the Power of {topic}",
+            "The Truth Behind {topic}",
+            "A Fresh Perspective on {topic}",
+            "Unlocking the Potential of {topic}"
+        ]
+    },
+
+    youtube: {
+        mixed: [
+            "{topic}: Everything You Need to Know",
+            "The Truth About {topic}",
+            "I Explored {topic} - Here's What I Found",
+            "Why Everyone Is Talking About {topic}",
+            "Things You Didn't Know About {topic}",
+            "The Ultimate {topic} Guide",
+            "Watch This Before Trying {topic}",
+            "My Complete Guide to {topic}",
+            "What Makes {topic} So Interesting?",
+            "Let's Talk About {topic}"
+        ],
+        question: [
+            "What Is Really Happening with {topic}?",
+            "Why Is {topic} So Popular?",
+            "Can You Understand {topic} in 5 Minutes?",
+            "Is {topic} Really Worth It?",
+            "What Happens When You Explore {topic}?"
+        ],
+        list: [
+            "5 Things You Must Know About {topic}",
+            "10 Facts About {topic}",
+            "7 Reasons Why {topic} Matters",
+            "Top 5 Tips for {topic}",
+            "10 Things Nobody Tells You About {topic}"
+        ],
+        howto: [
+            "How to Get Started with {topic}",
+            "How to Understand {topic} Easily",
+            "How to Master the Basics of {topic}",
+            "How to Improve at {topic}",
+            "How to Explore {topic} Step by Step"
+        ],
+        creative: [
+            "You Won't Believe These Facts About {topic}",
+            "The Untold Story of {topic}",
+            "Let's Discover the World of {topic}",
+            "A New Way to Look at {topic}",
+            "The Interesting World of {topic}"
+        ]
+    },
+
+    article: {
+        mixed: [
+            "Understanding {topic}: An Overview",
+            "The Importance and Impact of {topic}",
+            "A Detailed Analysis of {topic}",
+            "Exploring the Different Aspects of {topic}",
+            "Key Insights into {topic}",
+            "The Role of {topic} in Modern Life",
+            "An Introduction to {topic}",
+            "Challenges and Opportunities in {topic}",
+            "The Benefits and Limitations of {topic}",
+            "A Closer Look at {topic}"
+        ],
+        question: [
+            "Why Is {topic} Important?",
+            "How Does {topic} Influence Society?",
+            "What Should We Understand About {topic}?",
+            "What Are the Key Aspects of {topic}?",
+            "How Can We Learn More About {topic}?"
+        ],
+        list: [
+            "5 Key Aspects of {topic}",
+            "7 Important Facts About {topic}",
+            "10 Things to Understand About {topic}",
+            "The 8 Main Benefits of {topic}",
+            "6 Key Points About {topic}"
+        ],
+        howto: [
+            "How to Understand {topic}",
+            "How to Explore {topic in Detail}",
+            "How to Approach {topic} Effectively",
+            "How to Learn the Fundamentals of {topic}",
+            "How to Develop a Better Understanding of {topic}"
+        ],
+        creative: [
+            "Beyond the Basics: Exploring {topic}",
+            "A Deeper Look into {topic}",
+            "The Changing Landscape of {topic}",
+            "New Perspectives on {topic}",
+            "Exploring the Future of {topic}"
+        ]
+    },
+
+    seo: {
+        mixed: [
+            "{topic}: Complete Guide, Tips and Benefits",
+            "{topic} Explained: Everything You Need to Know",
+            "Best Guide to {topic} for Beginners",
+            "{topic}: Key Facts and Helpful Tips",
+            "Learn About {topic}: A Practical Guide",
+            "{topic}: Benefits, Uses and Important Facts",
+            "Essential Information About {topic}",
+            "Understanding {topic} Made Easy",
+            "{topic}: Tips and Ideas for Beginners",
+            "Your Guide to Learning About {topic}"
+        ],
+        question: [
+            "What Is {topic} and Why Does It Matter?",
+            "How Does {topic} Work?",
+            "Why Is {topic} Important?",
+            "What Are the Benefits of {topic}?",
+            "How Can You Learn About {topic}?"
+        ],
+        list: [
+            "10 Best Tips About {topic}",
+            "7 Important Facts About {topic}",
+            "5 Benefits of {topic}",
+            "Top 10 Things to Know About {topic}",
+            "8 Useful Ideas Related to {topic}"
+        ],
+        howto: [
+            "How to Understand {topic}",
+            "How to Get Started with {topic}",
+            "How to Learn {topic} Step by Step",
+            "How to Improve Your Knowledge of {topic}",
+            "How to Use {topic}: A Beginner's Guide"
+        ],
+        creative: [
+            "The Complete Beginner's Guide to {topic}",
+            "Discover Everything About {topic}",
+            "The Essential Guide to {topic}",
+            "Explore the World of {topic}",
+            "A Simple Guide to Understanding {topic}"
+        ]
+    },
+
+    social: {
+        mixed: [
+            "Let's Talk About {topic}!",
+            "Everything Starts with Understanding {topic}",
+            "Discover Something New About {topic}",
+            "Why {topic} Deserves Your Attention",
+            "A Few Thoughts on {topic}",
+            "What You Should Know About {topic}",
+            "Let's Explore {topic} Together",
+            "The Interesting Side of {topic}",
+            "Your Guide to Understanding {topic}",
+            "One Topic, Many Possibilities: {topic}"
+        ],
+        question: [
+            "Have You Ever Thought About {topic}?",
+            "What Do You Know About {topic}?",
+            "Why Should We Care About {topic}?",
+            "What's Your Opinion on {topic}?",
+            "Have You Explored {topic} Yet?"
+        ],
+        list: [
+            "5 Things to Remember About {topic}",
+            "7 Reasons to Explore {topic}",
+            "5 Interesting Facts About {topic}",
+            "Top 10 Points About {topic}",
+            "3 Things You Should Know About {topic}"
+        ],
+        howto: [
+            "How to Start Learning About {topic}",
+            "How to Make the Most of {topic}",
+            "How to Explore {topic}",
+            "How to Understand {topic} Better",
+            "How to Take Your First Step with {topic}"
+        ],
+        creative: [
+            "A Little Inspiration from {topic}",
+            "Think Differently About {topic}",
+            "Let's Change the Way We See {topic}",
+            "A New Perspective on {topic}",
+            "Small Ideas, Big Impact: {topic}"
+        ]
+    }
+};
+
+function generateTitles() {
+    const topicInput = document.getElementById("topic");
+    const topic = topicInput.value.trim();
+
+    if (!topic) {
+        alert("Please enter a topic or keyword first.");
+        topicInput.focus();
+        return;
+    }
+
+    if (topic.length > 120) {
+        alert("Please enter a shorter topic (maximum 120 characters).");
+        return;
+    }
+
+    const type = document.getElementById("type").value;
+    const style = document.getElementById("style").value;
+
+    const titleTemplates = templates[type][style];
+    const shuffled = [...titleTemplates].sort(() => Math.random() - 0.5);
+
+    const generated = shuffled.map(template =>
+        template.replace(/\{topic\}/g, topic)
+                .replace(/\{topic in Detail\}/g, topic + " in Detail")
+    );
+
+    const list = document.getElementById("titleList");
+    list.innerHTML = "";
+
+    generated.forEach(title => {
+        const item = document.createElement("div");
+        item.className = "title-item";
+
+        const text = document.createElement("span");
+        text.className = "title-text";
+        text.textContent = title;
+
+        const copy = document.createElement("button");
+        copy.className = "copy-btn";
+        copy.textContent = "Copy";
+        copy.addEventListener("click", () => copyTitle(title, copy));
+
+        item.appendChild(text);
+        item.appendChild(copy);
+        list.appendChild(item);
+    });
+
+    document.getElementById("results").style.display = "block";
+    document.getElementById("countMessage").textContent =
+        generated.length + " title ideas generated. Choose your favourite!";
+}
+
+async function copyTitle(title, button) {
+    try {
+        await navigator.clipboard.writeText(title);
+        button.textContent = "Copied!";
+        setTimeout(() => button.textContent = "Copy", 1500);
+    } catch (error) {
+        const area = document.createElement("textarea");
+        area.value = title;
+        document.body.appendChild(area);
+        area.select();
+
+        try {
+            document.execCommand("copy");
+            button.textContent = "Copied!";
+        } catch (copyError) {
+            button.textContent = "Select & Copy";
+        }
+
+        area.remove();
+        setTimeout(() => button.textContent = "Copy", 1500);
+    }
+}
+
+document.getElementById("topic").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        generateTitles();
+    }
+});
+</script>
+
+</body>
+</html>
