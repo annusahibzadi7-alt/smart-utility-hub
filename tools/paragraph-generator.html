@@ -184,8 +184,6 @@ This version uses built-in writing templates and topic-based sentence generation
 <footer>© 2026 <span>ToolHub</span>. All Rights Reserved.</footer>
 
 <script>
-  
-
 const topicInput = document.getElementById("topic");
 const toneSelect = document.getElementById("tone");
 const lengthSelect = document.getElementById("length");
@@ -204,7 +202,7 @@ const topicContent = {
         points: [
             "It helps students gain knowledge, develop critical thinking and understand the world around them.",
             "Quality education creates opportunities for higher studies and better career choices.",
-            "It also teaches important values such as responsibility, discipline and cooperation.",
+            "It teaches important values such as responsibility, discipline and cooperation.",
             "Educated individuals can contribute positively to their communities and society."
         ]
     },
@@ -214,8 +212,8 @@ const topicContent = {
         points: [
             "It makes communication faster and helps people access information easily.",
             "Digital tools support education, business, healthcare and scientific research.",
-            "Technology also creates new opportunities for creativity and innovation.",
-            "However, responsible use is necessary to protect privacy and avoid digital risks."
+            "Technology creates new opportunities for creativity and innovation.",
+            "Responsible use is necessary to protect privacy and avoid digital risks."
         ]
     },
 
@@ -254,7 +252,7 @@ const topicContent = {
         points: [
             "It allows users to learn new skills and explore educational resources.",
             "People can communicate, collaborate and share information across the world.",
-            "Online platforms also create opportunities for businesses and creative projects.",
+            "Online platforms create opportunities for businesses and creative projects.",
             "Users should protect personal information and verify information before trusting it."
         ]
     },
@@ -285,12 +283,20 @@ const topicContent = {
             "Playing sports can improve fitness, coordination and teamwork.",
             "Sports teach discipline, patience and respect for others.",
             "Participation can also build confidence and encourage a healthy routine.",
-            "Both individual and team sports offer opportunities to learn useful life skills."
+            "Individual and team sports offer opportunities to learn useful life skills."
         ]
     },
 
     hobbies: {
-      
+        opening: "Having a hobby is a wonderful way to spend free time and explore personal interests.",
+        points: [
+            "Hobbies allow people to enjoy activities they find interesting and meaningful.",
+            "Activities such as painting, gardening and photography can develop creativity and useful skills.",
+            "A favourite hobby can provide relaxation and make free time more enjoyable.",
+            "Regular practice can help people improve their abilities and gain confidence."
+        ]
+    },
+
     books: {
         opening: "Books are a valuable source of knowledge, imagination and inspiration.",
         points: [
@@ -339,15 +345,6 @@ const topicContent = {
             "A supportive teacher can inspire students to work towards their goals.",
             "Teachers contribute to society by helping educate future generations."
         ]
-    },
-hobbies: {
-        opening: "Having a hobby is a wonderful way to spend free time and explore personal interests.",
-        points: [
-            "Hobbies allow people to enjoy activities they find interesting and meaningful.",
-            "Activities such as reading, painting, gardening and photography can develop creativity and useful skills.",
-            "A favourite hobby can provide relaxation and make free time more enjoyable.",
-            "Regular practice can help people improve their abilities and gain confidence."
-        ]
     }
 };
 
@@ -359,7 +356,7 @@ const toneContent = {
 
     friendly: {
         intro: "There is always something interesting and useful to discover about it.",
-        ending: "With a little interest and effort, everyone can find something valuable in this topic."
+        ending: "With a little interest and effort, people can find something valuable in it."
     },
 
     academic: {
@@ -384,68 +381,50 @@ const genericContent = {
 };
 
 function findTopic(topic) {
-    const value = topic.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const value = topic.toLowerCase();
+    const words = value.match(/[a-z0-9]+/g) || [];
+    const has = (...terms) => terms.some(term => words.includes(term));
+
+    if (has("teacher", "educator")) return "teacher";
+
+    if (has("school", "classroom")) return "school";
+
+    if (has("friend", "friendship")) return "friendship";
+
+    if (has("country", "pakistan")) return "country";
+
+    if (has("book", "books", "novel", "novels", "reading")) return "books";
 
     if (
-        value.includes("hobby") ||
-        value.includes("reading") ||
-        value.includes("painting") ||
-        value.includes("drawing") ||
-        value.includes("gardening") ||
-        value.includes("photography") ||
-        value.includes("singing") ||
-        value.includes("dancing") ||
-        value.includes("cooking")
+        has("hobby", "hobbies", "painting", "drawing",
+            "gardening", "photography", "singing",
+            "dancing", "cooking")
     ) return "hobbies";
 
-    if (
-        value.includes("education") ||
-        value.includes("school") ||
-        value.includes("learning") ||
-        value.includes("student")
-    ) return "education";
+    if (has("education", "learning", "student", "students")) return "education";
 
     if (
-        value.includes("technology") ||
-        value.includes("digital") ||
-        value.includes("artificialintelligence") ||
-        value.includes("ai")
+        has("technology", "digital", "computer", "computers",
+            "artificialintelligence") ||
+        /\bai\b/i.test(topic)
     ) return "technology";
 
-    if (
-        value.includes("health") ||
-        value.includes("fitness") ||
-        value.includes("wellbeing")
-    ) return "health";
+    if (has("health", "fitness", "wellbeing")) return "health";
 
     if (
-        value.includes("environment") ||
-        value.includes("pollution") ||
-        value.includes("climate") ||
-        value.includes("nature")
+        has("environment", "pollution", "climate", "nature",
+            "deforestation")
     ) return "environment";
 
-    if (
-        value.includes("business") ||
-        value.includes("entrepreneur") ||
-        value.includes("marketing")
-    ) return "business";
+    if (has("business", "entrepreneur", "marketing")) return "business";
 
-    if (value.includes("internet") || value.includes("online")) {
-        return "internet";
-    }
+    if (has("internet", "online")) return "internet";
 
-    if (value.includes("socialmedia")) return "socialmedia";
+    if (has("socialmedia", "social", "media")) return "socialmedia";
 
-    if (value.includes("science") || value.includes("scientific")) {
-        return "science";
-    }
+    if (has("science", "scientific")) return "science";
 
-    if (
-        value.includes("sport") ||
-        value.includes("football") ||
-        value.includes("cricket")
-    ) return "sports";
+    if (has("sport", "sports", "football", "cricket")) return "sports";
 
     return null;
 }
@@ -470,35 +449,32 @@ function generateParagraph() {
         return;
     }
 
-    const tone = toneSelect.value;
-    const length = lengthSelect.value;
-
     const category = findTopic(topic);
     const content = category ? topicContent[category] : genericContent;
-    const toneText = toneContent[tone] || toneContent.professional;
+    const selectedTone = toneContent[toneSelect.value] || toneContent.professional;
 
+    const selectedLength = lengthSelect.value;
     const points = shuffle(content.points);
 
-    let sentences = [
-        topic + ": " + content.opening,
-        toneText.intro
-    ];
+    let pointCount = 2;
 
-    if (length === "short") {
-        sentences.push(points[0], toneText.ending);
-    } else if (length === "medium") {
-        sentences.push(points[0], points[1], toneText.ending);
-    } else {
-        sentences.push(
-            points[0],
-            points[1],
-            points[2],
-            points[3],
-            toneText.ending
-        );
+    if (selectedLength === "medium") {
+        pointCount = 3;
+    } else if (selectedLength === "long") {
+        pointCount = 4;
     }
 
+    const heading = topic.charAt(0).toUpperCase() + topic.slice(1);
+
+    const sentences = [
+        heading + ": " + content.opening,
+        selectedTone.intro,
+        ...points.slice(0, pointCount),
+        selectedTone.ending
+    ];
+
     currentParagraph = sentences.join(" ");
+
     output.textContent = currentParagraph;
 
     const words = currentParagraph.match(/[\p{L}\p{N}']+/gu) || [];
@@ -515,11 +491,13 @@ function generateParagraph() {
 
 generateBtn.addEventListener("click", generateParagraph);
 
-topicInput.addEventListener("keydown", event => {
-    if (event.key === "Enter") generateParagraph();
+topicInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        generateParagraph();
+    }
 });
 
-copyBtn.addEventListener("click", async () => {
+copyBtn.addEventListener("click", async function() {
     if (!currentParagraph) return;
 
     try {
@@ -530,6 +508,7 @@ copyBtn.addEventListener("click", async () => {
             temporary.value = currentParagraph;
             temporary.style.position = "fixed";
             temporary.style.opacity = "0";
+
             document.body.appendChild(temporary);
             temporary.select();
 
@@ -539,9 +518,10 @@ copyBtn.addEventListener("click", async () => {
             if (!copied) throw new Error("Copy failed");
         }
 
+        status.textContent = "Paragraph copied successfully!";
         copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
 
-        setTimeout(() => {
+        setTimeout(function() {
             copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
         }, 1800);
 
@@ -550,7 +530,7 @@ copyBtn.addEventListener("click", async () => {
     }
 });
 
-clearBtn.addEventListener("click", () => {
+clearBtn.addEventListener("click", function() {
     topicInput.value = "";
     currentParagraph = "";
 
@@ -558,15 +538,16 @@ clearBtn.addEventListener("click", () => {
         <div class="placeholder">
             <i class="fa-solid fa-file-lines"></i>
             Your generated paragraph will appear here.
-        </div>`;
+        </div>
+    `;
 
     outputStats.textContent = "0 words · 0 characters";
     status.textContent = "Ready to generate";
     copyBtn.disabled = true;
     copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+
+    topicInput.focus();
 });
-
-
 </script>
 
 </body>
