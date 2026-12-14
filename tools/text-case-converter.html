@@ -4,183 +4,353 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Free online Text Case Converter. Convert text to uppercase, lowercase, title case, sentence case and more.">
-<title>Text Case Converter | ToolHub</title>
+<meta name="description" content="Convert text into 100+ fancy fonts and text styles with ToolHub Text Case Converter.">
+<title>Advanced Text Case Converter | ToolHub</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-body{font-family:'Poppins',sans-serif;background:#f4f7ff;margin:0;color:#1e293b}
-.converter-page{max-width:950px;margin:55px auto;padding:20px}
-.converter-card{background:white;padding:35px;border-radius:18px;box-shadow:0 8px 30px rgba(30,64,175,.08)}
-.page-heading{text-align:center;margin-bottom:30px}
-.page-heading h1{font-size:32px;color:#2457d6;margin-bottom:10px}
-.page-heading p{color:#64748b}
-textarea{width:100%;min-height:220px;padding:18px;border:1px solid #dbe3f0;border-radius:12px;font:15px 'Poppins',sans-serif;resize:vertical;outline:none}
-textarea:focus{border-color:#3267e8;box-shadow:0 0 0 3px #3267e81c}
-.button-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
-button{border:0;border-radius:9px;padding:13px 10px;background:#edf2ff;color:#2457d6;font:500 14px 'Poppins',sans-serif;cursor:pointer;transition:.2s}
-button:hover{background:#2457d6;color:white}
-.action-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:15px}
-.action-buttons button{flex:1;min-width:120px;background:#2457d6;color:white}
-.action-buttons button.secondary{background:#e9eef8;color:#334155}
-.action-buttons button:hover{opacity:.85}
-.stats{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;color:#64748b;font-size:13px}
-#message{color:#16834a;text-align:center;min-height:24px;margin-top:12px;font-size:14px}
-.back-link{display:inline-block;margin-bottom:18px;color:#2457d6;text-decoration:none}
-@media(max-width:600px){
-.converter-page{margin:20px auto;padding:12px}
-.converter-card{padding:20px}
-.page-heading h1{font-size:25px}
-.button-grid{grid-template-columns:repeat(2,1fr)}
-textarea{min-height:180px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#f4f7ff;color:#172554}
+header{background:#fff;padding:17px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 15px #1e40af0d}
+.logo{font-size:23px;font-weight:800;color:#2457d6}
+.logo span{color:#172554}
+header a{text-decoration:none;color:#2457d6;font-size:14px;font-weight:600}
+.hero{text-align:center;padding:55px 15px 35px;background:linear-gradient(135deg,#1749c9,#7555e8);color:white}
+.hero h1{font-size:34px;margin-bottom:10px}
+.hero p{font-size:14px;opacity:.9}
+.container{max-width:1150px;margin:30px auto;padding:0 18px}
+.panel{background:#fff;border-radius:18px;padding:25px;box-shadow:0 8px 35px #1e40af0b;margin-bottom:22px}
+.panel h2{font-size:19px;margin-bottom:15px;color:#172554}
+textarea{width:100%;height:165px;border:1px solid #dbe4f5;border-radius:12px;padding:16px;font:15px Poppins;resize:vertical;outline:none}
+textarea:focus,input:focus{border-color:#3267e8;box-shadow:0 0 0 3px #3267e81a}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin-top:12px;color:#64748b;font-size:13px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+button{border:0;cursor:pointer;font-family:Poppins;font-weight:600;border-radius:9px;padding:11px 17px;transition:.2s}
+button:hover{transform:translateY(-1px);opacity:.88}
+.primary{background:#2457d6;color:#fff}
+.light{background:#edf2ff;color:#2457d6}
+.danger{background:#fff0f0;color:#d33}
+.case-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.case-btn{background:#f0f4ff;color:#2457d6;border:1px solid #e0e8ff}
+.case-btn:hover,.case-btn.active{background:#2457d6;color:white}
+.search-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search-row input{flex:1;min-width:200px;padding:13px;border:1px solid #dbe4f5;border-radius:10px;font:14px Poppins;outline:none}
+select{padding:12px;border:1px solid #dbe4f5;border-radius:10px;font:13px Poppins;background:white}
+.results-header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.results-header h2{margin:0}
+.results-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result-card{border:1px solid #e4eaf6;border-radius:12px;padding:15px;min-width:0;background:#fff;transition:.2s}
+.result-card:hover{border-color:#9bb8ff;box-shadow:0 5px 16px #2457d610}
+.result-name{font-size:11px;color:#64748b;font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px}
+.result-text{font-size:17px;overflow-wrap:anywhere;word-break:break-word;min-height:35px;color:#172554;margin-bottom:12px}
+.copy-btn{background:#edf2ff;color:#2457d6;font-size:12px;padding:8px 13px}
+#message{min-height:22px;text-align:center;color:#16834a;font-size:13px;margin-top:12px}
+.empty{text-align:center;color:#64748b;padding:30px;grid-column:1/-1}
+footer{text-align:center;padding:25px;color:#64748b;font-size:12px}
+@media(max-width:650px){
+.hero h1{font-size:26px}
+.panel{padding:17px}
+.results-grid{grid-template-columns:1fr}
+.container{margin-top:18px}
 }
 </style>
 </head>
 
 <body>
-<main class="converter-page">
 
-<a href="text-tools.html" class="back-link">← Back to Text Tools</a>
+<header>
+<div class="logo">Tool<span>Hub</span></div>
+<a href="text-tools.html">← Back to Text Tools</a>
+</header>
 
-<div class="page-heading">
-<h1>Text Case Converter</h1>
-<p>Convert your text into different letter cases instantly.</p>
-</div>
+<section class="hero">
+<h1>Advanced Text Case Converter</h1>
+<p>Transform your text with 100+ creative styles and case formats.</p>
+</section>
 
-<div class="converter-card">
+<main class="container">
 
-<textarea id="textInput" placeholder="Type or paste your text here..."></textarea>
+<section class="panel">
+<h2>Enter Your Text</h2>
+<textarea id="inputText" placeholder="Type or paste your text here..."></textarea>
 
 <div class="stats">
-<span id="wordCount">Words: 0</span>
-<span id="charCount">Characters: 0</span>
+<span id="words">Words: 0</span>
+<span id="characters">Characters: 0</span>
+<span id="sentences">Sentences: 0</span>
 </div>
 
-<h3>Choose a Text Case</h3>
+<div class="toolbar">
+<button class="primary" onclick="copyAll()">Copy All Results</button>
+<button class="light" onclick="downloadAll()">Download TXT</button>
+<button class="danger" onclick="clearAll()">Clear Text</button>
+</div>
+</section>
 
-<div class="button-grid">
-<button onclick="convertCase('upper')">UPPERCASE</button>
-<button onclick="convertCase('lower')">lowercase</button>
-<button onclick="convertCase('title')">Title Case</button>
-<button onclick="convertCase('sentence')">Sentence case</button>
-<button onclick="convertCase('alternating')">aLtErNaTiNg</button>
-<button onclick="convertCase('inverse')">iNVERSE cASE</button>
+<section class="panel">
+<h2>Quick Case Conversion</h2>
+<div class="case-grid" id="caseGrid"></div>
+</section>
+
+<section class="panel">
+<div class="results-header">
+<h2>100+ Fancy Text Styles</h2>
+<span id="styleCount" style="font-size:12px;color:#64748b"></span>
 </div>
 
-<div class="action-buttons">
-<button onclick="copyText()">Copy Text</button>
-<button class="secondary" onclick="clearText()">Clear</button>
-<button class="secondary" onclick="downloadText()">Download .txt</button>
+<div class="search-row">
+<input id="search" type="search" placeholder="Search styles...">
+<select id="category">
+<option value="all">All Styles</option>
+<option value="font">Fancy Fonts</option>
+<option value="decor">Decorative Styles</option>
+<option value="case">Text Cases</option>
+</select>
 </div>
 
+<div class="results-grid" id="results" style="margin-top:18px"></div>
 <p id="message" aria-live="polite"></p>
+</section>
 
-</div>
 </main>
 
+<footer>© 2026 ToolHub. All Rights Reserved.</footer>
+
 <script>
-const textInput = document.getElementById("textInput");
+const input = document.getElementById("inputText");
+const results = document.getElementById("results");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
 const message = document.getElementById("message");
 
+const cases = [
+["UPPERCASE",t=>t.toUpperCase()],
+["lowercase",t=>t.toLowerCase()],
+["Title Case",t=>t.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase())],
+["Sentence case",t=>t.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g,(m,s,c)=>s+c.toUpperCase())],
+["Alternating Case",t=>alternate(t)],
+["InVeRsE CaSe",t=>inverse(t)],
+["camelCase",t=>words(t).map((w,i)=>i===0?w.toLowerCase():capitalize(w)).join("")],
+["PascalCase",t=>words(t).map(capitalize).join("")],
+["snake_case",t=>words(t).map(w=>w.toLowerCase()).join("_")],
+["kebab-case",t=>words(t).map(w=>w.toLowerCase()).join("-")],
+["CONSTANT_CASE",t=>words(t).map(w=>w.toUpperCase()).join("_")],
+["dot.case",t=>words(t).map(w=>w.toLowerCase()).join(".")],
+["Train-Case",t=>words(t).map(capitalize).join("-")],
+["Path Case",t=>words(t).map(w=>w.toLowerCase()).join("/")],
+["flatcase",t=>words(t).map(w=>w.toLowerCase()).join("")],
+["UPPER_SNAKE_CASE",t=>words(t).map(w=>w.toUpperCase()).join("_")],
+["Sentence Title",t=>capitalize(t.toLowerCase())],
+["Reverse Text",t=>[...t].reverse().join("")],
+["Remove Spaces",t=>t.replace(/\s+/g,"")],
+["Single Spaces",t=>t.replace(/\s+/g," ").trim()]
+];
+
+function words(t){
+return t.match(/[\p{L}\p{N}]+/gu)||[];
+}
+function capitalize(w){
+return w.charAt(0).toUpperCase()+w.slice(1).toLowerCase();
+}
+function alternate(t){
+let i=0;
+return [...t].map(c=>{
+if(/\p{L}/u.test(c)){let x=i++%2;return x?c.toUpperCase():c.toLowerCase()}
+return c;
+}).join("");
+}
+function inverse(t){
+return [...t].map(c=>{
+if(c===c.toUpperCase()&&c!==c.toLowerCase())return c.toLowerCase();
+if(c===c.toLowerCase()&&c!==c.toUpperCase())return c.toUpperCase();
+return c;
+}).join("");
+}
+
+// Unicode mathematical alphabet styles
+function makeFont(offset, special={}){
+return t=>[...t].map(c=>{
+if(special[c])return special[c];
+let n=c.codePointAt(0);
+if(n>=65&&n<=90)return String.fromCodePoint(offset+n-65);
+if(n>=97&&n<=122)return String.fromCodePoint(offset+26+n-97);
+if(n>=48&&n<=57)return String.fromCodePoint(offset+52+n-48);
+return c;
+}).join("");
+}
+
+const fonts = [
+["Bold",makeFont(0x1D400,{"h":"𝐡"})],
+["Italic",makeFont(0x1D434,{"h":"ℎ"})],
+["Bold Italic",makeFont(0x1D468)],
+["Script",makeFont(0x1D49C,{"B":"ℬ","E":"ℰ","F":"ℱ","H":"ℋ","I":"ℐ","L":"ℒ","M":"ℳ","R":"ℛ","e":"ℯ","g":"ℊ","o":"ℴ"})],
+["Bold Script",makeFont(0x1D4D0)],
+["Fraktur",makeFont(0x1D504,{"C":"ℭ","H":"ℌ","I":"ℑ","R":"ℜ","Z":"ℨ"})],
+["Double Struck",makeFont(0x1D538,{"C":"ℂ","H":"ℍ","N":"ℕ","P":"ℙ","Q":"ℚ","R":"ℝ","Z":"ℤ"})],
+["Sans Serif",makeFont(0x1D5A0)],
+["Sans Bold",makeFont(0x1D5D4)],
+["Sans Italic",makeFont(0x1D608)],
+["Sans Bold Italic",makeFont(0x1D63C)],
+["Monospace",makeFont(0x1D670)]
+];
+
+const decorations = [
+["Plain",t=>t],
+["Stars",t=>"✦ "+t+" ✦"],
+["Sparkles",t=>"✨ "+t+" ✨"],
+["Hearts",t=>"♡ "+t+" ♡"],
+["Flowers",t=>"❀ "+t+" ❀"],
+["Brackets",t=>"『 "+t+" 』"],
+["Lines",t=>"━━ "+t+" ━━"],
+["Arrows",t=>"➤ "+t+" ◀"],
+["Dots",t=>"• "+t+" •"]
+];
+
+const styles = [];
+
+// 12 fonts x 9 decorations = 108 styles
+fonts.forEach(([fontName,font])=>{
+decorations.forEach(([decName,decorate])=>{
+styles.push({
+name:fontName+" + "+decName,
+category:decName==="Plain"?"font":"decor",
+convert:t=>decorate(font(t))
+});
+});
+});
+
+// Add quick case styles to searchable results
+cases.forEach(([name,convert])=>{
+styles.push({name,category:"case",convert});
+});
+
 function updateStats(){
-    const text = textInput.value;
-    const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-
-    document.getElementById("wordCount").textContent = "Words: " + words;
-    document.getElementById("charCount").textContent = "Characters: " + text.length;
+const t=input.value;
+document.getElementById("words").textContent="Words: "+words(t).length;
+document.getElementById("characters").textContent="Characters: "+t.length;
+document.getElementById("sentences").textContent="Sentences: "+(t.trim()?((t.match(/[.!?]+(?=\s|$)/g)||[]).length||1):0);
 }
 
-textInput.addEventListener("input", updateStats);
-
-function convertCase(type){
-    let text = textInput.value;
-
-    if(!text.trim()){
-        message.textContent = "Please enter some text first.";
-        return;
-    }
-
-    if(type === "upper"){
-        text = text.toUpperCase();
-    }
-    else if(type === "lower"){
-        text = text.toLowerCase();
-    }
-    else if(type === "title"){
-        text = text.toLowerCase().replace(/\b([a-z])/g, char => char.toUpperCase());
-    }
-    else if(type === "sentence"){
-        text = text.toLowerCase().replace(/(^\s*|[.!?]\s+)([a-z])/g,
-            (match, space, letter) => space + letter.toUpperCase());
-    }
-    else if(type === "alternating"){
-        let index = 0;
-        text = [...text].map(char => {
-            if(/[a-z]/i.test(char)){
-                const result = index % 2 === 0 ? char.toLowerCase() : char.toUpperCase();
-                index++;
-                return result;
-            }
-            return char;
-        }).join("");
-    }
-    else if(type === "inverse"){
-        text = [...text].map(char => {
-            if(char === char.toUpperCase() && char !== char.toLowerCase()) return char.toLowerCase();
-            if(char === char.toLowerCase() && char !== char.toUpperCase()) return char.toUpperCase();
-            return char;
-        }).join("");
-    }
-
-    textInput.value = text;
-    updateStats();
-    message.textContent = "Text converted successfully!";
-}
-
-async function copyText(){
-    if(!textInput.value){
-        message.textContent = "Nothing to copy!";
-        return;
-    }
-
-    try{
-        await navigator.clipboard.writeText(textInput.value);
-        message.textContent = "Text copied successfully!";
-    }catch(error){
-        textInput.select();
-        const copied = document.execCommand("copy");
-        message.textContent = copied ? "Text copied successfully!" : "Copy failed. Please copy manually.";
-    }
-}
-
-function clearText(){
-    textInput.value = "";
-    updateStats();
-    message.textContent = "Text cleared!";
-}
-
-function downloadText(){
-    if(!textInput.value){
-        message.textContent = "Nothing to download!";
-        return;
-    }
-
-    const blob = new Blob([textInput.value], {type:"text/plain"});
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "converted-text.txt";
-    link.click();
-    URL.revokeObjectURL(url);
-    message.textContent = "Download started!";
-}
-
+function renderCases(){
+const grid=document.getElementById("caseGrid");
+grid.innerHTML="";
+cases.forEach(([name,convert])=>{
+const b=document.createElement("button");
+b.className="case-btn";
+b.textContent=name;
+b.onclick=()=>{
+if(!input.value.trim()){showMessage("Please enter some text first.");return;}
+input.value=convert(input.value);
 updateStats();
+renderResults();
+showMessage(name+" applied!");
+};
+grid.appendChild(b);
+});
+}
+
+function renderResults(){
+const t=input.value;
+const q=search.value.toLowerCase();
+const cat=category.value;
+
+const filtered=styles.filter(s=>
+(cat==="all"||s.category===cat)&&
+s.name.toLowerCase().includes(q)
+);
+
+results.innerHTML="";
+document.getElementById("styleCount").textContent=filtered.length+" styles shown";
+
+if(!filtered.length){
+results.innerHTML='<div class="empty">No matching styles found.</div>';
+return;
+}
+
+filtered.forEach(style=>{
+const card=document.createElement("div");
+card.className="result-card";
+
+const name=document.createElement("div");
+name.className="result-name";
+name.textContent=style.name;
+
+const preview=document.createElement("div");
+preview.className="result-text";
+preview.textContent=t?style.convert(t):"Your preview will appear here";
+
+const copy=document.createElement("button");
+copy.className="copy-btn";
+copy.textContent="Copy";
+copy.onclick=()=>copyValue(style.convert(input.value));
+
+card.append(name,preview,copy);
+results.appendChild(card);
+});
+}
+
+async function copyValue(value){
+if(!value){showMessage("Enter text before copying.");return;}
+try{
+await navigator.clipboard.writeText(value);
+showMessage("Copied successfully!");
+}catch(e){
+const area=document.createElement("textarea");
+area.value=value;
+document.body.appendChild(area);
+area.select();
+const ok=document.execCommand("copy");
+area.remove();
+showMessage(ok?"Copied successfully!":"Copy failed. Please copy manually.");
+}
+}
+
+function copyAll(){
+if(!input.value.trim()){showMessage("Enter text first.");return;}
+const output=styles.map(s=>s.name+": "+s.convert(input.value)).join("\n\n");
+copyValue(output);
+}
+
+function downloadAll(){
+if(!input.value.trim()){showMessage("Enter text first.");return;}
+const output=styles.map(s=>s.name+": "+s.convert(input.value)).join("\n\n");
+const blob=new Blob([output],{type:"text/plain;charset=utf-8"});
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+a.href=url;
+a.download="toolhub-text-styles.txt";
+a.click();
+URL.revokeObjectURL(url);
+showMessage("TXT download started!");
+}
+
+function clearAll(){
+input.value="";
+search.value="";
+category.value="all";
+updateStats();
+renderResults();
+showMessage("Text cleared!");
+}
+
+function showMessage(text){
+message.textContent=text;
+}
+
+input.addEventListener("input",()=>{
+updateStats();
+renderResults();
+});
+search.addEventListener("input",renderResults);
+category.addEventListener("change",renderResults);
+
+renderCases();
+updateStats();
+renderResults();
 </script>
+
 </body>
 </html>
