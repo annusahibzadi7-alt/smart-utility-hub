@@ -493,7 +493,7 @@ const templates = {
 
 function generateTitles() {
     const topicInput = document.getElementById("topic");
-    const topic = topicInput.value.trim();
+    const topic = topicInput.value.trim().replace(/\b\w/g, char => char.toUpperCase());
 
     if (!topic) {
         alert("Please enter a topic or keyword first.");
