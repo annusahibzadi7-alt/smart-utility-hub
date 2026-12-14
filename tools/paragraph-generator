@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Generate paragraphs on different topics with ToolHub Paragraph Generator.">
+<title>Paragraph Generator | ToolHub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Poppins',sans-serif;background:#f5f8ff;color:#172554}
+a{text-decoration:none;color:inherit}
+
+.navbar{background:white;padding:17px 7%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 20px rgba(20,40,100,.06)}
+.logo{font-size:24px;font-weight:800;color:#2563eb}
+.logo span{color:#172554}
+.back-link{font-size:13px;font-weight:600;color:#475569}
+
+.hero{width:86%;margin:35px auto;padding:42px 20px;text-align:center;color:white;border-radius:24px;background:linear-gradient(120deg,#2563eb,#6366f1,#9333ea);box-shadow:0 15px 35px rgba(79,70,229,.18)}
+.hero-icon{width:62px;height:62px;margin:0 auto 15px;border-radius:18px;display:grid;place-items:center;font-size:27px;background:rgba(255,255,255,.18)}
+.hero h1{font-size:clamp(27px,4vw,38px);font-weight:800;margin-bottom:10px}
+.hero p{font-size:13px;color:#e0e7ff;line-height:1.8}
+
+.container{width:86%;max-width:1000px;margin:40px auto 75px}
+.section-heading{text-align:center;margin-bottom:28px}
+.section-heading h2{font-size:25px}
+.section-heading p{color:#64748b;font-size:12px;margin-top:6px}
+
+.panel{background:white;border:1px solid #e5eaf5;border-radius:19px;padding:25px;box-shadow:0 8px 25px rgba(30,64,175,.05)}
+.panel-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.panel-header h3{font-size:16px}
+.panel-header i{color:#6366f1;margin-right:7px}
+.small-label{font-size:11px;color:#64748b}
+
+label{display:block;font-size:12px;font-weight:600;margin-bottom:9px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #dbe3f0;border-radius:11px;outline:none;background:#fbfdff;color:#334155;font-family:inherit;font-size:13px}
+input:focus,select:focus,textarea:focus{border-color:#818cf8;box-shadow:0 0 0 3px rgba(99,102,241,.09)}
+textarea{min-height:210px;resize:vertical;line-height:1.9}
+textarea::placeholder,input::placeholder{color:#94a3b8}
+
+.field{margin-bottom:19px}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+.generate-btn{width:100%;margin-top:5px;padding:14px;border:0;border-radius:12px;background:linear-gradient(110deg,#2563eb,#6366f1);color:white;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.generate-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(79,70,229,.22)}
+.generate-btn:disabled{opacity:.6;cursor:wait}
+
+.result-panel{margin-top:22px}
+.output-box{min-height:190px;padding:17px;border:1px solid #dbe3f0;border-radius:13px;background:#fbfdff;color:#334155;font-size:13px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.placeholder{color:#94a3b8;text-align:center;padding:55px 10px}
+.placeholder i{display:block;font-size:32px;margin-bottom:12px;color:#a5b4fc}
+
+.output-footer,.input-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}
+.stats,.message{font-size:11px;color:#64748b}
+.actions{display:flex;gap:9px}
+.action-btn{padding:9px 14px;border:0;border-radius:9px;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer}
+.copy-btn{background:#eef2ff;color:#4338ca}
+.clear-btn{background:#fff1f2;color:#e11d48}
+.action-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.notice{margin-top:23px;padding:16px;background:#eef2ff;border:1px solid #dbeafe;border-radius:13px;color:#475569;font-size:11px;line-height:1.8}
+.notice i{color:#4f46e5;margin-right:6px}
+
+footer{background:#172554;color:#cbd5e1;text-align:center;padding:24px;font-size:12px}
+footer span{color:white;font-weight:700}
+
+@media(max-width:800px){.hero,.container{width:92%}}
+@media(max-width:550px){
+.navbar{padding:15px 5%}
+.hero{margin-top:22px;padding:35px 17px}
+.container{margin-top:30px}
+.panel{padding:17px}
+.settings{grid-template-columns:1fr;gap:0}
+.output-footer{align-items:flex-start;flex-direction:column}
+.actions{width:100%}
+.action-btn{flex:1}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<a href="../index.html" class="logo">Tool<span>Hub.</span></a>
+<a href="ai-tools.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to AI Tools</a>
+</nav>
+
+<section class="hero">
+<div class="hero-icon"><i class="fa-solid fa-pen-nib"></i></div>
+<h1>Paragraph Generator</h1>
+<p>Create clear and organized paragraphs on your chosen topic.</p>
+</section>
+
+<main class="container">
+
+<div class="section-heading">
+<h2>Create Your Paragraph</h2>
+<p>Enter a topic, choose your preferences and generate your content.</p>
+</div>
+
+<section class="panel">
+
+<div class="panel-header">
+<h3><i class="fa-solid fa-sliders"></i> Generation Settings</h3>
+<span class="small-label">Input</span>
+</div>
+
+<div class="field">
+<label for="topic">Enter Your Topic</label>
+<input id="topic" type="text" maxlength="150" placeholder="Example: Importance of Education">
+</div>
+
+<div class="settings">
+<div class="field">
+<label for="tone">Writing Tone</label>
+<select id="tone">
+<option value="professional">Professional</option>
+<option value="friendly">Friendly</option>
+<option value="academic">Academic</option>
+<option value="simple">Simple</option>
+</select>
+</div>
+
+<div class="field">
+<label for="length">Paragraph Length</label>
+<select id="length">
+<option value="short">Short (Around 50 words)</option>
+<option value="medium" selected>Medium (Around 100 words)</option>
+<option value="long">Long (Around 150 words)</option>
+</select>
+</div>
+</div>
+
+<button class="generate-btn" id="generateBtn">
+<i class="fa-solid fa-wand-magic-sparkles"></i> Generate Paragraph
+</button>
+
+<div class="input-footer">
+<span class="stats" id="status">Ready to generate</span>
+<span class="stats">Template-based generator</span>
+</div>
+
+</section>
+
+<section class="panel result-panel">
+<div class="panel-header">
+<h3><i class="fa-solid fa-file-circle-check"></i> Generated Paragraph</h3>
+<span class="small-label">Output</span>
+</div>
+
+<div class="output-box" id="output" aria-live="polite">
+<div class="placeholder">
+<i class="fa-solid fa-file-lines"></i>
+Your generated paragraph will appear here.
+</div>
+</div>
+
+<div class="output-footer">
+<span class="stats" id="outputStats">0 words · 0 characters</span>
+<div class="actions">
+<button class="action-btn copy-btn" id="copyBtn" disabled>
+<i class="fa-regular fa-copy"></i> Copy
+</button>
+<button class="action-btn clear-btn" id="clearBtn">
+<i class="fa-solid fa-trash"></i> Clear
+</button>
+</div>
+</div>
+</section>
+
+<div class="notice">
+<i class="fa-solid fa-circle-info"></i>
+This version uses built-in writing templates and topic-based sentence generation. It does not use an AI model. Always review generated content before publishing.
+</div>
+
+</main>
+
+<footer>© 2026 <span>ToolHub</span>. All Rights Reserved.</footer>
+
+<script>
+const topicInput = document.getElementById("topic");
+const toneSelect = document.getElementById("tone");
+const lengthSelect = document.getElementById("length");
+const generateBtn = document.getElementById("generateBtn");
+const output = document.getElementById("output");
+const outputStats = document.getElementById("outputStats");
+const status = document.getElementById("status");
+const copyBtn = document.getElementById("copyBtn");
+const clearBtn = document.getElementById("clearBtn");
+
+let currentParagraph = "";
+
+const templates = {
+professional: [
+"plays an important role in modern society.",
+"is an important subject that deserves attention.",
+"has become increasingly relevant in today's world.",
+"offers valuable opportunities for growth and development.",
+"can make a meaningful difference in everyday life."
+],
+friendly: [
+"is something that can make a real difference in our lives.",
+"is an interesting topic that many people can relate to.",
+"can bring positive changes to our daily experiences.",
+"gives us new ways to learn, grow and improve.",
+"is worth understanding because it affects many people."
+],
+academic: [
+"represents an important area of study and discussion.",
+"has significant implications for individual and social development.",
+"can be examined through several important perspectives.",
+"contributes to a broader understanding of contemporary society.",
+"requires careful consideration of its different dimensions."
+],
+simple: [
+"is important in our daily lives.",
+"can help people learn and improve.",
+"has many useful benefits.",
+"can make everyday tasks easier.",
+"is something everyone should understand."
+]
+};
+
+const details = {
+professional: [
+"It provides opportunities to develop knowledge, improve abilities and make informed decisions.",
+"Understanding its importance can help individuals identify useful opportunities and overcome common challenges.",
+"With proper planning and consistent effort, people can achieve meaningful progress in this area.",
+"It is also important to recognize the role of awareness, practical experience and continuous improvement."
+],
+friendly: [
+"It can help us discover new ideas and understand things from a different point of view.",
+"Small steps and regular effort can make the experience more useful and rewarding.",
+"Learning more about it can help people make better choices in their everyday lives.",
+"Everyone can benefit from exploring this topic and sharing what they learn with others."
+],
+academic: [
+"Its influence can be understood by examining its practical applications and broader social effects.",
+"Careful analysis provides a clearer understanding of the opportunities and challenges associated with it.",
+"Research, critical thinking and informed discussion are useful for evaluating its overall importance.",
+"Further consideration of this subject can support knowledge development and informed decision-making."
+],
+simple: [
+"It helps people understand things better and make good decisions.",
+"Learning about it can be useful for children, students and adults.",
+"People can improve their knowledge by practicing and asking questions.",
+"Even small improvements can create positive results over time."
+]
+};
+
+const endings = {
+professional: [
+"Therefore, giving attention to this topic can support long-term progress and better outcomes.",
+"Overall, a thoughtful approach can help people make the most of its benefits.",
+"In conclusion, awareness and consistent effort are important for achieving positive results."
+],
+friendly: [
+"In the end, understanding it can help us make better choices and move forward with confidence.",
+"That is why it is worth learning more and finding ways to apply it in real life.",
+"Every little effort counts, and positive changes can begin with a simple step."
+],
+academic: [
+"Thus, a balanced understanding of this subject is essential for meaningful progress.",
+"Overall, its importance highlights the value of continued learning and informed action.",
+"In conclusion, further attention to this area can contribute to positive development."
+],
+simple: [
+"That is why it is good to learn more about it.",
+"Overall, it can help make life better in different ways.",
+"With knowledge and effort, people can make positive changes."
+]
+};
+
+function chooseDifferent(list, seed) {
+return list[seed % list.length];
+}
+
+function generateParagraph() {
+const topic = topicInput.value.trim();
+
+if (!topic) {
+status.textContent = "Please enter a topic first.";
+topicInput.focus();
+return;
+}
+
+const tone = toneSelect.value;
+const length = lengthSelect.value;
+
+// Use a changing seed so repeated clicks can vary the wording.
+const seed = Math.floor(Math.random() * 100000);
+
+const opening = topic + " " + chooseDifferent(templates[tone], seed);
+const middle1 = chooseDifferent(details[tone], seed + 1);
+const middle2 = chooseDifferent(details[tone], seed + 3);
+const ending = chooseDifferent(endings[tone], seed + 2);
+
+let sentences = [opening, middle1];
+
+if (length === "medium") {
+sentences.push(middle2, ending);
+} else if (length === "long") {
+sentences.push(
+middle2,
+chooseDifferent(details[tone], seed + 4),
+chooseDifferent(details[tone], seed + 5),
+ending
+);
+} else {
+sentences.push(ending);
+}
+
+currentParagraph = sentences.join(" ");
+
+output.textContent = currentParagraph;
+
+const words = currentParagraph.match(/[\p{L}\p{N}']+/gu) || [];
+
+outputStats.textContent =
+words.length + " words · " + currentParagraph.length + " characters";
+
+status.textContent = "Paragraph generated successfully!";
+copyBtn.disabled = false;
+}
+
+generateBtn.addEventListener("click", generateParagraph);
+
+topicInput.addEventListener("keydown", event => {
+if (event.key === "Enter") generateParagraph();
+});
+
+copyBtn.addEventListener("click", async () => {
+if (!currentParagraph) return;
+
+try {
+if (navigator.clipboard && window.isSecureContext) {
+await navigator.clipboard.writeText(currentParagraph);
+} else {
+const temporary = document.createElement("textarea");
+temporary.value = currentParagraph;
+temporary.style.position = "fixed";
+temporary.style.opacity = "0";
+document.body.appendChild(temporary);
+temporary.select();
+const copied = document.execCommand("copy");
+temporary.remove();
+if (!copied) throw new Error("Copy failed");
+}
+
+copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+setTimeout(() => {
+copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+}, 1800);
+
+} catch (error) {
+status.textContent = "Copy failed. Please select and copy manually.";
+}
+});
+
+clearBtn.addEventListener("click", () => {
+topicInput.value = "";
+currentParagraph = "";
+
+output.innerHTML = `
+<div class="placeholder">
+<i class="fa-solid fa-file-lines"></i>
+Your generated paragraph will appear here.
+</div>`;
+
+outputStats.textContent = "0 words · 0 characters";
+status.textContent = "Ready to generate";
+copyBtn.disabled = true;
+copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+});
+</script>
+
+</body>
+</html>
