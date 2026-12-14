@@ -4,8 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Check common grammar, spelling, punctuation and writing mistakes with ToolHub Grammar Checker.">
-<meta name="theme-color" content="#5145cd">
+<meta name="description" content="Check common English grammar, spelling, punctuation and writing mistakes with ToolHub Grammar Checker.">
 <title>Grammar Checker | ToolHub</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,795 +12,357 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: 'Poppins', sans-serif;
-    background: #f4f6ff;
-    color: #252943;
-    padding: 25px 15px;
-}
-
-.container {
-    max-width: 950px;
-    margin: 25px auto;
-}
-
-.header {
-    text-align: center;
-    margin-bottom: 28px;
-}
-
-.header h1 {
-    color: #5145cd;
-    font-size: 32px;
-    margin-bottom: 8px;
-}
-
-.header p {
-    color: #73788d;
-    font-size: 14px;
-}
-
-.card {
-    background: white;
-    padding: 28px;
-    border-radius: 18px;
-    box-shadow: 0 8px 30px rgba(40,45,100,.07);
-}
-
-label {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    margin-bottom: 9px;
-}
-
-textarea {
-    width: 100%;
-    min-height: 230px;
-    padding: 16px;
-    border: 1px solid #dfe2ef;
-    border-radius: 12px;
-    outline: none;
-    resize: vertical;
-    font-family: inherit;
-    font-size: 14px;
-    line-height: 1.8;
-    color: #252943;
-}
-
-textarea:focus {
-    border-color: #6558dc;
-    box-shadow: 0 0 0 3px rgba(101,88,220,.10);
-}
-
-.stats {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 12px;
-    color: #85899b;
-    margin-top: 9px;
-}
-
-button {
-    border: none;
-    border-radius: 10px;
-    padding: 12px 18px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: .2s;
-}
-
-button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
-}
-
-.check-btn {
-    width: 100%;
-    margin-top: 20px;
-    background: #594bd6;
-    color: white;
-}
-
-.check-btn:hover:not(:disabled) {
-    background: #4335b5;
-}
-
-.results {
-    margin-top: 25px;
-}
-
-.results h2 {
-    color: #5145cd;
-    font-size: 19px;
-    margin-bottom: 14px;
-}
-
-.summary {
-    display: grid;
-    grid-template-columns: repeat(3,1fr);
-    gap: 12px;
-    margin-bottom: 20px;
-}
-
-.summary-box {
-    padding: 15px;
-    background: #f6f5ff;
-    border-radius: 12px;
-    text-align: center;
-}
-
-.summary-box strong {
-    display: block;
-    color: #5145cd;
-    font-size: 22px;
-}
-
-.summary-box span {
-    font-size: 11px;
-    color: #777c90;
-}
-
-.issue {
-    border: 1px solid #e7e8f1;
-    border-radius: 12px;
-    padding: 15px;
-    margin-bottom: 12px;
-}
-
-.issue-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 9px;
-}
-
-.issue-type {
-    font-size: 11px;
-    font-weight: 700;
-    color: #5145cd;
-    background: #efedff;
-    padding: 5px 9px;
-    border-radius: 20px;
-}
-
-.issue p {
-    font-size: 13px;
-    line-height: 1.7;
-    overflow-wrap: anywhere;
-}
-
-.wrong {
-    color: #d34c4c;
-    text-decoration: line-through;
-}
-
-.suggestion {
-    color: #16834e;
-    font-weight: 600;
-}
-
-.reason {
-    color: #85899a;
-    font-size: 12px !important;
-    margin-top: 5px;
-}
-
-.apply-btn {
-    margin-top: 10px;
-    padding: 8px 12px;
-    background: #e9e7ff;
-    color: #5145cd;
-}
-
-.corrected-heading {
-    margin-top: 25px;
-    color: #5145cd;
-    font-size: 17px;
-}
-
-.corrected-text {
-    margin-top: 12px;
-    padding: 18px;
-    border: 1px solid #e1e3f0;
-    border-radius: 12px;
-    background: #fafaff;
-    min-height: 130px;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-.actions {
-    display: flex;
-    gap: 10px;
-    margin-top: 15px;
-}
-
-.copy-btn {
-    background: #e9e7ff;
-    color: #5145cd;
-}
-
-.clear-btn {
-    background: #ffecec;
-    color: #d34c4c;
-}
-
-.status {
-    min-height: 20px;
-    font-size: 13px;
-    margin-top: 12px;
-}
-
-.hidden {
-    display: none;
-}
-
-.footer {
-    text-align: center;
-    color: #888da0;
-    font-size: 12px;
-    margin-top: 20px;
-}
-
-@media(max-width:600px) {
-    .container {
-        margin: 5px auto;
-    }
-
-    .card {
-        padding: 18px;
-    }
-
-    .header h1 {
-        font-size: 26px;
-    }
-
-    .summary {
-        gap: 7px;
-    }
-
-    .summary-box {
-        padding: 11px 5px;
-    }
-
-    .actions button {
-        flex: 1;
-    }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',sans-serif;background:#f4f7ff;color:#202b46}
+header{background:#fff;padding:18px 7%;box-shadow:0 2px 12px #17255410}
+.logo{font-size:23px;font-weight:700;color:#315be8}
+.logo span{color:#222d48}
+.container{max-width:950px;margin:45px auto;padding:0 18px}
+.hero{text-align:center;margin-bottom:30px}
+.hero h1{font-size:32px;color:#24365e;margin-bottom:8px}
+.hero p{color:#69758e;font-size:14px}
+.panel{background:#fff;border-radius:17px;padding:25px;box-shadow:0 8px 30px #253b6810;margin-bottom:22px}
+label{display:block;font-weight:600;margin-bottom:12px}
+textarea{width:100%;height:220px;padding:16px;border:1px solid #dce3f2;border-radius:11px;resize:vertical;font:14px 'Poppins',sans-serif;outline:none}
+textarea:focus{border-color:#4169ed;box-shadow:0 0 0 3px #4169ed15}
+.stats{display:flex;gap:20px;flex-wrap:wrap;color:#71809b;font-size:12px;margin-top:10px}
+.buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+button{border:0;padding:12px 21px;border-radius:9px;font:600 13px 'Poppins';cursor:pointer}
+.primary{background:#3864ed;color:#fff}
+.secondary{background:#edf1ff;color:#3158d6}
+button:hover{opacity:.88}
+.results{display:none}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.stat{background:#f4f6ff;padding:16px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#315be8}
+.stat span{font-size:11px;color:#6e7890}
+.issue{border:1px solid #e5eaf3;border-radius:11px;padding:15px;margin-bottom:12px}
+.issue h3{font-size:13px;color:#315be8;margin-bottom:7px}
+.issue p{font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.issue small{color:#7a8498}
+.corrected{background:#f6f8ff;border:1px solid #e0e7ff;border-radius:12px;padding:18px;line-height:1.9;font-size:14px;overflow-wrap:anywhere}
+.status{font-size:12px;color:#31835c;margin-top:12px}
+.empty{color:#31835c;padding:12px 0;font-size:14px}
+footer{text-align:center;padding:25px;color:#8a94a9;font-size:12px}
+@media(max-width:600px){
+ .container{margin:28px auto}
+ .hero h1{font-size:25px}
+ .panel{padding:17px}
+ .summary{gap:7px}
+ .stat{padding:12px 5px}
+ .stat strong{font-size:21px}
+ button{flex:1}
 }
 </style>
 </head>
 
 <body>
 
-<main class="container">
-
-<header class="header">
-    <h1>✍ Grammar Checker</h1>
-    <p>Check common spelling, grammar and punctuation mistakes.</p>
+<header>
+<div class="logo">Tool<span>Hub</span></div>
 </header>
 
-<section class="card">
+<main class="container">
 
-    <label for="inputText">Enter Your Text</label>
+<div class="hero">
+<h1>Grammar Checker</h1>
+<p>Check spelling, grammar and common English writing mistakes.</p>
+</div>
 
-    <textarea
-        id="inputText"
-        placeholder="Type or paste your text here..."
-        maxlength="15000"
-    ></textarea>
+<section class="panel">
+<label for="inputText">Enter Your Text</label>
+<textarea id="inputText" placeholder="Paste or type your English text here..."></textarea>
 
-    <div class="stats">
-        <span id="inputStats">0 words · 0 characters</span>
-        <span>Maximum 15,000 characters</span>
-    </div>
+<div class="stats">
+<span id="wordCount">Words: 0</span>
+<span id="charCount">Characters: 0</span>
+</div>
 
-    <button class="check-btn" id="checkBtn">
-        Check Grammar ✨
-    </button>
-
-    <section class="results hidden" id="results">
-
-        <h2>Checking Results</h2>
-
-        <div class="summary">
-            <div class="summary-box">
-                <strong id="issueCount">0</strong>
-                <span>Issues Found</span>
-            </div>
-
-            <div class="summary-box">
-                <strong id="spellingCount">0</strong>
-                <span>Spelling</span>
-            </div>
-
-            <div class="summary-box">
-                <strong id="grammarCount">0</strong>
-                <span>Grammar & Other</span>
-            </div>
-        </div>
-
-        <div id="issuesList"></div>
-
-        <h3 class="corrected-heading">Corrected Text</h3>
-
-        <div class="corrected-text" id="correctedText"></div>
-
-        <div class="actions">
-            <button class="copy-btn" id="copyBtn">Copy Corrected Text</button>
-            <button class="clear-btn" id="clearBtn">Clear</button>
-        </div>
-
-        <p class="status" id="status" role="status"></p>
-
-    </section>
-
-    <p class="status" id="mainStatus" role="status"></p>
-
+<div class="buttons">
+<button class="primary" id="checkBtn">Check Grammar</button>
+<button class="secondary" id="clearBtn">Clear</button>
+</div>
 </section>
 
-<p class="footer">
-    ToolHub Grammar Checker · Free Online Tool
-</p>
+<section class="panel results" id="results">
+
+<h2 style="font-size:19px;margin-bottom:18px">Checking Results</h2>
+
+<div class="summary">
+<div class="stat"><strong id="totalIssues">0</strong><span>Issues Found</span></div>
+<div class="stat"><strong id="spellingCount">0</strong><span>Spelling</span></div>
+<div class="stat"><strong id="grammarCount">0</strong><span>Grammar & Other</span></div>
+</div>
+
+<div id="issueList"></div>
+
+<h3 style="font-size:16px;margin:25px 0 12px">Corrected Text</h3>
+<div class="corrected" id="correctedText"></div>
+
+<div class="buttons">
+<button class="primary" id="copyBtn">Copy Corrected Text</button>
+<button class="secondary" id="clearResultBtn">Clear</button>
+</div>
+
+<p class="status" id="status"></p>
+</section>
 
 </main>
 
+<footer>ToolHub Grammar Checker · Free Online Tool</footer>
+
 <script>
-"use strict";
-
-const inputText = document.getElementById("inputText");
-const inputStats = document.getElementById("inputStats");
-const checkBtn = document.getElementById("checkBtn");
+const input = document.getElementById("inputText");
 const results = document.getElementById("results");
-const issueCount = document.getElementById("issueCount");
-const spellingCount = document.getElementById("spellingCount");
-const grammarCount = document.getElementById("grammarCount");
-const issuesList = document.getElementById("issuesList");
-const correctedText = document.getElementById("correctedText");
-const copyBtn = document.getElementById("copyBtn");
-const clearBtn = document.getElementById("clearBtn");
-const status = document.getElementById("status");
-const mainStatus = document.getElementById("mainStatus");
 
-let originalText = "";
-let currentIssues = [];
-let correctedValue = "";
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g, c => ({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
+}
 
-const spellingRules = {
-    "teh": "the",
-    "recieve": "receive",
-    "beleive": "believe",
-    "freind": "friend",
-    "definately": "definitely",
-    "seperate": "separate",
-    "occured": "occurred",
-    "untill": "until",
-    "wich": "which",
-    "thier": "their",
-    "goverment": "government",
-    "enviroment": "environment",
-    "acheive": "achieve",
-    "begining": "beginning",
-    "tommorow": "tomorrow",
-    "adress": "address",
-    "becuase": "because",
-    "langauge": "language",
-    "writting": "writing",
-    "studing": "studying"
+function updateStats(){
+ const text = input.value;
+ const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+ document.getElementById("wordCount").textContent = "Words: " + words;
+ document.getElementById("charCount").textContent = "Characters: " + text.length;
+}
+
+input.addEventListener("input",updateStats);
+
+const spelling = {
+ "teh":"the",
+ "recieve":"receive",
+ "seperate":"separate",
+ "definately":"definitely",
+ "occured":"occurred",
+ "untill":"until",
+ "wich":"which",
+ "thier":"their",
+ "beleive":"believe",
+ "becuase":"because",
+ "freind":"friend",
+ "adress":"address",
+ "acheive":"achieve",
+ "begining":"beginning",
+ "enviroment":"environment",
+ "goverment":"government",
+ "langauge":"language",
+ "knowlege":"knowledge",
+ "neccessary":"necessary",
+ "occassion":"occasion",
+ "tommorow":"tomorrow",
+ "writting":"writing",
+ "studing":"studying",
+ "grammer":"grammar",
+ "succesful":"successful",
+ "happend":"happened",
+ "agian":"again",
+ "alot":"a lot",
+ "wich":"which",
+ "thier":"their",
+ "freindly":"friendly"
 };
 
-function countWords(text) {
-    const matches = text.trim().match(/\S+/g);
-    return matches ? matches.length : 0;
+const rules = [
+ {pattern:/\b(i)\b/gi,type:"Capitalization",replacement:"I",message:"Always write I as a capital letter."},
+
+ {pattern:/\b(i)\s+am\b/gi,type:"Capitalization",replacement:"I am",message:"Capitalize the pronoun I."},
+
+ {pattern:/\b(he|she|it)\s+don't\b/gi,type:"Grammar",replacement:"$1 doesn't",message:"Use doesn't with he, she or it."},
+
+ {pattern:/\b(i|we|they|you)\s+doesn't\b/gi,type:"Grammar",replacement:"$1 don't",message:"Use don't with I, we, they and you."},
+
+ {pattern:/\b(he|she|it)\s+have\b/gi,type:"Grammar",replacement:"$1 has",message:"Use has with he, she or it."},
+
+ {pattern:/\b(i|we|they|you)\s+has\b/gi,type:"Grammar",replacement:"$1 have",message:"Use have with I, we, they and you."},
+
+ {pattern:/\b(he|she|it)\s+are\b/gi,type:"Grammar",replacement:"$1 is",message:"Use is with he, she or it."},
+
+ {pattern:/\b(i|we|they)\s+is\b/gi,type:"Grammar",replacement:"$1 are",message:"Use are with I, we and they."},
+
+ {pattern:/\b(he|she|it)\s+were\b/gi,type:"Grammar",replacement:"$1 was",message:"Use was with he, she or it."},
+
+ {pattern:/\b(i|he|she|it)\s+were\b/gi,type:"Grammar",replacement:"$1 was",message:"Use was with this subject in standard past-tense sentences."},
+
+ {pattern:/\b(we|they|you)\s+was\b/gi,type:"Grammar",replacement:"$1 were",message:"Use were with we, they and you."},
+
+ {pattern:/\b(he|she|it)\s+go\b/gi,type:"Grammar",replacement:"$1 goes",message:"Use goes with he, she or it in the simple present."},
+
+ {pattern:/\b(he|she|it)\s+do\b/gi,type:"Grammar",replacement:"$1 does",message:"Use does with he, she or it."},
+
+ {pattern:/\b(he|she|it)\s+like\b/gi,type:"Grammar",replacement:"$1 likes",message:"Add s to the verb with he, she or it."},
+
+ {pattern:/\b(he|she|it)\s+play\b/gi,type:"Grammar",replacement:"$1 plays",message:"Use plays with he, she or it."},
+
+ {pattern:/\b(he|she|it)\s+work\b/gi,type:"Grammar",replacement:"$1 works",message:"Use works with he, she or it."},
+
+ {pattern:/\b(he|she|it)\s+want\b/gi,type:"Grammar",replacement:"$1 wants",message:"Use wants with he, she or it."},
+
+ {pattern:/\b(he|she|it)\s+eat\b/gi,type:"Grammar",replacement:"$1 eats",message:"Use eats with he, she or it."},
+
+ {pattern:/\b(he|she|it)\s+study\b/gi,type:"Grammar",replacement:"$1 studies",message:"Use studies with he, she or it."},
+
+ {pattern:/\b(he|she|it)\s+watch\b/gi,type:"Grammar",replacement:"$1 watches",message:"Use watches with he, she or it."},
+
+ {pattern:/\b(he|she|it)\s+try\b/gi,type:"Grammar",replacement:"$1 tries",message:"Use tries with he, she or it."},
+
+ {pattern:/\b(he|she|it)\s+need\b/gi,type:"Grammar",replacement:"$1 needs",message:"Use needs with he, she or it."},
+
+ {pattern:/\b(a)\s+([aeiou][a-z]*)\b/gi,type:"Grammar",replacement:"an $2",message:"Use an before a vowel sound. This basic rule may not handle every exception."},
+
+ {pattern:/\b(an)\s+([bcdfghjklmnpqrstvwxyz][a-z]*)\b/gi,type:"Grammar",replacement:"a $2",message:"Use a before most consonant sounds."},
+
+ {pattern:/\b(is|are|am)\s+\1\b/gi,type:"Grammar",replacement:"$1",message:"Avoid repeating the same verb."},
+
+ {pattern:/\b(the|a|an|to|in|on|of|and)\s+\1\b/gi,type:"Grammar",replacement:"$1",message:"Remove the repeated word."},
+
+ {pattern:/\s{2,}/g,type:"Spacing",replacement:" ",message:"Remove extra spaces."},
+
+ {pattern:/([,.!?])\1+/g,type:"Punctuation",replacement:"$1",message:"Avoid repeating punctuation marks."},
+
+ {pattern:/\s+([,.!?])/g,type:"Punctuation",replacement:"$1",message:"Do not put a space before punctuation."},
+
+ {pattern:/([a-z])([.!?])\s*([a-z])/g,type:"Capitalization",replacement:null,message:"Start a new sentence with a capital letter.",special:"sentence"}
+];
+
+function preserveCase(original, replacement){
+ if(original === original.toUpperCase()) return replacement.toUpperCase();
+ if(original[0] === original[0].toUpperCase()){
+  return replacement.charAt(0).toUpperCase()+replacement.slice(1);
+ }
+ return replacement;
 }
 
-function updateStats() {
-    inputStats.textContent =
-        countWords(inputText.value) + " words · " +
-        inputText.value.length + " characters";
+function checkText(){
+ const original = input.value.trim();
+
+ if(!original){
+  alert("Please enter some text first.");
+  return;
+ }
+
+ let issues = [];
+ let corrected = original;
+
+ function addIssue(type,wrong,right,message,index){
+  issues.push({type,wrong,right,message,index});
+ }
+
+ // Spelling checks
+ for(const [wrong,right] of Object.entries(spelling)){
+  const regex = new RegExp("\\b"+wrong+"\\b","gi");
+  let match;
+  while((match=regex.exec(original))!==null){
+   addIssue("Spelling",match[0],preserveCase(match[0],right),"Possible spelling mistake.",match.index);
+  }
+ }
+
+ // Grammar and punctuation checks
+ rules.forEach(rule=>{
+  if(rule.special === "sentence"){
+   const regex = /([.!?]\s+)([a-z])/g;
+   let match;
+   while((match=regex.exec(original))!==null){
+    addIssue("Capitalization",match[2],match[2].toUpperCase(),"Capitalize the first letter of a new sentence.",match.index+match[1].length);
+   }
+   return;
+  }
+
+  let regex = new RegExp(rule.pattern.source,rule.pattern.flags);
+  let match;
+
+  while((match=regex.exec(original))!==null){
+   let right = rule.replacement === null ? match[0] : match[0].replace(regex,rule.replacement);
+
+   if(right !== match[0]){
+    addIssue(rule.type,match[0],right,rule.message,match.index);
+   }
+
+   if(!regex.global) break;
+   if(match[0].length===0) regex.lastIndex++;
+  }
+ });
+
+ // Avoid duplicate issues at the same location
+ const unique = [];
+ const seen = new Set();
+
+ issues.forEach(issue=>{
+  const key = issue.index+"|"+issue.wrong+"|"+issue.right;
+  if(!seen.has(key)){
+   seen.add(key);
+   unique.push(issue);
+  }
+ });
+
+ issues = unique;
+
+ // Apply corrections from end to beginning
+ const sorted = [...issues].sort((a,b)=>b.index-a.index);
+
+ sorted.forEach(issue=>{
+  const before = corrected.slice(0,issue.index);
+  const after = corrected.slice(issue.index+issue.wrong.length);
+  corrected = before+issue.right+after;
+ });
+
+ // Capitalize the first character
+ if(corrected.length){
+  corrected = corrected.charAt(0).toUpperCase()+corrected.slice(1);
+ }
+
+ const spellingCount = issues.filter(x=>x.type==="Spelling").length;
+ const grammarCount = issues.length-spellingCount;
+
+ document.getElementById("totalIssues").textContent=issues.length;
+ document.getElementById("spellingCount").textContent=spellingCount;
+ document.getElementById("grammarCount").textContent=grammarCount;
+
+ const issueList=document.getElementById("issueList");
+
+ if(issues.length===0){
+  issueList.innerHTML='<p class="empty">No common issues found. Your text looks good!</p>';
+ }else{
+  issueList.innerHTML=issues.map(issue=>`
+   <div class="issue">
+    <h3>${escapeHTML(issue.type)}</h3>
+    <p>${escapeHTML(issue.wrong)} → <strong>${escapeHTML(issue.right)}</strong></p>
+    <small>${escapeHTML(issue.message)}</small>
+   </div>
+  `).join("");
+ }
+
+ document.getElementById("correctedText").textContent=corrected;
+ document.getElementById("status").textContent="Grammar check completed.";
+ results.style.display="block";
+ results.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-inputText.addEventListener("input", updateStats);
-
-function addIssue(type, wrong, suggestion, reason, start, end) {
-    currentIssues.push({
-        type,
-        wrong,
-        suggestion,
-        reason,
-        start,
-        end
-    });
-}
-
-function checkGrammar(text) {
-    currentIssues = [];
-
-    const rules = [
-        {
-            regex: /\b(i)\b/g,
-            replacement: "I",
-            reason: "The pronoun I should always be capitalized.",
-            type: "Capitalization"
-        },
-        {
-            regex: /\b(he|she|it|they|we|you|i|this|that)\s+am\b/gi,
-            replacement: null,
-            reason: "The helping verb may not agree with the subject.",
-            type: "Grammar"
-        },
-        {
-            regex: /\b(he|she|it)\s+are\b/gi,
-            replacement: null,
-            reason: "Use is with he, she or it in the present tense.",
-            type: "Grammar"
-        },
-        {
-            regex: /\b(they|we|you)\s+is\b/gi,
-            replacement: null,
-            reason: "Use are with they, we or you in the present tense.",
-            type: "Grammar"
-        },
-        {
-            regex: /\b(a)\s+([aeiou][a-z]+)/gi,
-            replacement: null,
-            reason: "Use an before a word beginning with a vowel sound.",
-            type: "Grammar"
-        },
-        {
-            regex: /\b(an)\s+([^aeiou\s][a-z]+)/gi,
-            replacement: null,
-            reason: "Use a before a word beginning with a consonant sound.",
-            type: "Grammar"
-        },
-        {
-            regex: /\b(he|she|it)\s+(don't)\b/gi,
-            replacement: null,
-            reason: "Use doesn't with he, she or it.",
-            type: "Grammar"
-        },
-        {
-            regex: /\b(he|she|it)\s+(have)\b/gi,
-            replacement: null,
-            reason: "Use has with he, she or it.",
-            type: "Grammar"
-        },
-        {
-            regex: /\b(he|she|it)\s+(go)\b/gi,
-            replacement: null,
-            reason: "In the present simple tense, use goes with he, she or it.",
-            type: "Grammar"
-        }
-    ];
-
-    for (const [wrong, suggestion] of Object.entries(spellingRules)) {
-        const regex = new RegExp("\\b" + wrong + "\\b", "gi");
-        let match;
-
-        while ((match = regex.exec(text)) !== null) {
-            addIssue(
-                "Spelling",
-                match[0],
-                preserveCase(match[0], suggestion),
-                "Possible spelling mistake.",
-                match.index,
-                match.index + match[0].length
-            );
-        }
-    }
-
-    for (const rule of rules) {
-        let match;
-
-        while ((match = rule.regex.exec(text)) !== null) {
-            const wrong = match[0];
-            let suggestion = rule.replacement;
-
-            if (rule.type === "Capitalization") {
-                suggestion = "I";
-            } else if (rule.type === "Grammar") {
-                suggestion = getGrammarSuggestion(wrong);
-            }
-
-            if (suggestion && suggestion.toLowerCase() !== wrong.toLowerCase()) {
-                addIssue(
-                    rule.type,
-                    wrong,
-                    suggestion,
-                    rule.reason,
-                    match.index,
-                    match.index + wrong.length
-                );
-            }
-        }
-    }
-
-    const repeatedRegex = /\b([a-z]+)\s+\1\b/gi;
-    let repeatedMatch;
-
-    while ((repeatedMatch = repeatedRegex.exec(text)) !== null) {
-        const firstEnd = repeatedMatch.index + repeatedMatch[1].length;
-
-        addIssue(
-            "Repeated Word",
-            repeatedMatch[0],
-            repeatedMatch[1],
-            "This word appears twice in a row.",
-            repeatedMatch.index,
-            repeatedMatch.index + repeatedMatch[0].length
-        );
-    }
-
-    const punctuationRegex = /([,.!?;:])\1+/g;
-    let punctuationMatch;
-
-    while ((punctuationMatch = punctuationRegex.exec(text)) !== null) {
-        addIssue(
-            "Punctuation",
-            punctuationMatch[0],
-            punctuationMatch[0][0],
-            "Repeated punctuation can usually be reduced to one mark.",
-            punctuationMatch.index,
-            punctuationMatch.index + punctuationMatch[0].length
-        );
-    }
-
-    const spaceRegex = /[ \t]{2,}/g;
-    let spaceMatch;
-
-    while ((spaceMatch = spaceRegex.exec(text)) !== null) {
-        addIssue(
-            "Spacing",
-            spaceMatch[0],
-            " ",
-            "Remove unnecessary repeated spaces.",
-            spaceMatch.index,
-            spaceMatch.index + spaceMatch[0].length
-        );
-    }
-
-    const startMatch = text.match(/[A-Za-z]/);
-
-    if (startMatch && startMatch.index !== undefined) {
-        const start = startMatch.index;
-        const character = text[start];
-
-        if (character !== character.toUpperCase()) {
-            addIssue(
-                "Capitalization",
-                character,
-                character.toUpperCase(),
-                "Start a sentence with a capital letter.",
-                start,
-                start + 1
-            );
-        }
-    }
-
-    const sentenceRegex = /([.!?]\s+)([a-z])/g;
-    let sentenceMatch;
-
-    while ((sentenceMatch = sentenceRegex.exec(text)) !== null) {
-        const start = sentenceMatch.index + sentenceMatch[1].length;
-
-        addIssue(
-            "Capitalization",
-            sentenceMatch[2],
-            sentenceMatch[2].toUpperCase(),
-            "Capitalize the first letter of a new sentence.",
-            start,
-            start + 1
-        );
-    }
-
-    return currentIssues.sort((a, b) => a.start - b.start);
-}
-
-function preserveCase(original, replacement) {
-    if (original === original.toUpperCase()) {
-        return replacement.toUpperCase();
-    }
-
-    if (original[0] === original[0].toUpperCase()) {
-        return replacement[0].toUpperCase() + replacement.slice(1);
-    }
-
-    return replacement;
-}
-
-function getGrammarSuggestion(wrong) {
-    const lower = wrong.toLowerCase();
-
-    const replacements = [
-        [/\bthey am\b/i, "they are"],
-        [/\bwe am\b/i, "we are"],
-        [/\byou am\b/i, "you are"],
-        [/\bthis am\b/i, "this is"],
-        [/\bthat am\b/i, "that is"],
-        [/\bi am\b/i, "I am"],
-        [/\b(he|she|it) are\b/i, "$1 is"],
-        [/\b(they|we|you) is\b/i, "$1 are"],
-        [/\ba ([aeiou][a-z]+)/i, "an $1"],
-        [/\ban ([^aeiou\s][a-z]+)/i, "a $1"],
-        [/\b(he|she|it) don't\b/i, "$1 doesn't"],
-        [/\b(he|she|it) have\b/i, "$1 has"],
-        [/\b(he|she|it) go\b/i, "$1 goes"]
-    ];
-
-    for (const [regex, replacement] of replacements) {
-        if (regex.test(wrong)) {
-            return wrong.replace(regex, replacement);
-        }
-    }
-
-    return null;
-}
-
-function applyCorrections(text, issues) {
-    let result = text;
-
-    const sorted = [...issues].sort((a, b) => b.start - a.start);
-
-    for (const issue of sorted) {
-        result =
-            result.slice(0, issue.start) +
-            issue.suggestion +
-            result.slice(issue.end);
-    }
-
-    return result;
-}
-
-function escapeHTML(value) {
-    return value.replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-    })[character]);
-}
-
-function displayIssues() {
-    issuesList.innerHTML = "";
-
-    if (currentIssues.length === 0) {
-        issuesList.innerHTML =
-            '<p style="color:#16834e;font-size:14px;">No issues found by the available checks. Your text looks good!</p>';
-        return;
-    }
-
-    currentIssues.forEach((issue, index) => {
-        const item = document.createElement("div");
-        item.className = "issue";
-
-        const top = document.createElement("div");
-        top.className = "issue-top";
-
-        const type = document.createElement("span");
-        type.className = "issue-type";
-        type.textContent = issue.type;
-
-        top.appendChild(type);
-
-        const description = document.createElement("p");
-        description.innerHTML =
-            '<span class="wrong">' + escapeHTML(issue.wrong) +
-            '</span> → <span class="suggestion">' +
-            escapeHTML(issue.suggestion) + '</span>';
-
-        const reason = document.createElement("p");
-        reason.className = "reason";
-        reason.textContent = issue.reason;
-
-        item.appendChild(top);
-        item.appendChild(description);
-        item.appendChild(reason);
-
-        issuesList.appendChild(item);
-    });
-}
-
-function runCheck() {
-    const text = inputText.value;
-
-    mainStatus.textContent = "";
-    status.textContent = "";
-
-    if (!text.trim()) {
-        mainStatus.style.color = "#d34c4c";
-        mainStatus.textContent = "Please enter some text first.";
-        results.classList.add("hidden");
-        return;
-    }
-
-    originalText = text;
-
-    checkGrammar(text);
-
-    const spellingIssues = currentIssues.filter(
-        issue => issue.type === "Spelling"
-    ).length;
-
-    const otherIssues = currentIssues.length - spellingIssues;
-
-    issueCount.textContent = currentIssues.length;
-    spellingCount.textContent = spellingIssues;
-    grammarCount.textContent = otherIssues;
-
-    correctedValue = applyCorrections(text, currentIssues);
-
-    correctedText.textContent = correctedValue;
-
-    displayIssues();
-
-    results.classList.remove("hidden");
-
-    mainStatus.style.color = "#16834e";
-    mainStatus.textContent = "Grammar check completed.";
-}
-
-async function copyCorrected() {
-    try {
-        if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(correctedValue);
-        } else {
-            const temp = document.createElement("textarea");
-            temp.value = correctedValue;
-            temp.style.position = "fixed";
-            temp.style.opacity = "0";
-            document.body.appendChild(temp);
-            temp.select();
-
-            const copied = document.execCommand("copy");
-            temp.remove();
-
-            if (!copied) {
-                throw new Error("Copy failed");
-            }
-        }
-
-        status.style.color = "#16834e";
-        status.textContent = "Corrected text copied successfully.";
-
-    } catch (error) {
-        status.style.color = "#d34c4c";
-        status.textContent = "Copy failed. Please select and copy the text manually.";
-    }
-}
-
-function clearAll() {
-    inputText.value = "";
-    originalText = "";
-    currentIssues = [];
-    correctedValue = "";
-
-    inputStats.textContent = "0 words · 0 characters";
-    results.classList.add("hidden");
-
-    issuesList.innerHTML = "";
-    correctedText.textContent = "";
-
-    mainStatus.textContent = "";
-    status.textContent = "";
-}
-
-checkBtn.addEventListener("click", runCheck);
-copyBtn.addEventListener("click", copyCorrected);
-clearBtn.addEventListener("click", clearAll);
+document.getElementById("checkBtn").addEventListener("click",checkText);
+
+document.getElementById("clearBtn").addEventListener("click",()=>{
+ input.value="";
+ updateStats();
+ results.style.display="none";
+});
+
+document.getElementById("clearResultBtn").addEventListener("click",()=>{
+ input.value="";
+ updateStats();
+ results.style.display="none";
+ document.getElementById("status").textContent="";
+});
+
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+ const text=document.getElementById("correctedText").textContent;
+ try{
+  await navigator.clipboard.writeText(text);
+  document.getElementById("status").textContent="Corrected text copied successfully!";
+ }catch(error){
+  document.getElementById("status").textContent="Copy failed. Please select and copy the text manually.";
+ }
+});
 
 updateStats();
 </script>
