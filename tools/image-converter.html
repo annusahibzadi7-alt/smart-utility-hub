@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Convert images between JPG, PNG and WebP formats online for free with ToolHub.">
+<title>Image Format Converter | ToolHub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f4f7fc;
+    color: #172554;
+}
+
+.header {
+    background: white;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.logo {
+    color: #2563eb;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #172554;
+}
+
+.back {
+    text-decoration: none;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+.hero h1 {
+    font-size: 31px;
+}
+
+.hero p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 15px auto 50px;
+    padding: 0 18px;
+}
+
+.converter {
+    background: white;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(15,23,42,.07);
+}
+
+.upload-area {
+    border: 2px dashed #93b4f5;
+    border-radius: 15px;
+    background: #f8faff;
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.upload-icon {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+.upload-area h3 {
+    font-size: 18px;
+}
+
+.upload-area p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 7px 0 17px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.choose-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 11px 23px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.workspace {
+    display: none;
+    margin-top: 25px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 25px;
+}
+
+.image-panel {
+    background: #f5f7fb;
+    border-radius: 14px;
+    padding: 18px;
+    text-align: center;
+    min-width: 0;
+}
+
+.image-panel h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+#previewImage {
+    max-width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 9px;
+}
+
+.file-info {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 13px;
+    overflow-wrap: anywhere;
+}
+
+.settings {
+    border: 1px solid #e2e8f0;
+    padding: 22px;
+    border-radius: 14px;
+}
+
+.settings h3 {
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.field {
+    margin-bottom: 20px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dbe3f0;
+    border-radius: 9px;
+    font-family: inherit;
+    color: #172554;
+    background: white;
+    outline: none;
+}
+
+.quality-value {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #64748b;
+    margin-bottom: 8px;
+}
+
+input[type="range"] {
+    width: 100%;
+    accent-color: #2563eb;
+}
+
+.note {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-radius: 9px;
+    padding: 12px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.btn {
+    padding: 12px 19px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.convert-btn {
+    background: #2563eb;
+    color: white;
+    flex: 1;
+}
+
+.download-btn {
+    background: #16a34a;
+    color: white;
+    flex: 1;
+    display: none;
+}
+
+.reset-btn {
+    background: #eaf1ff;
+    color: #2563eb;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.result {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 13px;
+    text-align: center;
+}
+
+.result h3 {
+    color: #15803d;
+    font-size: 17px;
+}
+
+.result p {
+    color: #475569;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+#message {
+    color: #dc2626;
+    text-align: center;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media(max-width:700px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        padding: 15px 5%;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .converter {
+        padding: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../index.html" class="logo">Tool<span>Hub</span></a>
+    <a href="image-tools.html" class="back">← Image Tools</a>
+</header>
+
+<section class="hero">
+    <h1>🔄 Image Format Converter</h1>
+    <p>Convert your images into different formats in seconds.</p>
+</section>
+
+<main class="container">
+<div class="converter">
+
+    <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">📁</div>
+        <h3>Upload Your Image</h3>
+        <p>JPG, PNG or WebP · Maximum 20 MB</p>
+        <label for="imageInput" class="choose-btn">Choose Image</label>
+        <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+    </div>
+
+    <div class="workspace" id="workspace">
+
+        <div class="content-grid">
+
+            <div class="image-panel">
+                <h3>Original Image</h3>
+                <img id="previewImage" alt="Original uploaded image">
+                <div class="file-info" id="originalInfo"></div>
+            </div>
+
+            <div class="settings">
+                <h3>Conversion Settings</h3>
+
+                <div class="field">
+                    <label for="format">Choose Output Format</label>
+                    <select id="format">
+                        <option value="image/jpeg">JPG</option>
+                        <option value="image/png">PNG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
+                </div>
+
+                <div class="field" id="qualityField">
+                    <label>Image Quality</label>
+                    <div class="quality-value">
+                        <span>Lower Size</span>
+                        <strong id="qualityText">90%</strong>
+                        <span>Higher Quality</span>
+                    </div>
+                    <input type="range" id="quality" min="10" max="100" value="90">
+                </div>
+
+                <div class="note" id="formatNote">
+                    JPG is suitable for photographs and smaller file sizes.
+                </div>
+
+                <div class="buttons">
+                    <button class="btn convert-btn" id="convertBtn">Convert Image</button>
+                    <button class="btn download-btn" id="downloadBtn">⬇ Download</button>
+                    <button class="btn reset-btn" id="resetBtn">Reset</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="result" id="result">
+            <h3>✓ Conversion Successful!</h3>
+            <p id="resultInfo"></p>
+        </div>
+
+    </div>
+
+    <p id="message"></p>
+
+</div>
+</main>
+
+<footer>© 2026 ToolHub. Free Online Image Tools.</footer>
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const uploadArea = document.getElementById("uploadArea");
+const workspace = document.getElementById("workspace");
+const previewImage = document.getElementById("previewImage");
+const format = document.getElementById("format");
+const quality = document.getElementById("quality");
+const qualityText = document.getElementById("qualityText");
+const qualityField = document.getElementById("qualityField");
+const formatNote = document.getElementById("formatNote");
+const convertBtn = document.getElementById("convertBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const result = document.getElementById("result");
+const message = document.getElementById("message");
+
+let originalURL = null;
+let outputURL = null;
+let outputBlob = null;
+let originalImage = new Image();
+
+function formatSize(bytes) {
+    if (bytes < 1024) return bytes + " bytes";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+imageInput.addEventListener("change", function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        message.textContent = "Please select a JPG, PNG or WebP image.";
+        return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+        message.textContent = "Image must be smaller than 20 MB.";
+        return;
+    }
+
+    clearOutput();
+
+    if (originalURL) URL.revokeObjectURL(originalURL);
+
+    originalURL = URL.createObjectURL(file);
+
+    originalImage = new Image();
+
+    originalImage.onload = function() {
+        previewImage.src = originalURL;
+
+        document.getElementById("originalInfo").textContent =
+            file.name + " · " +
+            originalImage.naturalWidth + " × " +
+            originalImage.naturalHeight + " px · " +
+            formatSize(file.size);
+
+        uploadArea.style.display = "none";
+        workspace.style.display = "block";
+        message.textContent = "";
+    };
+
+    originalImage.onerror = function() {
+        message.textContent = "Could not load this image. Try another file.";
+    };
+
+    originalImage.src = originalURL;
+});
+
+function clearOutput() {
+    if (outputURL) URL.revokeObjectURL(outputURL);
+    outputURL = null;
+    outputBlob = null;
+    downloadBtn.style.display = "none";
+    result.style.display = "none";
+}
+
+function updateSettings() {
+    const selected = format.value;
+
+    qualityField.style.display =
+        selected === "image/png" ? "none" : "block";
+
+    if (selected === "image/jpeg") {
+        formatNote.textContent =
+            "JPG is suitable for photographs and smaller file sizes. Transparent areas will become white.";
+    } else if (selected === "image/png") {
+        formatNote.textContent =
+            "PNG preserves transparency and is useful for graphics and logos. Quality slider is not needed.";
+    } else {
+        formatNote.textContent =
+            "WebP provides modern image compression with good visual quality.";
+    }
+
+    clearOutput();
+}
+
+format.addEventListener("change", updateSettings);
+
+quality.addEventListener("input", function() {
+    qualityText.textContent = this.value + "%";
+    clearOutput();
+});
+
+convertBtn.addEventListener("click", function() {
+    if (!originalImage.complete || !originalImage.naturalWidth) {
+        message.textContent = "Please upload an image first.";
+        return;
+    }
+
+    clearOutput();
+    message.textContent = "";
+    convertBtn.disabled = true;
+    convertBtn.textContent = "Converting...";
+
+    const canvas = document.createElement("canvas");
+    canvas.width = originalImage.naturalWidth;
+    canvas.height = originalImage.naturalHeight;
+
+    const ctx = canvas.getContext("2d");
+    const selectedFormat = format.value;
+
+    if (selectedFormat === "image/jpeg") {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
+    ctx.drawImage(originalImage, 0, 0);
+
+    const qualityValue = Number(quality.value) / 100;
+
+    canvas.toBlob(function(blob) {
+        convertBtn.disabled = false;
+        convertBtn.textContent = "Convert Image";
+
+        if (!blob) {
+            message.textContent = "Conversion failed. Please try again.";
+            return;
+        }
+
+        if (blob.type !== selectedFormat) {
+            message.textContent = "This image format is not supported by your browser.";
+            return;
+        }
+
+        outputBlob = blob;
+        outputURL = URL.createObjectURL(blob);
+
+        const extension = selectedFormat === "image/jpeg"
+            ? "jpg"
+            : selectedFormat === "image/png"
+            ? "png"
+            : "webp";
+
+        document.getElementById("resultInfo").textContent =
+            "Original: " +
+            formatSize(imageInput.files[0].size) +
+            " · Converted: " + formatSize(blob.size) +
+            " · Format: " + extension.toUpperCase();
+
+        downloadBtn.style.display = "inline-block";
+        downloadBtn.textContent = "⬇ Download " + extension.toUpperCase();
+        result.style.display = "block";
+
+    }, selectedFormat, qualityValue);
+});
+
+downloadBtn.addEventListener("click", function() {
+    if (!outputBlob || !outputURL) return;
+
+    const extension = format.value === "image/jpeg"
+        ? "jpg"
+        : format.value === "image/png"
+        ? "png"
+        : "webp";
+
+    const link = document.createElement("a");
+    link.href = outputURL;
+    link.download = "toolhub-converted-image." + extension;
+    link.click();
+});
+
+document.getElementById("resetBtn").addEventListener("click", function() {
+    clearOutput();
+
+    if (originalURL) URL.revokeObjectURL(originalURL);
+
+    originalURL = null;
+    originalImage = new Image();
+    previewImage.removeAttribute("src");
+    imageInput.value = "";
+
+    workspace.style.display = "none";
+    uploadArea.style.display = "block";
+    message.textContent = "";
+});
+
+updateSettings();
+</script>
+
+</body>
+</html>
