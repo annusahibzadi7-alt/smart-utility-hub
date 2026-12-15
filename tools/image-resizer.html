@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Resize JPG, PNG and WebP images online for free with ToolHub Image Resizer.">
+<title>Image Resizer | ToolHub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+
+<style>
+*{box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#f5f8ff;color:#172554}
+.wrap{max-width:950px;margin:auto;padding:35px 20px 70px}
+.back{display:inline-block;color:#3269df;text-decoration:none;font-weight:600;font-size:14px;margin-bottom:25px}
+.panel{background:#fff;border:1px solid #e4eaf5;border-radius:20px;padding:28px;box-shadow:0 8px 25px #1e40af08}
+.heading{display:flex;align-items:center;gap:15px;margin-bottom:10px}
+.icon{width:58px;height:58px;background:#e8efff;border-radius:15px;display:grid;place-items:center;font-size:29px}
+h1{font-size:30px;margin:0}
+.desc{color:#64748b;font-size:14px;line-height:1.8;margin-bottom:25px}
+.upload{border:2px dashed #b9cdf5;background:#f8faff;border-radius:15px;padding:35px 15px;text-align:center;cursor:pointer}
+.upload:hover{border-color:#3974ed;background:#f1f5ff}
+.upload .big{font-size:38px}
+.upload h3{font-size:16px;margin:10px 0 5px}
+.upload p{font-size:12px;color:#64748b}
+input[type=file]{display:none}
+.file-name{font-size:13px;color:#3269df;margin-top:12px;overflow-wrap:anywhere}
+.settings{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:25px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.field input,.field select{width:100%;padding:12px;border:1px solid #dce5f5;border-radius:10px;font:inherit;font-size:13px;background:white;outline:none}
+.field input:focus,.field select:focus{border-color:#3974ed}
+.check{display:flex;align-items:center;gap:9px;font-size:13px;margin-top:18px}
+.check input{width:17px;height:17px;accent-color:#3269df}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+button{border:0;background:#3269df;color:white;padding:12px 20px;border-radius:10px;font:600 13px Poppins;cursor:pointer}
+button:hover{background:#1746b4}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#e8efff;color:#2457d6}
+.preview{margin-top:25px;padding:18px;background:#f8faff;border:1px solid #e4eaf5;border-radius:14px;display:none}
+.preview h3{font-size:15px;margin:0 0 12px}
+.preview img{display:block;max-width:100%;max-height:350px;margin:auto;object-fit:contain}
+.info{font-size:12px;color:#64748b;text-align:center;margin-top:12px;overflow-wrap:anywhere}
+.status{font-size:13px;color:#3269df;margin-top:15px;line-height:1.7}
+@media(max-width:600px){
+.wrap{padding:22px 14px}.panel{padding:19px}
+h1{font-size:24px}.settings{grid-template-columns:1fr}
+.actions button{flex:1}
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+<a href="image-tools.html" class="back">← Back to Image Tools</a>
+
+<section class="panel">
+<div class="heading">
+<div class="icon">📐</div>
+<h1>Image Resizer</h1>
+</div>
+
+<p class="desc">Resize your JPG, PNG and WebP images to your preferred dimensions. Preview and download your resized image easily.</p>
+
+<label class="upload" for="imageInput">
+<div class="big">📷</div>
+<h3>Upload Your Image</h3>
+<p>Click to browse JPG, PNG or WebP files</p>
+<div class="file-name" id="fileName">No image selected</div>
+</label>
+<input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+
+<div class="settings">
+<div class="field">
+<label for="width">Width (px)</label>
+<input type="number" id="width" min="1" max="12000" placeholder="Enter width">
+</div>
+
+<div class="field">
+<label for="height">Height (px)</label>
+<input type="number" id="height" min="1" max="12000" placeholder="Enter height">
+</div>
+
+<div class="field">
+<label for="format">Output Format</label>
+<select id="format">
+<option value="image/png">PNG</option>
+<option value="image/jpeg">JPG</option>
+<option value="image/webp">WebP</option>
+</select>
+</div>
+
+<div class="field">
+<label for="quality">Image Quality (JPG/WebP)</label>
+<select id="quality">
+<option value="1">100% - Best</option>
+<option value="0.9" selected>90% - High</option>
+<option value="0.8">80% - Good</option>
+<option value="0.7">70% - Medium</option>
+<option value="0.5">50% - Smaller</option>
+</select>
+</div>
+</div>
+
+<label class="check">
+<input type="checkbox" id="lockRatio" checked>
+Maintain aspect ratio
+</label>
+
+<div class="actions">
+<button type="button" id="resizeBtn" disabled>Resize Image</button>
+<button type="button" class="secondary" id="downloadBtn" disabled>Download Image</button>
+<button type="button" class="secondary" id="resetBtn">Reset</button>
+</div>
+
+<div class="status" id="status" aria-live="polite"></div>
+
+<div class="preview" id="preview">
+<h3>Resized Image Preview</h3>
+<img id="previewImage" alt="Resized image preview">
+<div class="info" id="imageInfo"></div>
+</div>
+</section>
+</main>
+
+<script>
+const imageInput=document.getElementById("imageInput");
+const widthInput=document.getElementById("width");
+const heightInput=document.getElementById("height");
+const formatInput=document.getElementById("format");
+const qualityInput=document.getElementById("quality");
+const lockRatio=document.getElementById("lockRatio");
+const resizeBtn=document.getElementById("resizeBtn");
+const downloadBtn=document.getElementById("downloadBtn");
+const statusBox=document.getElementById("status");
+
+let originalImage=null;
+let originalWidth=0;
+let originalHeight=0;
+let outputBlob=null;
+let outputUrl=null;
+
+function clearOutput(){
+outputBlob=null;
+downloadBtn.disabled=true;
+document.getElementById("preview").style.display="none";
+if(outputUrl){
+URL.revokeObjectURL(outputUrl);
+outputUrl=null;
+}
+}
+
+imageInput.addEventListener("change",()=>{
+const file=imageInput.files[0];
+if(!file)return;
+
+if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+alert("Please select a JPG, PNG or WebP image.");
+imageInput.value="";
+return;
+}
+
+if(file.size>20*1024*1024){
+alert("Image is too large. Maximum file size is 20 MB.");
+imageInput.value="";
+return;
+}
+
+clearOutput();
+statusBox.textContent="Loading image...";
+const reader=new FileReader();
+
+reader.onload=()=>{
+const img=new Image();
+img.onload=()=>{
+originalImage=img;
+originalWidth=img.naturalWidth;
+originalHeight=img.naturalHeight;
+
+widthInput.value=originalWidth;
+heightInput.value=originalHeight;
+
+document.getElementById("fileName").textContent=file.name;
+resizeBtn.disabled=false;
+statusBox.textContent="Original size: "+originalWidth+" × "+originalHeight+" pixels.";
+};
+img.onerror=()=>{
+originalImage=null;
+resizeBtn.disabled=true;
+statusBox.textContent="Unable to load this image.";
+};
+img.src=reader.result;
+};
+
+reader.onerror=()=>{
+statusBox.textContent="Unable to read the selected file.";
+};
+reader.readAsDataURL(file);
+});
+
+widthInput.addEventListener("input",()=>{
+if(!lockRatio.checked||!originalImage)return;
+const w=Number(widthInput.value);
+if(w>0)heightInput.value=Math.max(1,Math.round(w*originalHeight/originalWidth));
+});
+
+heightInput.addEventListener("input",()=>{
+if(!lockRatio.checked||!originalImage)return;
+const h=Number(heightInput.value);
+if(h>0)widthInput.value=Math.max(1,Math.round(h*originalWidth/originalHeight));
+});
+
+resizeBtn.addEventListener("click",()=>{
+if(!originalImage){
+alert("Please upload an image first.");
+return;
+}
+
+const w=Number(widthInput.value);
+const h=Number(heightInput.value);
+
+if(!Number.isInteger(w)||!Number.isInteger(h)||w<1||h<1||w>12000||h>12000){
+alert("Enter valid width and height between 1 and 12000 pixels.");
+return;
+}
+
+if(w*h>40000000){
+alert("Requested image is too large to process. Choose smaller dimensions.");
+return;
+}
+
+clearOutput();
+statusBox.textContent="Resizing image...";
+
+const canvas=document.createElement("canvas");
+canvas.width=w;
+canvas.height=h;
+const ctx=canvas.getContext("2d");
+
+if(!ctx){
+statusBox.textContent="Your browser does not support image processing.";
+return;
+}
+
+const format=formatInput.value;
+
+if(format==="image/jpeg"){
+ctx.fillStyle="#ffffff";
+ctx.fillRect(0,0,w,h);
+}
+
+ctx.imageSmoothingEnabled=true;
+ctx.imageSmoothingQuality="high";
+ctx.drawImage(originalImage,0,0,w,h);
+
+canvas.toBlob(blob=>{
+if(!blob){
+statusBox.textContent="Could not create the resized image.";
+return;
+}
+
+outputBlob=blob;
+outputUrl=URL.createObjectURL(blob);
+
+const preview=document.getElementById("preview");
+document.getElementById("previewImage").src=outputUrl;
+document.getElementById("imageInfo").textContent=
+"New dimensions: "+w+" × "+h+" px | File size: "+(blob.size/1024).toFixed(1)+" KB";
+
+preview.style.display="block";
+downloadBtn.disabled=false;
+statusBox.textContent="Image resized successfully!";
+},format,Number(qualityInput.value));
+});
+
+downloadBtn.addEventListener("click",()=>{
+if(!outputBlob)return;
+
+const extension={
+"image/jpeg":"jpg",
+"image/png":"png",
+"image/webp":"webp"
+}[formatInput.value];
+
+const link=document.createElement("a");
+const url=URL.createObjectURL(outputBlob);
+link.href=url;
+link.download="toolhub-resized-image."+extension;
+document.body.appendChild(link);
+link.click();
+link.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+
+document.getElementById("resetBtn").addEventListener("click",()=>{
+imageInput.value="";
+widthInput.value="";
+heightInput.value="";
+formatInput.value="image/png";
+qualityInput.value="0.9";
+lockRatio.checked=true;
+originalImage=null;
+originalWidth=0;
+originalHeight=0;
+resizeBtn.disabled=true;
+clearOutput();
+document.getElementById("fileName").textContent="No image selected";
+statusBox.textContent="";
+});
+</script>
+</body>
+</html>
