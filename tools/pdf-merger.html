@@ -1,0 +1,814 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PDF Merger | ToolHub</title>
+<meta name="description" content="Merge multiple PDF files into one PDF online for free with ToolHub. Arrange, remove and combine PDF documents easily.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f3f6fc;
+    color: #172554;
+}
+
+.header {
+    background: white;
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.logo {
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 700;
+    color: #2563eb;
+}
+
+.logo span {
+    color: #172554;
+}
+
+.back {
+    text-decoration: none;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hero {
+    text-align: center;
+    padding: 43px 15px 28px;
+}
+
+.hero-icon {
+    font-size: 42px;
+    margin-bottom: 8px;
+}
+
+.hero h1 {
+    font-size: 31px;
+}
+
+.hero p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.container {
+    max-width: 950px;
+    margin: 10px auto 50px;
+    padding: 0 18px;
+}
+
+.main-card {
+    background: white;
+    padding: 27px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(15,23,42,.07);
+}
+
+.upload-area {
+    border: 2px dashed #93b4f5;
+    background: #f8faff;
+    border-radius: 14px;
+    text-align: center;
+    padding: 35px 15px;
+    transition: .2s;
+}
+
+.upload-area.dragover {
+    background: #eaf1ff;
+    border-color: #2563eb;
+}
+
+.upload-icon {
+    font-size: 42px;
+    margin-bottom: 9px;
+}
+
+.upload-area h3 {
+    font-size: 17px;
+}
+
+.upload-area p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 7px 0 17px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.choose-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 11px 23px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 25px 0 13px;
+    flex-wrap: wrap;
+}
+
+.info h3 {
+    font-size: 16px;
+}
+
+.counter {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.file-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #f8faff;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 13px;
+    min-width: 0;
+}
+
+.pdf-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    background: #fee2e2;
+    color: #dc2626;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.file-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.file-name {
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.file-size {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.file-actions {
+    display: flex;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.icon-btn {
+    width: 31px;
+    height: 31px;
+    border: 1px solid #dbe3f0;
+    background: white;
+    color: #334155;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.icon-btn:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.remove-btn {
+    color: #dc2626;
+}
+
+.add-more {
+    display: block;
+    width: 100%;
+    margin-top: 13px;
+    padding: 12px;
+    border: 1px dashed #93b4f5;
+    background: white;
+    border-radius: 9px;
+    color: #2563eb;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 23px;
+}
+
+.summary-box {
+    background: #f3f6fc;
+    padding: 14px 8px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.summary-box strong {
+    display: block;
+    font-size: 18px;
+    color: #2563eb;
+}
+
+.summary-box span {
+    color: #64748b;
+    font-size: 10px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 23px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 13px 18px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.merge-btn {
+    background: #2563eb;
+    color: white;
+    flex: 1;
+}
+
+.clear-btn {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.status {
+    display: none;
+    margin-top: 17px;
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.status.success {
+    display: block;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+.status.error {
+    display: block;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.status.processing {
+    display: block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+}
+
+.download-btn {
+    display: none;
+    width: 100%;
+    margin-top: 12px;
+    background: #16a34a;
+    color: white;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.feature {
+    background: #f8faff;
+    padding: 15px 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.feature div {
+    font-size: 23px;
+    margin-bottom: 5px;
+}
+
+.feature strong {
+    font-size: 11px;
+    display: block;
+}
+
+.feature p {
+    font-size: 10px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .header {
+        padding: 15px 5%;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .main-card {
+        padding: 15px;
+    }
+
+    .file-item {
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .file-actions {
+        gap: 3px;
+    }
+
+    .icon-btn {
+        width: 27px;
+        height: 29px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-box strong {
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../index.html" class="logo">Tool<span>Hub</span></a>
+    <a href="pdf-tools.html" class="back">← PDF Tools</a>
+</header>
+
+<section class="hero">
+    <div class="hero-icon">📑</div>
+    <h1>PDF Merger</h1>
+    <p>Combine multiple PDF documents into one organized file.</p>
+</section>
+
+<main class="container">
+<div class="main-card">
+
+    <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">📂</div>
+        <h3>Drop Your PDF Files Here</h3>
+        <p>Select multiple PDF files to combine them.</p>
+        <label for="fileInput" class="choose-btn">＋ Choose PDF Files</label>
+        <input type="file" id="fileInput" accept=".pdf,application/pdf" multiple>
+    </div>
+
+    <div id="fileSection" style="display:none;">
+
+        <div class="info">
+            <h3>Your PDF Files</h3>
+            <span class="counter" id="counter">0 files</span>
+        </div>
+
+        <div class="file-list" id="fileList"></div>
+
+        <label for="fileInput" class="add-more">
+            ＋ Add More PDF Files
+        </label>
+
+        <div class="summary">
+            <div class="summary-box">
+                <strong id="totalFiles">0</strong>
+                <span>PDF Files</span>
+            </div>
+
+            <div class="summary-box">
+                <strong id="totalPages">0</strong>
+                <span>Total Pages</span>
+            </div>
+
+            <div class="summary-box">
+                <strong id="totalSize">0 KB</strong>
+                <span>Total Size</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn merge-btn" id="mergeBtn">
+                📑 Merge PDFs
+            </button>
+            <button class="btn clear-btn" id="clearBtn">
+                Clear All
+            </button>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <button class="btn download-btn" id="downloadBtn">
+            ⬇ Download Merged PDF
+        </button>
+
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <div>🔒</div>
+            <strong>Private Processing</strong>
+            <p>Files stay in your browser.</p>
+        </div>
+
+        <div class="feature">
+            <div>↕️</div>
+            <strong>Rearrange Files</strong>
+            <p>Choose the PDF order.</p>
+        </div>
+
+        <div class="feature">
+            <div>⚡</div>
+            <strong>Easy Merging</strong>
+            <p>Combine PDFs in seconds.</p>
+        </div>
+    </div>
+
+</div>
+</main>
+
+<footer>© 2026 ToolHub. Free Online PDF Tools.</footer>
+
+<script>
+const fileInput = document.getElementById("fileInput");
+const fileList = document.getElementById("fileList");
+const fileSection = document.getElementById("fileSection");
+const uploadArea = document.getElementById("uploadArea");
+const mergeBtn = document.getElementById("mergeBtn");
+const clearBtn = document.getElementById("clearBtn");
+const downloadBtn = document.getElementById("downloadBtn");
+const statusBox = document.getElementById("status");
+
+let files = [];
+let mergedBlob = null;
+let mergedURL = null;
+let busy = false;
+
+function formatSize(bytes) {
+    if (bytes < 1024) return bytes + " bytes";
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+}
+
+function showStatus(message, type) {
+    statusBox.textContent = message;
+    statusBox.className = "status " + type;
+}
+
+function clearResult() {
+    mergedBlob = null;
+
+    if (mergedURL) {
+        URL.revokeObjectURL(mergedURL);
+        mergedURL = null;
+    }
+
+    downloadBtn.style.display = "none";
+}
+
+function updateSummary() {
+    const totalSize = files.reduce((sum, file) => sum + file.size, 0);
+    const totalPages = files.reduce((sum, file) => sum + file.pages, 0);
+
+    document.getElementById("totalFiles").textContent = files.length;
+    document.getElementById("totalPages").textContent = totalPages;
+    document.getElementById("totalSize").textContent = formatSize(totalSize);
+    document.getElementById("counter").textContent =
+        files.length + (files.length === 1 ? " file selected" : " files selected");
+
+    fileSection.style.display = files.length ? "block" : "none";
+    uploadArea.style.display = files.length ? "none" : "block";
+}
+
+function renderFiles() {
+    fileList.innerHTML = "";
+
+    files.forEach((file, index) => {
+        const item = document.createElement("div");
+        item.className = "file-item";
+
+        const icon = document.createElement("div");
+        icon.className = "pdf-icon";
+        icon.textContent = "PDF";
+
+        const details = document.createElement("div");
+        details.className = "file-details";
+
+        const name = document.createElement("div");
+        name.className = "file-name";
+        name.textContent = file.name;
+
+        const size = document.createElement("div");
+        size.className = "file-size";
+        size.textContent = file.pages + " pages · " + formatSize(file.size);
+
+        details.append(name, size);
+
+        const actions = document.createElement("div");
+        actions.className = "file-actions";
+
+        const up = document.createElement("button");
+        up.className = "icon-btn";
+        up.textContent = "↑";
+        up.title = "Move up";
+        up.disabled = index === 0 || busy;
+        up.addEventListener("click", () => moveFile(index, -1));
+
+        const down = document.createElement("button");
+        down.className = "icon-btn";
+        down.textContent = "↓";
+        down.title = "Move down";
+        down.disabled = index === files.length - 1 || busy;
+        down.addEventListener("click", () => moveFile(index, 1));
+
+        const remove = document.createElement("button");
+        remove.className = "icon-btn remove-btn";
+        remove.textContent = "✕";
+        remove.title = "Remove file";
+        remove.disabled = busy;
+        remove.addEventListener("click", () => removeFile(index));
+
+        actions.append(up, down, remove);
+        item.append(icon, details, actions);
+        fileList.appendChild(item);
+    });
+
+    updateSummary();
+}
+
+function moveFile(index, direction) {
+    const newIndex = index + direction;
+
+    if (newIndex < 0 || newIndex >= files.length || busy) return;
+
+    [files[index], files[newIndex]] =
+        [files[newIndex], files[index]];
+
+    clearResult();
+    renderFiles();
+}
+
+function removeFile(index) {
+    if (busy) return;
+
+    files.splice(index, 1);
+    clearResult();
+    renderFiles();
+
+    statusBox.className = "status";
+}
+
+function clearAll() {
+    if (busy) return;
+
+    files = [];
+    fileInput.value = "";
+    clearResult();
+    renderFiles();
+    statusBox.className = "status";
+}
+
+async function addFiles(selectedFiles) {
+    if (busy) return;
+
+    const selected = Array.from(selectedFiles);
+
+    if (!selected.length) return;
+
+    for (const file of selected) {
+        if (file.type !== "application/pdf" &&
+            !file.name.toLowerCase().endsWith(".pdf")) {
+            showStatus(file.name + " is not a PDF file.", "error");
+            continue;
+        }
+
+        if (file.size === 0) {
+            showStatus(file.name + " is empty.", "error");
+            continue;
+        }
+
+        if (file.size > 50 * 1024 * 1024) {
+            showStatus(file.name + " exceeds the 50 MB file limit.", "error");
+            continue;
+        }
+
+        if (files.some(existing =>
+            existing.name === file.name &&
+            existing.size === file.size
+        )) {
+            showStatus(file.name + " is already added.", "error");
+            continue;
+        }
+
+        if (files.length >= 20) {
+            showStatus("Maximum 20 PDF files can be merged at once.", "error");
+            break;
+        }
+
+        try {
+            const bytes = await file.arrayBuffer();
+            const pdf = await PDFLib.PDFDocument.load(bytes, {
+                ignoreEncryption: false
+            });
+
+            files.push({
+                name: file.name,
+                size: file.size,
+                bytes: bytes,
+                pages: pdf.getPageCount()
+            });
+
+        } catch (error) {
+            showStatus(
+                "Could not read " + file.name +
+                ". It may be damaged or password-protected.",
+                "error"
+            );
+        }
+    }
+
+    clearResult();
+    renderFiles();
+    fileInput.value = "";
+}
+
+fileInput.addEventListener("change", function() {
+    addFiles(this.files);
+});
+
+uploadArea.addEventListener("dragover", function(event) {
+    event.preventDefault();
+    uploadArea.classList.add("dragover");
+});
+
+uploadArea.addEventListener("dragleave", function() {
+    uploadArea.classList.remove("dragover");
+});
+
+uploadArea.addEventListener("drop", function(event) {
+    event.preventDefault();
+    uploadArea.classList.remove("dragover");
+    addFiles(event.dataTransfer.files);
+});
+
+mergeBtn.addEventListener("click", async function() {
+    if (busy) return;
+
+    if (files.length < 2) {
+        showStatus("Please add at least 2 PDF files to merge.", "error");
+        return;
+    }
+
+    if (!window.PDFLib) {
+        showStatus("PDF library could not load. Check your internet connection and reload the page.", "error");
+        return;
+    }
+
+    busy = true;
+    clearResult();
+    mergeBtn.disabled = true;
+    mergeBtn.textContent = "Merging PDFs...";
+    renderFiles();
+
+    showStatus("Please wait. Your PDF files are being combined...", "processing");
+
+    try {
+        const mergedPdf = await PDFLib.PDFDocument.create();
+
+        for (const file of files) {
+            const pdf = await PDFLib.PDFDocument.load(file.bytes, {
+                ignoreEncryption: false
+            });
+
+            const pageIndices = pdf.getPageIndices();
+            const copiedPages = await mergedPdf.copyPages(pdf, pageIndices);
+
+            copiedPages.forEach(page => mergedPdf.addPage(page));
+        }
+
+        const mergedBytes = await mergedPdf.save();
+
+        mergedBlob = new Blob([mergedBytes], {
+            type: "application/pdf"
+        });
+
+        mergedURL = URL.createObjectURL(mergedBlob);
+
+        showStatus(
+            "Success! " + files.length +
+            " PDF files have been merged into one document with " +
+            mergedPdf.getPageCount() + " pages.",
+            "success"
+        );
+
+        downloadBtn.style.display = "block";
+
+    } catch (error) {
+        console.error(error);
+        showStatus(
+            "Merging failed. One of the PDFs may be damaged, encrypted or unsupported. Please check your files and try again.",
+            "error"
+        );
+    } finally {
+        busy = false;
+        mergeBtn.disabled = false;
+        mergeBtn.textContent = "📑 Merge PDFs";
+        renderFiles();
+    }
+});
+
+downloadBtn.addEventListener("click", function() {
+    if (!mergedBlob || !mergedURL) return;
+
+    const link = document.createElement("a");
+    link.href = mergedURL;
+    link.download = "toolhub-merged.pdf";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+});
+
+clearBtn.addEventListener("click", clearAll);
+
+window.addEventListener("beforeunload", function() {
+    if (mergedURL) URL.revokeObjectURL(mergedURL);
+});
+</script>
+
+</body>
+</html>
