@@ -1,0 +1,671 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Edit photos online with brightness, contrast, saturation, filters and rotation using ToolHub Photo Editor.">
+<title>Photo Editor | ToolHub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f3f6fc;
+    color: #172554;
+}
+
+.header {
+    background: white;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.logo {
+    color: #2563eb;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #172554;
+}
+
+.back {
+    text-decoration: none;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 15px 25px;
+}
+
+.hero h1 {
+    font-size: 31px;
+}
+
+.hero p {
+    color: #64748b;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 15px auto 50px;
+    padding: 0 18px;
+}
+
+.editor {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 8px 35px rgba(15,23,42,.07);
+}
+
+.upload {
+    text-align: center;
+    padding: 35px 15px;
+    background: #f8faff;
+    border: 2px dashed #93b4f5;
+    border-radius: 14px;
+}
+
+.upload .symbol {
+    font-size: 43px;
+    margin-bottom: 10px;
+}
+
+.upload h3 {
+    font-size: 18px;
+}
+
+.upload p {
+    font-size: 12px;
+    color: #64748b;
+    margin: 7px 0 16px;
+}
+
+input[type=file] {
+    display: none;
+}
+
+.choose-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 11px 23px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.workspace {
+    display: none;
+    margin-top: 24px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    gap: 22px;
+}
+
+.preview-panel {
+    background: #eef2f9;
+    border-radius: 14px;
+    padding: 18px;
+    min-width: 0;
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.preview-heading h3 {
+    font-size: 15px;
+}
+
+#imageInfo {
+    font-size: 11px;
+    color: #64748b;
+}
+
+.canvas-area {
+    min-height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dce4f1;
+    border-radius: 10px;
+    padding: 10px;
+    overflow: hidden;
+}
+
+#canvas {
+    display: none;
+    max-width: 100%;
+    max-height: 520px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.placeholder {
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.placeholder span {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 8px;
+}
+
+.panel {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.panel h3 {
+    font-size: 17px;
+    margin-bottom: 17px;
+}
+
+.section-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: .7px;
+    margin: 19px 0 11px;
+}
+
+.filters {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+}
+
+.filter-btn {
+    border: 1px solid #dbe3f0;
+    background: #f8faff;
+    padding: 10px 5px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 11px;
+    color: #334155;
+    cursor: pointer;
+}
+
+.filter-btn.active {
+    background: #eaf1ff;
+    border-color: #2563eb;
+    color: #2563eb;
+    font-weight: 700;
+}
+
+.control {
+    margin-bottom: 17px;
+}
+
+.control label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.control label span {
+    color: #2563eb;
+}
+
+input[type=range] {
+    width: 100%;
+    accent-color: #2563eb;
+    cursor: pointer;
+}
+
+.rotation {
+    display: flex;
+    gap: 9px;
+}
+
+.small-btn {
+    flex: 1;
+    padding: 10px 5px;
+    background: #eaf1ff;
+    color: #2563eb;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dbe3f0;
+    border-radius: 8px;
+    font-family: inherit;
+    color: #172554;
+    background: white;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.btn {
+    border: none;
+    border-radius: 9px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reset-btn {
+    background: #eaf1ff;
+    color: #2563eb;
+}
+
+.download-btn {
+    background: #16a34a;
+    color: white;
+    flex: 1;
+}
+
+#message {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 15px;
+    color: #dc2626;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media(max-width:850px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width:600px) {
+    .header {
+        padding: 15px 5%;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .editor {
+        padding: 14px;
+    }
+
+    .canvas-area {
+        min-height: 230px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../index.html" class="logo">Tool<span>Hub</span></a>
+    <a href="image-tools.html" class="back">← Image Tools</a>
+</header>
+
+<section class="hero">
+    <h1>🎨 Creative Photo Editor</h1>
+    <p>Adjust, enhance and transform your photos online.</p>
+</section>
+
+<main class="container">
+<div class="editor">
+
+    <div class="upload" id="upload">
+        <div class="symbol">🖼️</div>
+        <h3>Upload Your Photo</h3>
+        <p>JPG, PNG or WebP · Maximum 20 MB</p>
+        <label class="choose-btn" for="imageInput">Choose Photo</label>
+        <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+    </div>
+
+    <div class="workspace" id="workspace">
+
+        <div class="layout">
+
+            <div class="preview-panel">
+                <div class="preview-heading">
+                    <h3>Live Preview</h3>
+                    <span id="imageInfo"></span>
+                </div>
+
+                <div class="canvas-area">
+                    <div class="placeholder" id="placeholder">
+                        <span>✨</span>
+                        Your edited photo will appear here.
+                    </div>
+                    <canvas id="canvas"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Editing Studio</h3>
+
+                <div class="section-title">Quick Filters</div>
+
+                <div class="filters">
+                    <button class="filter-btn active" data-filter="original">Original</button>
+                    <button class="filter-btn" data-filter="vivid">Vivid</button>
+                    <button class="filter-btn" data-filter="warm">Warm</button>
+                    <button class="filter-btn" data-filter="cool">Cool</button>
+                    <button class="filter-btn" data-filter="vintage">Vintage</button>
+                    <button class="filter-btn" data-filter="mono">Black & White</button>
+                </div>
+
+                <div class="section-title">Adjustments</div>
+
+                <div class="control">
+                    <label>Brightness <span id="brightnessValue">100%</span></label>
+                    <input type="range" id="brightness" min="0" max="200" value="100">
+                </div>
+
+                <div class="control">
+                    <label>Contrast <span id="contrastValue">100%</span></label>
+                    <input type="range" id="contrast" min="0" max="200" value="100">
+                </div>
+
+                <div class="control">
+                    <label>Saturation <span id="saturationValue">100%</span></label>
+                    <input type="range" id="saturation" min="0" max="200" value="100">
+                </div>
+
+                <div class="control">
+                    <label>Grayscale <span id="grayscaleValue">0%</span></label>
+                    <input type="range" id="grayscale" min="0" max="100" value="0">
+                </div>
+
+                <div class="section-title">Rotate Photo</div>
+
+                <div class="rotation">
+                    <button class="small-btn" id="rotateLeft">↶ Rotate Left</button>
+                    <button class="small-btn" id="rotateRight">↷ Rotate Right</button>
+                </div>
+
+                <div class="section-title">Download Settings</div>
+
+                <div class="control">
+                    <label for="outputFormat">Output Format</label>
+                    <select id="outputFormat">
+                        <option value="image/png">PNG</option>
+                        <option value="image/jpeg">JPG</option>
+                        <option value="image/webp">WebP</option>
+                    </select>
+                </div>
+
+                <div class="actions">
+                    <button class="btn reset-btn" id="resetBtn">↺ Reset All</button>
+                    <button class="btn download-btn" id="downloadBtn">⬇ Download Photo</button>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="message"></p>
+
+    </div>
+</div>
+</main>
+
+<footer>© 2026 ToolHub. Free Online Image Tools.</footer>
+
+<script>
+const input = document.getElementById("imageInput");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+const upload = document.getElementById("upload");
+const workspace = document.getElementById("workspace");
+const placeholder = document.getElementById("placeholder");
+const message = document.getElementById("message");
+
+let image = new Image();
+let imageURL = null;
+let rotation = 0;
+
+const defaults = {
+    brightness: 100,
+    contrast: 100,
+    saturation: 100,
+    grayscale: 0
+};
+
+let settings = {...defaults};
+
+const presets = {
+    original: {...defaults},
+    vivid: {brightness:110, contrast:120, saturation:155, grayscale:0},
+    warm: {brightness:105, contrast:105, saturation:125, grayscale:0},
+    cool: {brightness:105, contrast:110, saturation:115, grayscale:0},
+    vintage: {brightness:105, contrast:85, saturation:75, grayscale:0},
+    mono: {brightness:100, contrast:115, saturation:0, grayscale:100}
+};
+
+function updateLabels() {
+    Object.keys(settings).forEach(key => {
+        document.getElementById(key).value = settings[key];
+        document.getElementById(key + "Value").textContent =
+            settings[key] + "%";
+    });
+}
+
+function render() {
+    if (!image.complete || !image.naturalWidth) return;
+
+    const w = image.naturalWidth;
+    const h = image.naturalHeight;
+    const sideways = Math.abs(rotation) % 180 === 90;
+
+    canvas.width = sideways ? h : w;
+    canvas.height = sideways ? w : h;
+
+    ctx.save();
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate(rotation * Math.PI / 180);
+
+    ctx.filter =
+        `brightness(${settings.brightness}%) ` +
+        `contrast(${settings.contrast}%) ` +
+        `saturate(${settings.saturation}%) ` +
+        `grayscale(${settings.grayscale}%)`;
+
+    ctx.drawImage(image, -w / 2, -h / 2, w, h);
+    ctx.restore();
+
+    placeholder.style.display = "none";
+    canvas.style.display = "block";
+}
+
+input.addEventListener("change", function() {
+    const file = this.files[0];
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        message.textContent = "Please choose a JPG, PNG or WebP image.";
+        return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+        message.textContent = "Image must be smaller than 20 MB.";
+        return;
+    }
+
+    if (imageURL) URL.revokeObjectURL(imageURL);
+
+    imageURL = URL.createObjectURL(file);
+    image = new Image();
+
+    image.onload = function() {
+        settings = {...defaults};
+        rotation = 0;
+
+        updateLabels();
+        render();
+
+        upload.style.display = "none";
+        workspace.style.display = "block";
+
+        document.getElementById("imageInfo").textContent =
+            image.naturalWidth + " × " + image.naturalHeight + " px";
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.toggle("active", btn.dataset.filter === "original");
+        });
+
+        message.textContent = "";
+    };
+
+    image.onerror = function() {
+        message.textContent = "Could not load this image.";
+    };
+
+    image.src = imageURL;
+});
+
+Object.keys(settings).forEach(key => {
+    document.getElementById(key).addEventListener("input", function() {
+        settings[key] = Number(this.value);
+        document.getElementById(key + "Value").textContent = this.value + "%";
+
+        document.querySelectorAll(".filter-btn").forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        render();
+    });
+});
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.addEventListener("click", function() {
+        const selected = this.dataset.filter;
+        settings = {...presets[selected]};
+
+        updateLabels();
+
+        document.querySelectorAll(".filter-btn").forEach(b => {
+            b.classList.remove("active");
+        });
+
+        this.classList.add("active");
+        render();
+    });
+});
+
+document.getElementById("rotateLeft").addEventListener("click", function() {
+    rotation = (rotation - 90 + 360) % 360;
+    render();
+});
+
+document.getElementById("rotateRight").addEventListener("click", function() {
+    rotation = (rotation + 90) % 360;
+    render();
+});
+
+document.getElementById("resetBtn").addEventListener("click", function() {
+    settings = {...defaults};
+    rotation = 0;
+
+    updateLabels();
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === "original");
+    });
+
+    render();
+    message.textContent = "All adjustments have been reset.";
+});
+
+document.getElementById("downloadBtn").addEventListener("click", function() {
+    if (!image.complete || !image.naturalWidth) return;
+
+    const type = document.getElementById("outputFormat").value;
+
+    const extension = type === "image/jpeg" ? "jpg" :
+                      type === "image/webp" ? "webp" : "png";
+
+    const exportCanvas = document.createElement("canvas");
+    exportCanvas.width = canvas.width;
+    exportCanvas.height = canvas.height;
+
+    const exportCtx = exportCanvas.getContext("2d");
+
+    if (type === "image/jpeg") {
+        exportCtx.fillStyle = "#ffffff";
+        exportCtx.fillRect(0, 0, exportCanvas.width, exportCanvas.height);
+    }
+
+    exportCtx.drawImage(canvas, 0, 0);
+
+    exportCanvas.toBlob(function(blob) {
+        if (!blob) {
+            message.textContent = "Could not download image. Please try again.";
+            return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "toolhub-edited-photo." + extension;
+        link.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        message.textContent = "Your edited photo has been downloaded!";
+    }, type, 0.95);
+});
+
+</script>
+
+</body>
+</html>
