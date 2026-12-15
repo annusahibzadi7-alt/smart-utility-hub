@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Crop your images online for free with ToolHub Image Cropper. Select custom crop areas and download your images.">
+<title>Image Cropper | ToolHub</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f3f6fc;
+    color: #172554;
+}
+
+.header {
+    background: white;
+    padding: 17px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,.05);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #172554;
+}
+
+.back {
+    color: #2563eb;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.hero {
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    color: #172554;
+}
+
+.hero p {
+    color: #64748b;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 15px auto 50px;
+    padding: 0 18px;
+}
+
+.workspace {
+    background: white;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 35px rgba(15,23,42,.07);
+}
+
+.upload-area {
+    border: 2px dashed #93b4f5;
+    background: #f8faff;
+    border-radius: 14px;
+    padding: 30px 15px;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.upload-icon {
+    font-size: 40px;
+    margin-bottom: 8px;
+}
+
+.upload-area h3 {
+    font-size: 17px;
+}
+
+.upload-area p {
+    color: #64748b;
+    font-size: 12px;
+    margin: 5px 0 15px;
+}
+
+input[type="file"] {
+    display: none;
+}
+
+.upload-btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.editor {
+    display: none;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.toolbar label {
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 6px;
+}
+
+select {
+    padding: 10px 13px;
+    border: 1px solid #dbe3f0;
+    border-radius: 8px;
+    background: white;
+    font-family: inherit;
+    color: #172554;
+    outline: none;
+    min-width: 145px;
+}
+
+.dimensions {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.stage {
+    position: relative;
+    background: #e9eef7;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 10px;
+    user-select: none;
+}
+
+.image-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    line-height: 0;
+    touch-action: none;
+}
+
+#sourceImage {
+    display: block;
+    max-width: 100%;
+    max-height: 560px;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+}
+
+#cropBox {
+    position: absolute;
+    display: none;
+    border: 2px solid #ffffff;
+    outline: 1px solid #2563eb;
+    background: rgba(37,99,235,.10);
+    cursor: move;
+    box-shadow: 0 0 0 9999px rgba(15,23,42,.48);
+}
+
+#cropBox::after {
+    content: "CROP AREA";
+    position: absolute;
+    bottom: -25px;
+    left: 0;
+    font-size: 10px;
+    color: white;
+    background: #2563eb;
+    padding: 3px 7px;
+    line-height: 1.4;
+    letter-spacing: 1px;
+}
+
+.hint {
+    color: #64748b;
+    text-align: center;
+    font-size: 12px;
+    margin: 15px 0;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.btn {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.secondary {
+    background: #eaf1ff;
+    color: #2563eb;
+}
+
+.download {
+    background: #16a34a;
+    color: white;
+}
+
+.btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#message {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 13px;
+    color: #dc2626;
+}
+
+.preview {
+    display: none;
+    margin-top: 25px;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 22px;
+}
+
+.preview img {
+    max-width: 100%;
+    max-height: 350px;
+    border-radius: 10px;
+    margin-top: 12px;
+}
+
+.preview h3 {
+    font-size: 17px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+@media(max-width:600px) {
+    .header {
+        padding: 15px 5%;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+    }
+
+    .workspace {
+        padding: 15px;
+    }
+
+    .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    select {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="../index.html" class="logo">Tool<span>Hub</span></a>
+    <a href="image-tools.html" class="back">← Image Tools</a>
+</header>
+
+<section class="hero">
+    <h1>✂️ Image Cropper</h1>
+    <p>Crop your photos exactly the way you want.</p>
+</section>
+
+<main class="container">
+<div class="workspace">
+
+    <div class="upload-area" id="uploadArea">
+        <div class="upload-icon">🖼️</div>
+        <h3>Upload Your Image</h3>
+        <p>Choose a JPG, PNG or WebP image</p>
+        <label for="imageInput" class="upload-btn">Choose Image</label>
+        <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+    </div>
+
+    <div class="editor" id="editor">
+
+        <div class="toolbar">
+            <div>
+                <label for="ratio">Crop Ratio</label>
+                <select id="ratio">
+                    <option value="free">Free Crop</option>
+                    <option value="1">Square (1:1)</option>
+                    <option value="1.333333">Landscape (4:3)</option>
+                    <option value="1.777778">Widescreen (16:9)</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Original Image</label>
+                <div class="dimensions" id="originalSize">-</div>
+            </div>
+        </div>
+
+        <div class="stage">
+            <div class="image-wrap" id="imageWrap">
+                <img id="sourceImage" alt="Image to crop">
+                <div id="cropBox"></div>
+            </div>
+        </div>
+
+        <p class="hint">Drag your mouse or finger over the photo to select the crop area.</p>
+
+        <div class="actions">
+            <button class="btn secondary" id="resetBtn">Reset Selection</button>
+            <button class="btn primary" id="cropBtn">Crop Image</button>
+            <button class="btn secondary" id="newImageBtn">Choose Another</button>
+        </div>
+
+        <div class="preview" id="preview">
+            <h3>Your Cropped Image</h3>
+            <p class="dimensions" id="croppedSize"></p>
+            <img id="resultImage" alt="Cropped result">
+
+            <div class="actions">
+                <button class="btn download" id="downloadBtn">⬇ Download JPG</button>
+            </div>
+        </div>
+
+    </div>
+
+    <p id="message"></p>
+
+</div>
+</main>
+
+<footer>© 2026 ToolHub. Free Online Image Tools.</footer>
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const uploadArea = document.getElementById("uploadArea");
+const editor = document.getElementById("editor");
+const sourceImage = document.getElementById("sourceImage");
+const imageWrap = document.getElementById("imageWrap");
+const cropBox = document.getElementById("cropBox");
+const ratioSelect = document.getElementById("ratio");
+const message = document.getElementById("message");
+const preview = document.getElementById("preview");
+
+let originalWidth = 0;
+let originalHeight = 0;
+let startX = 0;
+let startY = 0;
+let currentX = 0;
+let currentY = 0;
+let selecting = false;
+let crop = null;
+let outputBlob = null;
+let outputURL = null;
+let inputURL = null;
+
+imageInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+        message.textContent = "Please select a JPG, PNG or WebP image.";
+        return;
+    }
+
+    if (file.size > 20 * 1024 * 1024) {
+        message.textContent = "Image must be smaller than 20 MB.";
+        return;
+    }
+
+    if (inputURL) URL.revokeObjectURL(inputURL);
+    if (outputURL) URL.revokeObjectURL(outputURL);
+
+    inputURL = URL.createObjectURL(file);
+    outputURL = null;
+    outputBlob = null;
+
+    sourceImage.onload = function() {
+        originalWidth = sourceImage.naturalWidth;
+        originalHeight = sourceImage.naturalHeight;
+
+        document.getElementById("originalSize").textContent =
+            originalWidth + " × " + originalHeight + " px";
+
+        uploadArea.style.display = "none";
+        editor.style.display = "block";
+        preview.style.display = "none";
+        message.textContent = "";
+
+        crop = null;
+        cropBox.style.display = "none";
+
+        requestAnimationFrame(() => {
+            imageWrap.style.width = sourceImage.getBoundingClientRect().width + "px";
+            imageWrap.style.height = sourceImage.getBoundingClientRect().height + "px";
+        });
+    };
+
+    sourceImage.src = inputURL;
+});
+
+function getPosition(event) {
+    const rect = imageWrap.getBoundingClientRect();
+
+    return {
+        x: Math.max(0, Math.min(rect.width, event.clientX - rect.left)),
+        y: Math.max(0, Math.min(rect.height, event.clientY - rect.top))
+    };
+}
+
+function drawCrop() {
+    if (!crop) return;
+
+    cropBox.style.display = "block";
+    cropBox.style.left = crop.x + "px";
+    cropBox.style.top = crop.y + "px";
+    cropBox.style.width = crop.w + "px";
+    cropBox.style.height = crop.h + "px";
+}
+
+imageWrap.addEventListener("pointerdown", function(event) {
+    if (event.target === cropBox) return;
+
+    event.preventDefault();
+
+    const pos = getPosition(event);
+    startX = pos.x;
+    startY = pos.y;
+    currentX = pos.x;
+    currentY = pos.y;
+    selecting = true;
+    crop = {x: startX, y: startY, w: 0, h: 0};
+
+    imageWrap.setPointerCapture(event.pointerId);
+    drawCrop();
+});
+
+imageWrap.addEventListener("pointermove", function(event) {
+    if (!selecting) return;
+
+    const pos = getPosition(event);
+    currentX = pos.x;
+    currentY = pos.y;
+
+    const dx = currentX - startX;
+    const dy = currentY - startY;
+    let w = Math.abs(dx);
+    let h = Math.abs(dy);
+
+    const ratio = ratioSelect.value;
+
+    if (ratio !== "free") {
+        const r = Number(ratio);
+
+        if (w / Math.max(h, 0.001) > r) {
+            h = w / r;
+        } else {
+            w = h * r;
+        }
+    }
+
+    const maxW = dx >= 0 ? imageWrap.clientWidth - startX : startX;
+    const maxH = dy >= 0 ? imageWrap.clientHeight - startY : startY;
+
+    if (ratio === "free") {
+        w = Math.min(w, maxW);
+        h = Math.min(h, maxH);
+    } else {
+        const r = Number(ratio);
+        const scale = Math.min(1, maxW / w || 0, maxH / h || 0);
+        w *= scale;
+        h *= scale;
+    }
+
+    crop = {
+        x: dx >= 0 ? startX : startX - w,
+        y: dy >= 0 ? startY : startY - h,
+        w: w,
+        h: h
+    };
+
+    drawCrop();
+});
+
+imageWrap.addEventListener("pointerup", function() {
+    if (!selecting) return;
+    selecting = false;
+
+    if (!crop || crop.w < 5 || crop.h < 5) {
+        crop = null;
+        cropBox.style.display = "none";
+        message.textContent = "Please drag to select a larger crop area.";
+        return;
+    }
+
+    message.textContent = "";
+});
+
+document.getElementById("resetBtn").addEventListener("click", function() {
+    crop = null;
+    cropBox.style.display = "none";
+    preview.style.display = "none";
+    outputBlob = null;
+    if (outputURL) URL.revokeObjectURL(outputURL);
+    outputURL = null;
+    message.textContent = "Selection cleared. Drag to select again.";
+});
+
+ratioSelect.addEventListener("change", function() {
+    crop = null;
+    cropBox.style.display = "none";
+    preview.style.display = "none";
+    outputBlob = null;
+    if (outputURL) URL.revokeObjectURL(outputURL);
+    outputURL = null;
+});
+
+document.getElementById("cropBtn").addEventListener("click", function() {
+    if (!crop || crop.w < 5 || crop.h < 5) {
+        message.textContent = "Please select a crop area first.";
+        return;
+    }
+
+    const rect = imageWrap.getBoundingClientRect();
+
+    const scaleX = originalWidth / rect.width;
+    const scaleY = originalHeight / rect.height;
+
+    const sx = Math.round(crop.x * scaleX);
+    const sy = Math.round(crop.y * scaleY);
+    const sw = Math.min(originalWidth - sx, Math.round(crop.w * scaleX));
+    const sh = Math.min(originalHeight - sy, Math.round(crop.h * scaleY));
+
+    if (sw < 1 || sh < 1) {
+        message.textContent = "Invalid crop selection. Please try again.";
+        return;
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = sw;
+    canvas.height = sh;
+
+    const ctx = canvas.getContext("2d");
+
+    ctx.drawImage(
+        sourceImage,
+        sx, sy, sw, sh,
+        0, 0, sw, sh
+    );
+
+    canvas.toBlob(function(blob) {
+        if (!blob) {
+            message.textContent = "Could not create cropped image.";
+            return;
+        }
+
+        if (outputURL) URL.revokeObjectURL(outputURL);
+
+        outputBlob = blob;
+        outputURL = URL.createObjectURL(blob);
+
+        document.getElementById("resultImage").src = outputURL;
+        document.getElementById("croppedSize").textContent =
+            sw + " × " + sh + " px";
+
+        preview.style.display = "block";
+        message.textContent = "Image cropped successfully!";
+    }, "image/jpeg", 0.95);
+});
+
+document.getElementById("downloadBtn").addEventListener("click", function() {
+    if (!outputBlob || !outputURL) return;
+
+    const link = document.createElement("a");
+    link.href = outputURL;
+    link.download = "toolhub-cropped-image.jpg";
+    link.click();
+});
+
+document.getElementById("newImageBtn").addEventListener("click", function() {
+    if (inputURL) URL.revokeObjectURL(inputURL);
+    if (outputURL) URL.revokeObjectURL(outputURL);
+
+    inputURL = null;
+    outputURL = null;
+    outputBlob = null;
+    crop = null;
+
+    sourceImage.removeAttribute("src");
+    imageInput.value = "";
+    cropBox.style.display = "none";
+    editor.style.display = "none";
+    uploadArea.style.display = "block";
+    preview.style.display = "none";
+    message.textContent = "";
+});
+</script>
+
+</body>
+</html>
