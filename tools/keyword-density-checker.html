@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Check keyword frequency and density in your content with ToolHub.">
+<title>Keyword Density Checker | ToolHub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+*{box-sizing:border-box}body{font-family:Poppins,sans-serif;background:#f5f8ff;color:#172554}
+.wrap{max-width:850px;margin:auto;padding:35px 20px 70px}
+.back{display:inline-block;color:#3269df;text-decoration:none;font-weight:600;font-size:14px;margin-bottom:25px}
+.panel{background:white;border:1px solid #e4eaf5;border-radius:18px;padding:28px;box-shadow:0 8px 25px #1e40af08}
+.icon{font-size:32px}.panel h1{font-size:30px;margin:8px 0}.desc{color:#64748b;font-size:14px;line-height:1.7}
+label{display:block;font-size:13px;font-weight:600;margin:18px 0 7px}
+input,textarea{width:100%;padding:13px;border:1px solid #dce5f5;border-radius:10px;font:inherit;font-size:13px;outline:none}
+textarea{min-height:190px;resize:vertical}input:focus,textarea:focus{border-color:#3974ed}
+button{border:0;background:#3269df;color:white;padding:12px 20px;border-radius:10px;font:600 13px Poppins;cursor:pointer;margin-top:14px}
+button:hover{background:#1746b4}
+.result{display:none;background:#f1f5ff;border-radius:10px;padding:18px;margin-top:18px;font-size:14px;line-height:1.9}
+.result strong{color:#2457d6}
+@media(max-width:600px){.wrap{padding:22px 14px}.panel{padding:20px}.panel h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<a class="back" href="seo-tools.html">← Back to SEO Tools</a>
+<section class="panel">
+<div class="icon">🔎</div>
+<h1>Keyword Density Checker</h1>
+<p class="desc">Paste your content and enter a keyword or phrase to check how often it appears.</p>
+
+<label for="content">Your Content</label>
+<textarea id="content" placeholder="Paste your article or website content here..."></textarea>
+
+<label for="keyword">Keyword or Phrase</label>
+<input id="keyword" placeholder="Example: online tools">
+
+<button type="button" onclick="analyze()">Analyze Keyword</button>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+</main>
+<script>
+function analyze(){
+const content=document.getElementById("content").value.trim();
+const keyword=document.getElementById("keyword").value.trim();
+if(!content||!keyword){alert("Please enter both content and a keyword.");return;}
+
+const words=content.match(/\b[\w'-]+\b/g)||[];
+const escaped=keyword.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const pattern=new RegExp("(^|[^\\p{L}\\p{N}_])"+escaped+"(?=$|[^\\p{L}\\p{N}_])","giu");
+const matches=content.match(pattern)||[];
+const count=matches.length;
+const density=words.length?(count/words.length*100):0;
+
+const result=document.getElementById("result");
+result.innerHTML=
+"<strong>Total Words:</strong> "+words.length+
+"<br><strong>Keyword:</strong> "+escapeHTML(keyword)+
+"<br><strong>Occurrences:</strong> "+count+
+"<br><strong>Keyword Density:</strong> "+density.toFixed(2)+"%";
+result.style.display="block";
+}
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+});
+}
+</script>
+</body>
+</html>
