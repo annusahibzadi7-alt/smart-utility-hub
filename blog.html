@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ToolHub Blog | Tips, Guides & Tutorials</title>
+    <meta name="description" content="Explore practical guides, tutorials and tips about PDF tools, image editing, SEO and useful online tools.">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .blog-hero {
+            padding: 75px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #eaf2ff, #f8fbff);
+        }
+
+        .blog-hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            color: #172554;
+            margin-bottom: 15px;
+        }
+
+        .blog-hero p {
+            max-width: 650px;
+            margin: auto;
+            color: #526078;
+            line-height: 1.7;
+        }
+
+        .blog-container {
+            max-width: 1150px;
+            margin: 55px auto;
+            padding: 0 20px;
+        }
+
+        .blog-heading {
+            margin-bottom: 28px;
+        }
+
+        .blog-heading h2 {
+            color: #172554;
+            font-size: 28px;
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+        }
+
+        .blog-card {
+            background: #fff;
+            border: 1px solid #e5eaf2;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(20, 40, 90, 0.06);
+            transition: 0.25s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(20, 40, 90, 0.11);
+        }
+
+        .blog-image {
+            height: 175px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 65px;
+            background: linear-gradient(135deg, #dbeafe, #eff6ff);
+        }
+
+        .blog-content {
+            padding: 22px;
+        }
+
+        .blog-tag {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 13px;
+        }
+
+        .blog-content h3 {
+            color: #172554;
+            font-size: 19px;
+            margin-bottom: 11px;
+        }
+
+        .blog-content p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .blog-read {
+            color: #2563eb;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .blog-read:hover {
+            text-decoration: underline;
+        }
+
+        .blog-note {
+            text-align: center;
+            margin: 50px 0;
+            padding: 30px 20px;
+            background: #f8fafc;
+            border-radius: 15px;
+            color: #475569;
+        }
+
+        @media (max-width: 600px) {
+            .blog-hero {
+                padding: 55px 18px;
+            }
+
+            .blog-container {
+                margin: 35px auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#contact">Contact</a>
+            <a href="blog.html">Blog</a>
+        </nav>
+    </header>
+
+    <section class="blog-hero">
+        <h1>Welcome to ToolHub Blog</h1>
+        <p>
+            Discover helpful tutorials, practical tips and easy guides
+            to make your digital work faster and simpler.
+        </p>
+    </section>
+
+    <main class="blog-container">
+
+        <div class="blog-heading">
+            <h2>Latest Articles</h2>
+            <p>Learn something useful with every guide.</p>
+        </div>
+
+        <div class="blog-grid">
+
+            <article class="blog-card">
+                <div class="blog-image">📄</div>
+                <div class="blog-content">
+                    <span class="blog-tag">PDF Guides</span>
+                    <h3>How to Convert JPG Images into PDF Online</h3>
+                    <p>Learn how to turn your JPG and PNG images into a single PDF document using an online tool.</p>
+                    <a href="blog/jpg-to-pdf.html" class="blog-read">Read Article →</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-image">📚</div>
+                <div class="blog-content">
+                    <span class="blog-tag">PDF Guides</span>
+                    <h3>How to Merge Multiple PDF Files for Free</h3>
+                    <p>Understand how to combine multiple PDF documents into one organized file.</p>
+                    <a href="blog/merge-pdf.html" class="blog-read">Read Article →</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-image">✂️</div>
+                <div class="blog-content">
+                    <span class="blog-tag">PDF Guides</span>
+                    <h3>How to Split PDF Pages Online</h3>
+                    <p>A simple guide to selecting and separating pages from a PDF document.</p>
+                    <a href="blog/split-pdf.html" class="blog-read">Read Article →</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-image">🖼️</div>
+                <div class="blog-content">
+                    <span class="blog-tag">Image Guides</span>
+                    <h3>Useful Online Image Editing Tools</h3>
+                    <p>Explore image resizing, cropping, format conversion and basic editing.</p>
+                    <a href="blog/image-editing-tools.html" class="blog-read">Read Article →</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-image">🔍</div>
+                <div class="blog-content">
+                    <span class="blog-tag">SEO Guides</span>
+                    <h3>How to Check Keyword Density for SEO</h3>
+                    <p>Learn what keyword density means and how to check it in your content.</p>
+                    <a href="blog/keyword-density.html" class="blog-read">Read Article →</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <div class="blog-image">🎓</div>
+                <div class="blog-content">
+                    <span class="blog-tag">Student Guides</span>
+                    <h3>10 Useful Online Tools for Students</h3>
+                    <p>Discover digital tools that can help with everyday study and document tasks.</p>
+                    <a href="blog/tools-for-students.html" class="blog-read">Read Article →</a>
+                </div>
+            </article>
+
+        </div>
+
+        <div class="blog-note">
+            <h2>Learn. Explore. Create.</h2>
+            <p>More helpful tutorials and guides will be added to ToolHub Blog.</p>
+        </div>
+
+    </main>
+
+</body>
+</html>
