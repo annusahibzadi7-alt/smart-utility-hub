@@ -987,3 +987,20 @@ header{
     }
 }
 
+/* Homepage Hero Size Fix */
+
+.hero {
+    height: 500px;
+    min-height: 500px;
+    padding: 60px 20px;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 420px;
+        min-height: 420px;
+        padding: 45px 18px;
+    }
+}
+
