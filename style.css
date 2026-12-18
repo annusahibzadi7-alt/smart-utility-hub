@@ -987,20 +987,41 @@ header{
     }
 }
 
-/* Homepage Hero Size Fix */
+
+/* ToolHub Compact Hero Design */
 
 .hero {
-    height: 500px;
-    min-height: 500px;
-    padding: 60px 20px;
+    height: 380px;
+    min-height: 380px;
+    padding: 40px 20px;
     box-sizing: border-box;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 3.5vw, 46px);
+    line-height: 1.2;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
 }
 
 @media (max-width: 768px) {
     .hero {
-        height: 420px;
-        min-height: 420px;
-        padding: 45px 18px;
+        height: 340px;
+        min-height: 340px;
+        padding: 35px 18px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 15px;
     }
 }
+
 
