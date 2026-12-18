@@ -1,401 +1,584 @@
+
 // =====================================
 // ToolHub V1.0 JavaScript
-// Part 1 - Basic Functionality
+// Complete corrected version
 // =====================================
 
+(function () {
+    "use strict";
 
-// Smooth scroll for navigation links
+    function initToolHub() {
 
-document.querySelectorAll('a[href^="#"]').forEach(link => {
+        // =====================================
+        // 1. Smooth scrolling for on-page links
+        // =====================================
 
-    link.addEventListener("click", function(e) {
+        document.querySelectorAll('a[href^="#"]').forEach((link) => {
 
-        const target = this.getAttribute("href");
+            link.addEventListener("click", function (event) {
 
-        if (target === "#") return;
+                const href = this.getAttribute("href");
 
-        e.preventDefault();
+                if (!href || href === "#") return;
 
-        document.querySelector(target).scrollIntoView({
+                const targetId = href.slice(1);
+                const targetElement = document.getElementById(targetId);
 
-            behavior: "smooth"
+                if (!targetElement) return;
+
+                event.preventDefault();
+
+                targetElement.scrollIntoView({
+                    behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+                        ? "auto"
+                        : "smooth",
+                    block: "start"
+                });
+
+            });
 
         });
 
-    });
 
-});
+        // =====================================
+        // 2. Header shadow while scrolling
+        // =====================================
 
+        const header = document.querySelector("header");
 
-// Header shadow while scrolling
+        if (header) {
 
-const header = document.querySelector("header");
+            const updateHeaderShadow = () => {
 
-window.addEventListener("scroll", () => {
+                header.style.boxShadow = window.scrollY > 50
+                    ? "0 10px 30px rgba(0, 0, 0, 0.12)"
+                    : "0 5px 20px rgba(0, 0, 0, 0.08)";
 
-    if(window.scrollY > 50){
+            };
 
-        header.style.boxShadow = "0 10px 30px rgba(0,0,0,.12)";
+            window.addEventListener("scroll", updateHeaderShadow, {
+                passive: true
+            });
 
-    }else{
-
-        header.style.boxShadow = "0 5px 20px rgba(0,0,0,.08)";
-
-    }
-
-});
-
-
-// Button click animation
-
-const buttons = document.querySelectorAll(".btn,.tool-btn");
-
-buttons.forEach(button=>{
-
-    button.addEventListener("click",function(){
-
-        this.style.transform="scale(.96)";
-
-        setTimeout(()=>{
-
-            this.style.transform="scale(1)";
-
-        },120);
-
-    });
-
-});
-
-
-// Newsletter Form
-
-const newsletterForm = document.querySelector(".newsletter-form");
-
-if(newsletterForm){
-
-newsletterForm.addEventListener("submit",function(e){
-
-e.preventDefault();
-
-const email=this.querySelector("input").value.trim();
-
-if(email===""){
-
-alert("Please enter your email address.");
-
-return;
-
-}
-
-alert("Thank you for subscribing!");
-
-this.reset();
-
-});
-
-}
-// =====================================
-// Part 2 - Animations + Search + UI Effects
-// =====================================
-
-
-// ==========================
-// Animated Counter
-// ==========================
-
-const counters = document.querySelectorAll(".stat-box h2");
-
-const speed = 200;
-
-
-function animateCounter(counter) {
-
-    const originalText = counter.innerText.trim();
-
-    const match = originalText.match(/^(\d+(?:\.\d+)?)(.*)$/);
-
-    if (!match) return;
-
-    const target = Number(match[1]);
-    const suffix = match[2];
-
-    // Keep values like 24/7 unchanged
-    if (!Number.isFinite(target) || suffix.startsWith("/")) {
-        return;
-    }
-
-    let count = 0;
-
-    const increment = target / speed;
-
-    const updateCounter = () => {
-
-        count += increment;
-
-        if (count < target) {
-
-            counter.innerText = Math.ceil(count) + suffix;
-
-            requestAnimationFrame(updateCounter);
-
-        } else {
-
-            counter.innerText = originalText;
+            updateHeaderShadow();
 
         }
 
-    };
 
-    updateCounter();
+        // =====================================
+        // 3. Button click animation
+        // =====================================
 
-}
+        document.querySelectorAll(".btn, .tool-btn").forEach((button) => {
 
-    updateCounter();
+            button.addEventListener("click", function () {
 
-}
+                const previousTransform = this.style.transform;
 
+                this.style.transform = "scale(0.96)";
 
-// Run counter when section is visible
+                window.setTimeout(() => {
 
-const statsSection = document.querySelector(".stats");
+                    this.style.transform = previousTransform;
 
-let counterStarted = false;
+                }, 120);
 
-window.addEventListener("scroll", () => {
+            });
 
-    const sectionTop = statsSection.getBoundingClientRect().top;
-
-    const screenHeight = window.innerHeight;
-
-    if (sectionTop < screenHeight && !counterStarted) {
-
-        counters.forEach(counter => animateCounter(counter));
-
-        counterStarted = true;
-
-    }
-
-});
+        });
 
 
+        // =====================================
+        // 4. Newsletter Form
+        // No email service/backend connected yet
+        // =====================================
 
-// ==========================
-// ToolHub Smart Search
-// Categories + Individual Tools
-// ==========================
+        const newsletterForm = document.querySelector(".newsletter-form");
 
-const searchInput = document.querySelector(".search-box input");
-const searchButton = document.querySelector(".search-box button");
+        if (newsletterForm) {
 
-const allSearchCards = document.querySelectorAll(
-    ".category-card, .tool-card"
-);
+            newsletterForm.addEventListener("submit", function (event) {
 
-const searchSection = document.querySelector(".search-section");
+                event.preventDefault();
 
-let noResults = document.createElement("p");
+                const emailInput = this.querySelector(
+                    'input[type="email"], input'
+                );
 
-noResults.id = "noSearchResults";
-noResults.textContent = "No tools found. Try another search.";
-noResults.style.cssText =
-    "display:none;color:#dc2626;margin-top:20px;font-weight:500;";
+                if (!emailInput || !emailInput.value.trim()) {
 
-if (searchSection) {
-    searchSection.appendChild(noResults);
-}
+                    window.alert("Please enter your email address.");
 
-function searchTools() {
+                    return;
 
-    if (!searchInput) return;
+                }
 
-    const value = searchInput.value.trim().toLowerCase();
+                window.alert(
+                    "Newsletter sign-up is not connected yet. Your email has not been submitted."
+                );
 
-    let matchCount = 0;
-    let firstMatch = null;
+            });
 
-    allSearchCards.forEach(card => {
+        }
 
-        const text = card.textContent.toLowerCase();
 
-        const matched = value === "" || text.includes(value);
+        // =====================================
+        // 5. Animated Statistics Counters
+        // =====================================
 
-        card.style.display = matched ? "" : "none";
+        const counters = document.querySelectorAll(".stat-box h2");
 
-        if (matched && value !== "") {
-            matchCount++;
+        const statsSection = document.querySelector(".stats");
 
-            if (!firstMatch) {
-                firstMatch = card;
+        const counterFrames = 200;
+
+        let countersStarted = false;
+
+
+        function animateCounter(counter) {
+
+            const originalText = counter.textContent.trim();
+
+            const match = originalText.match(/^(\d+(?:\.\d+)?)(.*)$/);
+
+            if (!match) return;
+
+            const target = Number(match[1]);
+
+            const suffix = match[2];
+
+            // Keep 24/7 unchanged
+            if (!Number.isFinite(target) || suffix.startsWith("/")) {
+                return;
             }
+
+            if (target <= 0) return;
+
+            let count = 0;
+
+            const increment = target / counterFrames;
+
+
+            function updateCounter() {
+
+                count = Math.min(count + increment, target);
+
+                if (count < target) {
+
+                    counter.textContent = Math.ceil(count) + suffix;
+
+                    window.requestAnimationFrame(updateCounter);
+
+                } else {
+
+                    counter.textContent = originalText;
+
+                }
+
+            }
+
+            updateCounter();
+
         }
 
-    });
 
-    if (noResults) {
-        noResults.style.display =
-            value !== "" && matchCount === 0 ? "block" : "none";
-    }
+        function startCounters() {
 
-    return firstMatch;
-}
+            if (countersStarted || !counters.length) return;
 
-// Live search while typing
-if (searchInput) {
-    searchInput.addEventListener("input", searchTools);
+            countersStarted = true;
 
-    // Search when Enter is pressed
-    searchInput.addEventListener("keydown", function(event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
+            counters.forEach(animateCounter);
+
+        }
+
+
+        if (statsSection && counters.length) {
+
+            if ("IntersectionObserver" in window) {
+
+                const statsObserver = new IntersectionObserver(
+                    (entries, observer) => {
+
+                        entries.forEach((entry) => {
+
+                            if (entry.isIntersecting) {
+
+                                startCounters();
+
+                                observer.disconnect();
+
+                            }
+
+                        });
+
+                    },
+                    { threshold: 0.15 }
+                );
+
+                statsObserver.observe(statsSection);
+
+            } else {
+
+                const checkStatsVisibility = () => {
+
+                    if (
+                        statsSection.getBoundingClientRect().top <
+                        window.innerHeight
+                    ) {
+
+                        startCounters();
+
+                        window.removeEventListener(
+                            "scroll",
+                            checkStatsVisibility
+                        );
+
+                    }
+
+                };
+
+                window.addEventListener(
+                    "scroll",
+                    checkStatsVisibility,
+                    { passive: true }
+                );
+
+                checkStatsVisibility();
+
+            }
+
+        }
+
+
+        // =====================================
+        // 6. ToolHub Smart Search
+        // =====================================
+
+        const searchInput = document.querySelector(".search-box input");
+
+        const searchButton = document.querySelector(".search-box button");
+
+        const searchCards = document.querySelectorAll(
+            ".category-card, .tool-card"
+        );
+
+        const searchSection = document.querySelector(".search-section");
+
+
+        let noResultsMessage = null;
+
+
+        if (searchSection && searchInput) {
+
+            noResultsMessage = document.createElement("p");
+
+            noResultsMessage.id = "noSearchResults";
+
+            noResultsMessage.setAttribute("role", "status");
+
+            noResultsMessage.setAttribute("aria-live", "polite");
+
+            noResultsMessage.textContent =
+                "No tools found. Try another search.";
+
+            noResultsMessage.style.cssText =
+                "display:none;color:#dc2626;margin-top:20px;font-weight:500;";
+
+            searchSection.appendChild(noResultsMessage);
+
+        }
+
+
+        function searchTools() {
+
+            if (!searchInput) return null;
+
+            const searchTerm = searchInput.value.trim().toLowerCase();
+
+            let matchCount = 0;
+
+            let firstMatch = null;
+
+
+            searchCards.forEach((card) => {
+
+                const cardText = card.textContent.toLowerCase();
+
+                const matched =
+                    searchTerm === "" || cardText.includes(searchTerm);
+
+                card.style.display = matched ? "" : "none";
+
+
+                if (matched && searchTerm !== "") {
+
+                    matchCount += 1;
+
+                    if (!firstMatch) {
+
+                        firstMatch = card;
+
+                    }
+
+                }
+
+            });
+
+
+            if (noResultsMessage) {
+
+                noResultsMessage.style.display =
+                    searchTerm !== "" && matchCount === 0
+                        ? "block"
+                        : "none";
+
+            }
+
+            return firstMatch;
+
+        }
+
+
+        function scrollToFirstMatch() {
+
             const firstMatch = searchTools();
 
             if (firstMatch) {
+
                 firstMatch.scrollIntoView({
-                    behavior: "smooth",
+
+                    behavior: window.matchMedia(
+                        "(prefers-reduced-motion: reduce)"
+                    ).matches ? "auto" : "smooth",
+
                     block: "center"
+
                 });
+
             }
+
         }
-    });
-}
 
-// Search button
-if (searchButton) {
-    searchButton.addEventListener("click", function() {
 
-        const firstMatch = searchTools();
+        if (searchInput) {
 
-        if (firstMatch) {
-            firstMatch.scrollIntoView({
-                behavior: "smooth",
-                block: "center"
+            searchInput.addEventListener("input", searchTools);
+
+
+            searchInput.addEventListener("keydown", function (event) {
+
+                if (event.key === "Enter") {
+
+                    event.preventDefault();
+
+                    scrollToFirstMatch();
+
+                }
+
             });
+
         }
 
-    });
-}
+
+        if (searchButton) {
+
+            searchButton.addEventListener("click", function (event) {
+
+                event.preventDefault();
+
+                scrollToFirstMatch();
+
+            });
+
+        }
 
 
+        // =====================================
+        // 7. Scroll Reveal Animation
+        // =====================================
 
-// ==========================
-// Scroll Reveal Animation
-// ==========================
+        const revealElements = document.querySelectorAll(
+            ".category-card, .tool-card, .feature-box"
+        );
 
-const revealElements = document.querySelectorAll(
-    ".category-card, .tool-card, .feature-box"
-);
 
-const revealOnScroll = () => {
+        if ("IntersectionObserver" in window && revealElements.length) {
 
-    revealElements.forEach(el => {
+            const revealObserver = new IntersectionObserver(
+                (entries, observer) => {
 
-        const elementTop = el.getBoundingClientRect().top;
+                    entries.forEach((entry) => {
 
-        const windowHeight = window.innerHeight;
+                        if (entry.isIntersecting) {
 
-        if (elementTop < windowHeight - 100) {
+                            entry.target.style.opacity = "1";
 
-            el.style.opacity = "1";
+                            entry.target.style.transform = "translateY(0)";
 
-            el.style.transform = "translateY(0)";
+                            entry.target.style.transition =
+                                "opacity 0.6s ease, transform 0.6s ease";
 
-            el.style.transition = "0.6s ease";
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                },
+                { threshold: 0.08 }
+            );
+
+
+            revealElements.forEach((element) => {
+
+                revealObserver.observe(element);
+
+            });
 
         } else {
 
-            el.style.opacity = "0";
+            revealElements.forEach((element) => {
 
-            el.style.transform = "translateY(30px)";
+                element.style.opacity = "1";
+
+                element.style.transform = "none";
+
+            });
 
         }
 
-    });
 
-};
+        // =====================================
+        // 8. Active Navigation Highlight
+        // =====================================
 
-window.addEventListener("scroll", revealOnScroll);
+        const pageSections = Array.from(
+            document.querySelectorAll("section[id]")
+        );
 
-// initial call
-revealOnScroll();
-// =====================================
-// Part 3 - Final Polish & Professional Setup
-// =====================================
+        const navLinks = document.querySelectorAll(
+            'nav ul li a[href^="#"]'
+        );
 
 
-// ==========================
-// Active Nav Highlight (Scroll Spy)
-// ==========================
+        function updateActiveNavigation() {
 
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll("nav ul li a");
+            let currentSectionId = "";
 
-window.addEventListener("scroll", () => {
 
-    let current = "";
+            pageSections.forEach((section) => {
 
-    sections.forEach(section => {
+                if (section.getBoundingClientRect().top <= 140) {
 
-        const sectionTop = section.offsetTop - 120;
+                    currentSectionId = section.id;
 
-        const sectionHeight = section.clientHeight;
+                }
 
-        if (pageYOffset >= sectionTop) {
+            });
 
-            current = section.getAttribute("id");
+
+            navLinks.forEach((link) => {
+
+                link.classList.remove("active");
+
+                if (
+                    currentSectionId &&
+                    link.getAttribute("href") === "#" + currentSectionId
+                ) {
+
+                    link.classList.add("active");
+
+                }
+
+            });
+
         }
 
-    });
 
-    navLinks.forEach(link => {
+        if (pageSections.length && navLinks.length) {
 
-        link.classList.remove("active");
+            window.addEventListener(
+                "scroll",
+                updateActiveNavigation,
+                { passive: true }
+            );
 
-        if (link.getAttribute("href") === "#" + current) {
+            updateActiveNavigation();
 
-            link.classList.add("active");
         }
 
-    });
 
-});
+        // =====================================
+        // 9. Button Ripple Effect
+        // =====================================
 
+        document.querySelectorAll(".btn, .tool-btn").forEach((button) => {
 
-// ==========================
-// Smooth Button Ripple Effect (Optional UI polish)
-// ==========================
+            button.addEventListener("click", function (event) {
 
-document.querySelectorAll(".btn, .tool-btn").forEach(btn => {
+                const rect = this.getBoundingClientRect();
 
-    btn.addEventListener("click", function (e) {
+                const ripple = document.createElement("span");
 
-        let ripple = document.createElement("span");
+                ripple.className = "ripple";
 
-        ripple.classList.add("ripple");
-
-        this.appendChild(ripple);
-
-        let x = e.clientX - e.target.offsetLeft;
-
-        let y = e.clientY - e.target.offsetTop;
-
-        ripple.style.left = `${x}px`;
-
-        ripple.style.top = `${y}px`;
-
-        setTimeout(() => {
-
-            ripple.remove();
-
-        }, 600);
-
-    });
-
-});
+                ripple.setAttribute("aria-hidden", "true");
 
 
-// ==========================
-// Console Branding (Optional)
-// ==========================
+                const clickX = event.clientX ||
+                    (rect.left + rect.width / 2);
 
-console.log("%c ToolHub V1.0 Loaded Successfully 🚀", 
-"color: #2563eb; font-size: 16px; font-weight: bold;");
+                const clickY = event.clientY ||
+                    (rect.top + rect.height / 2);
+
+
+                ripple.style.left = `${clickX - rect.left}px`;
+
+                ripple.style.top = `${clickY - rect.top}px`;
+
+
+                this.appendChild(ripple);
+
+                window.setTimeout(() => {
+
+                    ripple.remove();
+
+                }, 600);
+
+            });
+
+        });
+
+
+        // =====================================
+        // 10. Console Branding
+        // =====================================
+
+        console.log(
+            "%c ToolHub V1.0 Loaded Successfully 🚀",
+            "color:#2563eb;font-size:16px;font-weight:bold;"
+        );
+
+    }
+
+
+    // =====================================
+    // Initialize after HTML loads
+    // =====================================
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initToolHub,
+            { once: true }
+        );
+
+    } else {
+
+        initToolHub();
+
+    }
+
+})();
