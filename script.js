@@ -107,9 +107,22 @@ const counters = document.querySelectorAll(".stat-box h2");
 
 const speed = 200;
 
+
 function animateCounter(counter) {
 
-    const target = +counter.innerText.replace("+", "").replace("%", "");
+    const originalText = counter.innerText.trim();
+
+    const match = originalText.match(/^(\d+(?:\.\d+)?)(.*)$/);
+
+    if (!match) return;
+
+    const target = Number(match[1]);
+    const suffix = match[2];
+
+    // Keep values like 24/7 unchanged
+    if (!Number.isFinite(target) || suffix.startsWith("/")) {
+        return;
+    }
 
     let count = 0;
 
@@ -121,17 +134,21 @@ function animateCounter(counter) {
 
         if (count < target) {
 
-            counter.innerText = Math.ceil(count) + (counter.innerText.includes("%") ? "%" : "+");
+            counter.innerText = Math.ceil(count) + suffix;
 
             requestAnimationFrame(updateCounter);
 
         } else {
 
-            counter.innerText = target + (counter.innerText.includes("%") ? "%" : "+");
+            counter.innerText = originalText;
 
         }
 
     };
+
+    updateCounter();
+
+}
 
     updateCounter();
 
